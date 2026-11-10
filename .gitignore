@@ -1,0 +1,59 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+
+# uv
+.uv-cache/
+
+# Plugin's data/ + pm-assistant/ moved to separate repo pm-assistant-mcp
+# (install via: uv tool install git+https://gitlab.com/hunghoang/pm-assistant-mcp.git).
+# These paths should no longer exist in this repo.
+plugins/*/data/
+plugins/*/pm-assistant/
+
+# OMC working directories (state + plans are internal/transient — not for public repo)
+.omc/
+**/.omc/
+
+# Claude Code per-user local settings (personal permissions)
+.claude/settings.local.json
+
+# Active-app pointer written by /project-init into the PM's working folder.
+# Per user and per folder, so never committed here.
+.claude/astraler-pm.json
+
+# Local copies of documents saved when Confluence isn't connected (see standards/README.md)
+pm-docs/
+
+# Desktop-era build artifacts, kept ignored in case an old setup.sh is run
+mobile-pm.zip
+mobile-pm.plugin
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+node_modules
+docs/node_modules/
+
+# Google service-account keys — never commit secrets (see docs/GA4-SETUP.md)
+*-sa.json
+ga4-sa.json
+*service-account*.json
+application_default_credentials.json

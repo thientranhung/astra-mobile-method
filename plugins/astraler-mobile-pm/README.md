@@ -1,0 +1,132 @@
+# astraler-mobile-pm
+
+A toolkit for Astraler's mobile Product Managers in [Claude Code](https://docs.claude.com/en/docs/claude-code).
+It has 37 skills and 1 command covering the PM workflow: discovery, triage, strategy, business case,
+personas, quarterly bets, PRDs, sprint planning, experiments, ASO, reviews, release notes and weekly
+reporting.
+
+It is a fork of Anthropic's `knowledge-work-plugins/product-management`, extended for mobile and for
+this team's own playbooks, then ported from Claude Desktop to Claude Code. **Do not install the
+Anthropic `product-management` plugin alongside this one**, because the duplicate skills collide.
+
+## Installation
+
+```
+/plugin marketplace add <git URL or local path of the repo>
+/plugin install astraler-mobile-pm@astraler-pm
+```
+
+The `pm-assistant` MCP server, which does the computation, installs separately with `uv tool`.
+The repo root `README.md` has the full install, update and uninstall steps.
+
+## Commands
+
+### PM Workflow (7)
+
+| Command | What it does |
+|---|---|
+| `/opportunity-map` | Stage 1: market research → validated opportunity map, demand signals, competitor gaps, iOS vs Android delta |
+| `/triage-brief` | Stage 2: 10-minute assessment of a new idea — problem hypothesis, target user, monetization thought |
+| `/growth-strategy-canvas` | Stages 3–5: full Product Strategy Map — audience, jobs, value prop, differentiation, channel, monetization |
+| `/lean-business-case` | Stage 4 gate: 1-page investment memo proving ARR potential before development starts |
+| `/user-persona` | Stage 6: structured personas to feed UX flows and wireframes |
+| `/write-bet` | Quarterly bet candidate in the Bets and Roadmapping v2 format — SMART header, expected impact, confidence and why, effort for PM / Designer / Developer, ICE, one owner. Also reviews a bet, and prepares one for the End-of-Quarter Bet Review |
+| `/write-experiment` | Experiment page in the CPO's Experiments Template — hypothesis, targeting, allocation, duration, variants, expected impact — reviewed against the template's own prompts, then optionally set up in Amplitude Experiment, one experiment per platform, left disabled |
+| `/write-prd` | PRD in the team template — Context, Scope with REQ-IDs, Technical Scope, Non-goals, Experience, Launch plan, Instrumentation, Decision log. Also reviews a PRD against the quality bar |
+
+### Core PM (5 + 1 command)
+
+| Command | What it does |
+|---|---|
+| `/roadmap-update` | Update, create or reprioritize the roadmap — RICE, ICE, MoSCoW, Now/Next/Later |
+| `/stakeholder-update` | Stakeholder update by audience and cadence |
+| `/synthesize-research` | Turn interviews, surveys and tickets into structured insights |
+| `/competitive-brief` | Competitive analysis brief for a competitor or feature area |
+| `/metrics-review` | Scorecard against baselines and targets |
+| `/brainstorm` | The one command, not a skill: a sharp thinking partner with no fixed output |
+
+### Mobile operations (5) — wrap MCP computation tools
+
+`/ab-test-analysis` · `/app-review-analysis` · `/aso-keywords` · `/sprint-planning` ·
+`/release-notes`
+
+### Frameworks (4) — from the team knowledge base
+
+`/feature-health-check` (TARS) · `/retention-deep-dive` (XAY) · `/activation-audit`
+(Setup/Aha/Habit) · `/idea-evaluation` (8-step pipeline)
+
+### Growth diagnostics (4)
+
+`/diagnose-acquisition` · `/diagnose-monetization` · `/build-metric-tree` · `/campaign-audit`
+
+### Risk (1)
+
+`/pre-mortem` — assume it failed, convert each cause into a tripwire with a metric, threshold and
+owner
+
+### Playbooks (5) — operationalized team processes
+
+`/metric-investigation` · `/first-product-analysis` · `/experiment-analysis` · `/data-taxonomy` ·
+`/outcome-breakdown`
+
+### Reporting & setup (5)
+
+`/weekly-report` · `/knowledge-search` · `/project-init` · `/audit-skills` ·
+`/sync-standards` (pull a team document from Confluence into `standards/`)
+
+## Shared rules every skill links to
+
+| File | What it settles |
+|---|---|
+| [CONNECTORS.md](CONNECTORS.md) | What each `~~category` placeholder means, which server is the system of record for which number, and what to do when a category is not connected |
+| [EVIDENCE.md](EVIDENCE.md) | Every measured number carries a link to the query that produced it; every other number is labelled an assumption |
+| [MEASURING-REVENUE.md](MEASURING-REVENUE.md) | The one definition of ARPPU, ARPU, churn and trial-to-paid, so skills that price conclusions off them agree |
+| [standards/README.md](standards/README.md) | Which template or rubric a document follows, how its status is reported, and how it is filed into the app's Confluence space |
+| [CHALLENGE.md](CHALLENGE.md) | Ask before drafting, attack the draft afterwards, and never let the PM accept a first run unexamined — the discipline `/write-bet` and `/write-prd` run on |
+
+## App context comes from the manifest, not from re-asking
+
+`/project-init` writes one manifest per app (Figma files and flows, Amplitude / BigQuery / GA4
+IDs, team, OKRs, metric targets, monetization), and `.claude/astraler-pm.json` in the working
+folder to mark it as the active app. A `SessionStart` hook loads the PM rules and that app at the
+start of each session. Every other skill reads the manifest with `get_project_context` instead
+of asking the PM again. Run `/project-init` once per app, and re-run it with `refresh` when Figma
+or the analytics setup changes.
+
+## Example: writing a bet, then its PRD
+
+```
+You: /write-bet leaderboard for myDMV
+
+Claude: [reads the manifest and the analytics, then asks the six questions that decide
+         the bet — which metric, by how much, why you believe it, what it costs,
+         what it displaces, who owns it]
+Claude: [drafts the bet: SMART header, impact model with its arithmetic shown,
+         confidence with the evidence behind it, effort by role, ICE, owner]
+Claude: [then argues with its own draft: what has to be true, the cheaper test that
+         would raise confidence first, what the retro would blame if it misses]
+
+You: /write-prd streak freeze          # once the bet is selected and close enough to build
+
+Claude: [interviews, grounds the baseline in Amplitude, checks the existing event
+         taxonomy, drafts the PRD in the team skeleton]
+Claude: [separate review pass against the CPO's PRD Quality Bar rubric → Pass / Blocking / Advisory per check, then Scope Review]
+Claude: [Ready for dev only once no Blocking gap is left unresolved]
+```
+
+## Data sources
+
+> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](CONNECTORS.md).
+
+Connect your analytics, tracker and knowledge tools for the best results. Without them, provide
+the context manually — a skill names the gap in one line and carries on rather than substituting
+a weaker source.
+
+**Declared in `.mcp.json`:** `pm-assistant`, `apple-docs` and `android-docs` for platform
+documentation, and `figma-astraler-mcp` for design.
+
+**Everything else you add yourself** as a Claude Code plugin or with `claude mcp add`: Atlassian
+(Jira, Confluence), Amplitude, AppsFlyer, Slack, Linear, Notion and the rest. Confluence is where
+documents are filed. Without it, they are saved under `./pm-docs/`.
+
+**Alternatives in every category** are listed in [CONNECTORS.md](CONNECTORS.md).

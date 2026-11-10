@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "pm-assistant": {
+      "command": "pm-assistant"
+    },
+    "apple-docs": {
+      "command": "npx",
+      "args": ["-y", "@kimsungwhee/apple-docs-mcp@latest"]
+    },
+    "android-docs": {
+      "command": "npx",
+      "args": ["-y", "android-docs-mcp@latest"]
+    },
+    "figma-astraler-mcp": {
+      "command": "figma-astraler-mcp"
+    }
+  }
+}

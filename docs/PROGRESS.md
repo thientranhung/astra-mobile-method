@@ -1,0 +1,67 @@
+# Tiến độ chuyển sang Claude Code
+
+Cập nhật 2026-11-10. Thiết kế: [DESIGN.md](DESIGN.md). Repo gốc để đối chiếu:
+`../mobile-pm-toolkit-main` (giữ nguyên, không sửa).
+
+## Giai đoạn 1: đã xong
+
+- Đổi tên plugin: `plugins/astraler-mobile-pm/`, `plugin.json` và `marketplace.json` lên v2.0.0
+  (marketplace `astraler-pm`).
+- `.mcp.json` rút gọn còn `pm-assistant`, `apple-docs`, `android-docs`, `figma-astraler-mcp`.
+- Tầng chuẩn `standards/`: `registry.yaml` (14 loại, ánh xạ vào thư mục Spark), `README.md`, và
+  ba chuẩn `prd/`, `bet/`, `experiment/` ở trạng thái `unverified`, có `REVISIONS.md`. Template
+  bet và experiment đã tách khỏi SKILL.md, còn template và rubric PRD chuyển từ `references/`.
+- Skill mới `/sync-standards` (list / check / `<type> <URL>`). Skill này ghi vào bản git checkout,
+  không ghi vào bản plugin đã cài.
+- Hook `SessionStart` (`hooks/hooks.json` + `hooks/session_start.py`): nạp MANDATORY RULES,
+  SKILL vs TOOL, KNOWLEDGE BASE (khoảng 8 KB) cùng `active_app` từ `.claude/astraler-pm.json`.
+  Đã chạy thử cả hai trường hợp có app và không có app.
+- `setup/pm-assistant.md`: thêm quy tắc 9 (đi theo tầng chuẩn và nộp tài liệu vào Spark), bỏ các
+  chỗ ghi riêng cho Desktop.
+- `/project-init` bước 9 giờ ghi `.claude/astraler-pm.json`, không còn bước dán Custom Instructions.
+- Bỏ "Custom Instructions" và "Claude Desktop" trong write-prd/bet/experiment, data-taxonomy,
+  first-product-analysis, weekly-report.
+- `scripts/validate-skills.py` trỏ sang plugin mới, quét thêm `standards/*/*.md`.
+  Kết quả: **0 lỗi, 3 cảnh báo** (cả ba đã có từ trước).
+
+## Giai đoạn 1: làm thêm (phiên 2, 2026-11-10)
+
+- `standards/README.md` có thêm mục **Filing a document**: chọn space, dò thư mục bằng
+  `searchConfluence`, hỏi PM, gọi `createConfluenceContent`. Không có kết nối thì lưu
+  `./pm-docs/<type>/`. Không bao giờ tự tạo thư mục.
+- Bước nộp tài liệu của `write-prd`, `write-bet` và `write-experiment` giờ trỏ vào mục đó.
+  - PRD chọn thư mục con theo track: bet → `bet`, experiment → `experiment`, maintenance → `fix`.
+  - Experiment chọn `ios` hoặc `android` theo *Targeting*. Test chạy cả hai nền tảng thì hỏi PM để
+    ở thư mục nào, không tách trang.
+- `data-taxonomy` bước 8: file xlsx giờ chép vào `./pm-docs/data-taxonomy/`, bỏ đoạn Desktop Project.
+- Viết lại cho Claude Code: `README.md` (gốc repo và trong plugin), `CONNECTORS.md`, `CLAUDE.md`.
+- `.gitignore`: thêm `pm-docs/` và `.claude/astraler-pm.json`, đổi đường dẫn sang `plugins/*/`.
+- Validator chấp nhận thêm `/mcp`. Kết quả: **0 lỗi, 3 cảnh báo** (cả ba đã có từ trước).
+
+## Giai đoạn 1: còn lại
+
+1. ~~Kiểm tra folder làm parent~~: **xong**, kiểm bằng schema của tool, không ghi lên SPARK.
+   `parent.parentContentId` nhận ID của bất kỳ nội dung nào, và `parentContentUrl` nhận đường dẫn
+   `/folder/{id}`. Bước 4 của "Filing a document" đã thêm `getConfluenceSpace` và
+   `getContentFormatGuide` như tool yêu cầu.
+2. ~~Cài thử plugin~~: **đã kiểm** bằng `claude --plugin-dir` (Claude Code 2.1.322).
+   `claude plugin validate` qua cả marketplace lẫn plugin (chỉ cảnh báo thiếu icon). Nạp được
+   38 lệnh, hook SessionStart và 4 MCP server. Hook in đúng khối `<astraler-mobile-pm>`. Gõ lệnh
+   không cần tiền tố cũng chạy. Bước tiếp theo: anh tạo folder `spark`, cài qua marketplace và
+   chạy `/project-init`.
+3. `docs/PM-Assistant-*.md` và `docs/GA4-*.md` vẫn mô tả cách cài Desktop. Viết lại hoặc bỏ đi.
+   Bộ sinh `.docx` không chuyển sang repo này.
+
+## Đang chặn
+
+- `pm-assistant` chưa cài trên máy:
+  `uv tool install "git+https://gitlab.com/hunghoang/pm-assistant-mcp.git"`.
+  `figma-astraler-mcp` cũng chưa có.
+- Chưa có link ba trang chuẩn của CPO (space PM), hoặc chưa được cấp quyền xem.
+
+## Đã quyết
+
+- Spark là space của một dự án công ty, dùng thí điểm. Mỗi app có một space riêng theo cây
+  thư mục này, mặc định là `SPARK`.
+- Các skill vẫn gọi nhau bằng `/write-prd`. Đã kiểm ngày 2026-11-10: gõ không có tiền tố vẫn chạy.
+- Không ghi gì lên SPARK khi thử nghiệm (anh dặn, 2026-11-10).

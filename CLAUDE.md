@@ -1,0 +1,145 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this repo is
+
+This is **not** a typical application codebase. It is the distribution repo for the
+**`astraler-mobile-pm` Claude Code plugin**, an AI toolkit for mobile Product Managers: 37 skills
+and 1 command, a plugin/marketplace manifest, the team document standards, and a validator. There
+is no application to build or run, and no test suite.
+
+It was ported from the Claude Desktop plugin `mobile-pm` (v1.x). The original lives untouched at
+`../mobile-pm-toolkit-main` for comparison. Port design: `docs/DESIGN.md`; progress:
+`docs/PROGRESS.md`.
+
+The product is split across **two Git repos**:
+- **this repo**: the plugin. Skills (`plugins/astraler-mobile-pm/skills/`), the command
+  (`commands/brainstorm.md`), `standards/`, the `SessionStart` hook, and `.mcp.json`. Prompts and
+  config, plus one small hook script.
+- **`pm-assistant-mcp`** ([separate repo](https://gitlab.com/hunghoang/pm-assistant-mcp)): the
+  Python FastMCP server providing 15 PM tools, 5 GA4 tools, 12 App Store Connect tools and a
+  pre-built ChromaDB knowledge base. Installed system-wide via `uv tool install`. **Editing MCP tool
+  logic, ChromaDB, Docling, or the `ProjectContext` pydantic schema happens in that repo, not here.**
+
+`.mcp.json` references the `pm-assistant` binary by command name only, so the two repos are
+coupled by tool/schema contract but versioned independently.
+
+## Commands
+
+```bash
+# Validate every skill and standard: tool names against the real MCP registries, /slash refs,
+# frontmatter, and manifest field paths against the ProjectContext schema.
+python3 scripts/validate-skills.py
+
+# Test the plugin locally, inside Claude Code:
+#   /plugin marketplace add /Users/tranthien/Documents/5.GITHUB/astraler-mobile-pm
+#   /plugin install astraler-mobile-pm@astraler-pm
+# After editing a skill: /plugin marketplace update astraler-pm, then restart the session.
+```
+
+The validator checks wiring. It cannot tell whether a skill still describes the playbook it cites.
+For that, run `/audit-skills <name>` after editing a skill, or `/audit-skills all` before a
+release.
+
+## Architecture & conventions
+
+**Skills are prompts, not code.** Each skill lives at
+`plugins/astraler-mobile-pm/skills/<name>/SKILL.md` with YAML frontmatter (`name`, `description`,
+`argument-hint`) followed by a markdown workflow the model executes.
+
+**Team document standards are a separate layer.** Templates and rubrics live in
+`plugins/astraler-mobile-pm/standards/<type>/`, not inside skills. `standards/registry.yaml` maps each
+document type to its status (`synced` / `unverified` / `empty`), its Confluence source, its local
+snapshot, and the Confluence folder it is filed in (the Spark folder tree). Skills read their
+entry before drafting and file by the shared steps in `standards/README.md` § *Filing a document*.
+When a folder is renamed or a skill should file elsewhere, edit the registry, not the skill. Only
+`/sync-standards` changes `status`, `source` and `synced_at`, and it must run from a git checkout:
+the installed plugin copy is overwritten on update.
+
+**Tool references are tool-agnostic via `~~category` placeholders.** Skills write `~~project
+tracker`, `~~product analytics`, `~~design`, etc., and whatever server the user connected in that
+category fulfills it. The mapping lives in `plugins/astraler-mobile-pm/CONNECTORS.md`. The one shared
+analytical procedure (ARPPU, ARPU, churn, trial-to-paid) lives in `MEASURING-REVENUE.md`. Skills
+link to it rather than restate the formulas. **Exceptions:** `apple-docs` and `android-docs` are
+named in the 9 platform-relevant skills, gated on the topic being iOS- or Android-specific, and
+`/write-experiment` names Amplitude for its setup step, because only Amplitude Experiment's API can
+create the experiment.
+
+**App context flows through the MCP, not the skills.** Per-app config (Figma file keys and
+flows, Amplitude/BigQuery/GA4 IDs, team, OKRs, metrics) is one manifest per app at
+`<data dir>/project-context/<slug>.md`, written by `/project-init` via `save_project_context`.
+Other skills read it via `get_project_context`. The schema is **`schema_version: 5`** pydantic
+(defined in the MCP repo); `project-context/_template.md` shows the shape. Don't add prompts asking
+the PM for Figma URLs or analytics IDs.
+
+**The active app is per working folder.** `/project-init` writes `.claude/astraler-pm.json`
+(`active_app: <slug>`) in the folder Claude Code runs from. The `SessionStart` hook
+(`hooks/hooks.json` → `hooks/session_start.py`) prints the core rules from `setup/pm-assistant.md`
+plus that pointer into every session. This replaces Desktop's Custom Instructions paste.
+
+**Runtime user data is out-of-repo**, in `~/.claude-pm-data/` (override with `PM_DATA_DIR`).
+Documents saved without Confluence go to `./pm-docs/<type>/` in the user's working folder.
+
+## Team standards come from the CPO's documents, not from this repo
+
+`/write-prd` and `/write-bet` encode two Confluence documents owned by the CPO: **PRD Guideline
+& Template** and **Bets and Roadmapping v2** (space PM, folder *Bets, requirements, roadmapping*).
+They also encode his **PRD Quality Bar** rubric, which `standards/prd/quality-bar.md` carries
+verbatim. `standards/bet/quality-bar.md` is the bets equivalent: v1 was written here and
+approved by him, and v1.1 adds one check written here from his review comments. Its revision log
+says so, and that check still has to be raised with him.
+
+`/write-experiment` encodes a third: his **Experiments Template** (space PM). There is no rubric;
+the review pass reads the template's own prompts as checks and says so. Its Amplitude setup step
+follows a team skill by Minh Hồ (*Amplitude experiment setup*, v2). Those conventions are the
+team's, not the CPO's, and are labelled that way.
+
+All three snapshots are `unverified` until their source pages are reachable and synced with
+`/sync-standards`.
+
+Three rules when editing any of this:
+
+- **Only those documents and his direct answers are sources.** PRDs and bets already in Confluence
+  were each written to their author's own taste, before the standards existed. They are what the
+  standards replace. Never copy their structure, phrasing or scales.
+- **Anything beyond the documents is labelled** as the toolkit's, in the file where it appears.
+- **His rubric is reproduced, not merged into.** Changes to it get a line in its `REVISIONS.md`,
+  and the repo copy is a snapshot: when he revises his, re-sync rather than editing in place.
+
+## Versioning
+
+**Adding a field to `ProjectContext` means bumping `PROJECT_CONTEXT_SCHEMA_VERSION` in the MCP
+repo.** Skipping the bump causes silent data loss. An older server sees a version it still
+supports, parses the file, drops every field it doesn't know, and writes that back.
+
+A release bumps the version in **both** of these in lockstep:
+- `plugins/astraler-mobile-pm/.claude-plugin/plugin.json` (`version`)
+- `.claude-plugin/marketplace.json` (the `astraler-mobile-pm` entry's `version`)
+
+Use conventional-commit style with a version note, e.g. `feat(standards): … (v2.0.1)`.
+
+## When editing the system prompt
+
+The PM Assistant rules are in `plugins/astraler-mobile-pm/setup/pm-assistant.md`. The hook loads only
+the MANDATORY RULES, SKILL vs TOOL and KNOWLEDGE BASE sections (about 8 KB) and links the rest.
+If you rename those headings, update `hooks/session_start.py` too. Changes take effect at the next
+session, with no re-run of `/project-init`.
+
+## Gotchas
+
+- `.mcp.json` declares only `pm-assistant`, `apple-docs`, `android-docs`, `figma-astraler-mcp`. Do
+  not add Atlassian, Amplitude, Slack or other general connectors. Users add those themselves, and
+  a second declaration gives a duplicate, frozen set of tools.
+- Do not re-introduce `plugins/*/data/` or `plugins/*/pm-assistant/`. They moved to the
+  `pm-assistant-mcp` repo (v0.4.0).
+- Do not install the Anthropic `product-management` plugin alongside this. This plugin is a fork
+  of it, and both together cause duplicate-skill warnings.
+- Skills call each other as `/write-prd` etc. That works: verified 2026-11-10 with Claude Code
+  2.1.322. The skill list shows `astraler-mobile-pm:write-prd`, and the bare `/write-prd` still
+  resolves when no other plugin has the same name.
+- Test a change without installing: `claude --plugin-dir plugins/astraler-mobile-pm`.
+  `claude plugin validate .` and `claude plugin validate plugins/astraler-mobile-pm` check the
+  manifests.
+- `docs/PM-Assistant-*.md` and `docs/GA4-*.md` are carried over from the Desktop version and
+  still describe Desktop setup in places.
