@@ -74,6 +74,19 @@ Thiết kế: [DESIGN.md § 9](DESIGN.md). Code nằm ở `kb/` (worker, sync, e
   Mức mục, chế độ semantic: R@1 91%, R@5 100%. Hybrid đang **kém hơn** semantic, vì keyword
   yếu với câu tiếng Việt (tài liệu viết bằng tiếng Anh) mà RRF lại cho hai bên trọng số ngang nhau.
 
+**Ảnh (thử ngày 2026-11-10):**
+- 3 ảnh tách từ PDF gốc theo `kb/images/manifest.json` bằng `node kb/sync/images.mjs`.
+- Mỗi ảnh lưu vào R2 và được Llama 4 Scout (Workers AI) mô tả. Phần mô tả được embed thành một
+  mục `kind='image'`.
+- `get_section` trả cả ảnh gốc (MCP image content) lẫn link có chữ ký, hạn 1 giờ. Sửa chữ ký,
+  bỏ chữ ký hay link hết hạn đều bị 403.
+- Tìm bằng câu tiếng Việt: ảnh ở hạng 1–2 cả 4 câu thử. Eval chữ không đổi, tức không bị tụt điểm.
+- **Yếu:** Llama 4 Scout chép chữ trong ảnh sai nhiều ("Calculate standard error…" thành
+  "Cataloged…", "By Use Case" thành "By User Case"). Phần mô tả dùng tốt để tìm, nhưng câu trả
+  lời phải dựa vào ảnh gốc. Đã chuyển sang **mô tả do Claude viết trong phiên**:
+  `kb/images/captions/`, khai `caption_file` trong manifest, đã đối chiếu với ảnh. Worker chỉ tự
+  gọi model vision khi ảnh không có `caption_file`. Quy trình ghi trong `kb/README.md`.
+
 **Còn lại:**
 1. Thêm vào eval những câu hỏi tra mã và tên riêng (tên event, `raw_subscription_events`, ARPPU),
    vì đây là chỗ keyword có lợi. Sau đó mới chọn chế độ mặc định hoặc trọng số RRF. Không chỉnh
