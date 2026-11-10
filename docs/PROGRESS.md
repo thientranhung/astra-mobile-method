@@ -52,6 +52,36 @@ Cập nhật 2026-11-10. Thiết kế: [DESIGN.md](DESIGN.md). Repo gốc để 
 3. `docs/PM-Assistant-*.md` và `docs/GA4-*.md` vẫn mô tả cách cài Desktop. Viết lại hoặc bỏ đi.
    Bộ sinh `.docx` không chuyển sang repo này.
 
+## Kho kiến thức trên Cloudflare (2026-11-10)
+
+Thiết kế: [DESIGN.md § 9](DESIGN.md). Code nằm ở `kb/` (worker, sync, eval).
+
+**Đã chạy thật:**
+- Worker `https://astraler-pm-kb.thien-tranhung.workers.dev`, account `6c1e5df4…`.
+- D1 `astraler-pm-kb`, Vectorize `astraler-pm-kb-bge-m3`, R2 `astraler-pm-kb-raw`, KV `astraler-pm-kb-oauth`.
+- Key mới nằm ở Keychain `astraler-pm-kb-api-key`. Không có key thì `/search`, `/docs`, `/mcp` đều trả 401.
+- Sync lần đầu từ GitLab @ `76c074e`: 23 tài liệu, 758 mục, embed đủ 758. Chạy lại ra 0 thay đổi.
+- Eval (`kb/eval/results/2026-11-10-first.json`): 25 câu, 2 câu ngoài kho không tính điểm.
+  Mức tài liệu, so với Chroma cũ trên cùng 23 câu:
+
+  | | R@1 en | R@1 vi | R@5 en | R@5 vi |
+  |---|---|---|---|---|
+  | Chroma cũ (MiniLM) | 91% | **50%** | 100% | 83% |
+  | Mới, semantic | 100% | **92%** | 100% | 100% |
+  | Mới, hybrid | 91% | 83% | 100% | 100% |
+  | Mới, keyword | 91% | 67% | 100% | 75% |
+
+  Mức mục, chế độ semantic: R@1 91%, R@5 100%. Hybrid đang **kém hơn** semantic, vì keyword
+  yếu với câu tiếng Việt (tài liệu viết bằng tiếng Anh) mà RRF lại cho hai bên trọng số ngang nhau.
+
+**Còn lại:**
+1. Thêm vào eval những câu hỏi tra mã và tên riêng (tên event, `raw_subscription_events`, ARPPU),
+   vì đây là chỗ keyword có lợi. Sau đó mới chọn chế độ mặc định hoặc trọng số RRF. Không chỉnh
+   theo đúng bộ 25 câu này.
+2. ~~GitHub Actions~~: anh quyết không dùng (2026-11-10). Sync chạy tay: `node kb/sync/sync.mjs`
+   (thêm `--dry-run` để xem trước).
+3. Nối plugin (19 chỗ gọi `search_knowledge`, `.mcp.json`): chờ anh duyệt.
+
 ## Đang chặn
 
 - `pm-assistant` chưa cài trên máy:

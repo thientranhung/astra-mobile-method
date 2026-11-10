@@ -57,3 +57,8 @@ docs/node_modules/
 ga4-sa.json
 *service-account*.json
 application_default_credentials.json
+
+# KB worker
+kb/worker/node_modules/
+kb/worker/.wrangler/
+kb/eval/results/
