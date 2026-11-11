@@ -7,7 +7,7 @@ argument-hint: "<experiment idea>  |  setup <experiment page or spec>  |  review
 # Write Experiment
 
 > Based on team document: **Experiments Template** (Confluence, space PM, owned by the CPO). The
-> Amplitude setup in Step 7 follows the team's Amplitude Experiment setup skill (Minh Hồ, v2) —
+> Amplitude setup in Step 7 follows the team's Amplitude Experiment setup skill (v2) —
 > the team's conventions, not the template's.
 
 > If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).

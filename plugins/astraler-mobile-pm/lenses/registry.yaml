@@ -1,0 +1,26 @@
+# Review lenses: one role's way of questioning a document.
+# /astra-mobile-review-board reads this list and runs every lens in `order`.
+# Add a lens: write skills/astra-mobile-<role>/SKILL.md with a "## Lens checks" section,
+# then add an entry here. See lenses/README.md. Roles, never personal names.
+
+lenses:
+  - role: ceo
+    skill: astra-mobile-ceo
+    order: 1
+    asks: "Is this the right problem?"
+    when: "bets, roadmap, proposals, a metric drop, a post-mortem"
+    sources: "5 Whys (Toyota; 1C Việt Nam article), the leadership's meeting method"
+
+  - role: cpo
+    skill: astra-mobile-cpo
+    order: 2
+    asks: "Is this done the right way?"
+    when: "PRDs, bets, experiment pages, roadmap changes, proposals"
+    sources: "standards/ (PRD and Bet Quality Bars, Experiments Template), CHALLENGE.md"
+
+  - role: da
+    skill: astra-mobile-da
+    order: 3
+    asks: "Can we measure it, and is the number right?"
+    when: "any document with numbers, new events, experiments and feature flags"
+    sources: "EVIDENCE.md, Data Taxonomy Governance Playbook, the team's Amplitude playbooks (knowledge base)"

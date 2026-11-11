@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repo is
 
 This is **not** a typical application codebase. It is the distribution repo for the
-**`astraler-mobile-pm` Claude Code plugin**, an AI toolkit for mobile Product Managers: 37 skills
+**`astraler-mobile-pm` Claude Code plugin**, an AI toolkit for mobile Product Managers: 41 skills
 and 1 command, a plugin/marketplace manifest, the team document standards, and a validator. There
 is no application to build or run, and no test suite.
 
@@ -115,7 +115,7 @@ says so, and that check still has to be raised with him.
 
 `/astra-mobile-write-experiment` encodes a third: his **Experiments Template** (space PM). There is no rubric;
 the review pass reads the template's own prompts as checks and says so. Its Amplitude setup step
-follows a team skill by Minh Hồ (*Amplitude experiment setup*, v2). Those conventions are the
+follows a team skill (*Amplitude experiment setup*, v2). Those conventions are the
 team's, not the CPO's, and are labelled that way.
 
 All three snapshots are `unverified` until their source pages are reachable and synced with
@@ -154,10 +154,17 @@ session, with no re-run of `/astra-mobile-project-init`.
 - **Every skill and command is named `astra-mobile-<name>`** (folder, frontmatter `name`, and every
   `/astra-mobile-…` reference), so nothing collides with other plugins. A new skill follows the same rule;
   the validator fails on a `/slash` reference to a name that does not exist.
+- **Review lenses are named by role, never by person** (`astra-mobile-ceo`, `-cpo`, `-da`). Skills cite
+  sources by role and document title, not by name. A new lens is a skill plus an entry in
+  `plugins/astraler-mobile-pm/lenses/registry.yaml`; `/astra-mobile-review-board` reads that list.
 - The plugin is meant to be installed per mobile project folder (`--scope local` or `project`). The
   session hook loads the PM rules only where `.claude/astraler-pm.json` exists.
 
-- `.mcp.json` declares only the plugin's own servers (`astraler-pm`, `astraler-pm-kb`) and `apple-docs`,
+- `astraler-pm-kb` is **not** in `.mcp.json`: users install it once per machine (`claude mcp add --scope user
+  --transport http astraler-pm-kb …/mcp`), so one sign-in serves every folder. Don't re-add it.
+  In a PM folder the session hook checks `~/.claude.json` and `.mcp.json` for it and, when it is
+  missing, tells the model to suggest the install command once (`ASTRALER_PM_NO_KB_HINT=1` silences it).
+- `.mcp.json` declares only the plugin's own server (`astraler-pm`) and `apple-docs`,
   `android-docs`, `figma-astraler-mcp`. Do not add Atlassian, Amplitude, Slack or other general connectors. Users add those themselves, and
   a second declaration gives a duplicate, frozen set of tools.
 - Do not re-add a local knowledge base (Chroma, Docling, `bundled_data/`) to `astraler-pm-server`. The KB is

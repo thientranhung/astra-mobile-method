@@ -1,7 +1,7 @@
 # astraler-mobile-pm
 
 A toolkit for Astraler's mobile Product Managers in [Claude Code](https://docs.claude.com/en/docs/claude-code).
-It has 37 skills and 1 command covering the PM workflow: discovery, triage, strategy, business case,
+It has 41 skills and 1 command covering the PM workflow: discovery, triage, strategy, business case,
 personas, quarterly bets, PRDs, sprint planning, experiments, ASO, reviews, release notes and weekly
 reporting.
 
@@ -20,8 +20,8 @@ Install it per mobile project folder (`--scope local` or `--scope project`), not
 machine. Every command is prefixed `/astra-mobile-` so it never collides with other plugins.
 
 The plugin brings its own MCP server (`astraler-pm-server/`, started with `uv`) for project context,
-calculations, App Store Connect and GA4, plus the `astraler-pm-kb` knowledge base. Only `uv` needs
-to be installed. The repo root `README.md` has the full steps.
+calculations, App Store Connect and GA4. Only `uv` needs to be installed. The `astraler-pm-kb`
+knowledge base is installed separately, once per machine: `claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`. The repo root `README.md` has the full steps.
 
 ## Commands
 
@@ -67,6 +67,17 @@ to be installed. The repo root `README.md` has the full steps.
 
 `/astra-mobile-pre-mortem` — assume it failed, convert each cause into a tripwire with a metric, threshold and
 owner
+
+### Review lenses (3 + board) — one role's questions each, see [lenses/](lenses/README.md)
+
+| Command | Asks |
+|---|---|
+| `/astra-mobile-ceo` | Is this the right problem? 5 Whys to the root, naming the causes the room hasn't. Live in a meeting, on meeting notes, or on a document |
+| `/astra-mobile-cpo` | Is this done the right way? The CPO's quality bars and template, plus why this, why now, why not cheaper |
+| `/astra-mobile-da` | Can we measure it, and is the number right? Evidence, fair comparisons, taxonomy, experiment setup |
+| `/astra-mobile-review-board` | Every lens on one document, independently, merged into one fix list. `party` runs it as a meeting: opening positions, cross-talk, the PM's turn, decisions |
+
+More lenses (engineering lead, design, marketing…) are added through `lenses/registry.yaml`.
 
 ### Playbooks (5) — operationalized team processes
 
@@ -126,8 +137,10 @@ Connect your analytics, tracker and knowledge tools for the best results. Withou
 the context manually — a skill names the gap in one line and carries on rather than substituting
 a weaker source.
 
-**Declared in `.mcp.json`:** `astraler-pm` (bundled server), `astraler-pm-kb` (knowledge base),
+**Declared in `.mcp.json`:** `astraler-pm` (bundled server),
 `apple-docs` and `android-docs` for platform documentation, and `figma-astraler-mcp` for design.
+
+**Installed once per machine:** `astraler-pm-kb`, the knowledge base (see above).
 
 **Everything else you add yourself** as a Claude Code plugin or with `claude mcp add`: Atlassian
 (Jira, Confluence), Amplitude, AppsFlyer, Slack, Linear, Notion and the rest. Confluence is where

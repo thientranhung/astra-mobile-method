@@ -1,7 +1,7 @@
 # astraler-mobile-pm
 
 A toolkit for Astraler's mobile Product Managers, packaged as a **Claude Code plugin**. It has
-37 skills and 1 command covering the PM workflow from market discovery to PRD, plus experiments,
+41 skills and 1 command covering the PM workflow from market discovery to PRD, plus experiments,
 ASO, reviews, release notes and weekly reporting. Documents follow the team's standards and are
 filed into the app's Confluence space.
 
@@ -19,8 +19,8 @@ Claude Code
     ├── hooks/session_start.py     loads the PM rules and the active app
     ├── astraler-pm-server/        bundled Python MCP server (27 tools): project context,
     │                              A/B test, sprint, ASO, release notes, taxonomy xlsx, GA4, App Store
-    └── .mcp.json                  astraler-pm (above), astraler-pm-kb (knowledge base on Cloudflare),
-                                   apple-docs, android-docs, figma-astraler-mcp
+    └── .mcp.json                  astraler-pm (above), apple-docs, android-docs, figma-astraler-mcp
+astraler-pm-kb (MCP, Cloudflare)   team knowledge base: installed separately, once per machine
 kb/                                the astraler-pm-kb Worker + sync/eval scripts (maintainers)
 ```
 
@@ -78,10 +78,20 @@ folders that are not mobile PM projects: the session hook loads the PM rules onl
 Every command starts with `/astra-mobile-`: type that and press Tab to see them all.
 
 Restart Claude Code. The first start of the bundled server takes a few seconds while `uv` builds
-its environment in `~/.claude-astraler-pm/_runtime/venv`. Then run `/mcp`, pick `astraler-pm-kb` and
-sign in once with the team key, so skills can search the knowledge base.
+its environment in `~/.claude-astraler-pm/_runtime/venv`.
 
-### 5. Connectors
+### 5. The knowledge base (`astraler-pm-kb`), once per machine
+
+It is not part of the plugin, so one sign-in serves every folder (and it works the same way in
+Claude Desktop and claude.ai):
+
+```bash
+claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp
+```
+
+In Claude Code run `/mcp`, pick `astraler-pm-kb`, Authenticate, and paste the team key.
+
+### 6. Connectors
 
 Atlassian (Jira and Confluence), Amplitude, Slack, Linear and the rest are **not** declared by this
 plugin. Add them as Claude Code plugins or with `claude mcp add`. See
@@ -138,7 +148,7 @@ of it, and the duplicate skills collide.
 | Problem | Fix |
 |---|---|
 | `astraler-pm` tools missing | `which uv` (step 1); `/mcp` shows server status. Delete `~/.claude-astraler-pm/_runtime/venv` to force a rebuild |
-| Knowledge search fails | `/mcp` → `astraler-pm-kb` → sign in with the team key |
+| Knowledge search fails | Not installed: step 5. Installed: `/mcp` → `astraler-pm-kb` → sign in with the team key |
 | Skills ask for the app every time | No `.claude/astraler-pm.json` in this folder: run `/astra-mobile-project-init <slug>` here |
 | A document was saved to `pm-docs/` instead of Confluence | The Atlassian connector isn't connected, or the target folder wasn't found. The skill names which |
 

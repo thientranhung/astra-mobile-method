@@ -57,7 +57,7 @@ Cập nhật 2026-11-10. Thiết kế: [DESIGN.md](DESIGN.md). Repo gốc để 
 Thiết kế: [DESIGN.md § 9](DESIGN.md). Code nằm ở `kb/` (worker, sync, eval).
 
 **Đã chạy thật:**
-- Worker `https://astraler-pm-kb.thien-tranhung.workers.dev`, account `6c1e5df4…`.
+- Worker `https://pm.kb.astraler.com`, account công ty `0f7fa74a…` (chuyển từ account cá nhân ngày 2026-11-11; eval cấp mục r@1 0.784 → 0.811, cấp tài liệu không đổi).
 - D1 `astraler-pm-kb`, Vectorize `astraler-pm-kb-bge-m3`, R2 `astraler-pm-kb-raw`, KV `astraler-pm-kb-oauth`.
 - Key mới nằm ở Keychain `astraler-pm-kb-api-key`. Không có key thì `/search`, `/docs`, `/mcp` đều trả 401.
 - Sync lần đầu từ GitLab @ `76c074e`: 23 tài liệu, 758 mục, embed đủ 758. Chạy lại ra 0 thay đổi.

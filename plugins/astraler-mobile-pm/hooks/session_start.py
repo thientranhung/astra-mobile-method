@@ -21,6 +21,10 @@ ROOT = Path(os.environ.get("CLAUDE_PLUGIN_ROOT", Path(__file__).resolve().parent
 PROMPT = ROOT / "setup" / "pm-assistant.md"
 INJECT = ("MANDATORY RULES", "SKILL vs TOOL", "KNOWLEDGE BASE")
 POINTER = ".claude/astraler-pm.json"
+KB_NAME = "astraler-pm-kb"
+KB_HOSTS = ("pm.kb.astraler.com", "astraler-pm-kb.")  # current domain; old workers.dev name
+KB_INSTALL = ("claude mcp add --scope user --transport http astraler-pm-kb "
+              "https://pm.kb.astraler.com/mcp")
 
 
 def sections(text: str) -> str:
@@ -41,6 +45,38 @@ def active_app() -> tuple[str | None, str]:
     except (OSError, ValueError) as e:
         return None, f"{f} is not valid JSON ({e})"
     return (slug or None), str(f)
+
+
+def kb_installed(project: Path) -> bool | None:
+    """Is the knowledge-base MCP configured for this folder? None when it can't be told.
+
+    The KB is not declared by the plugin; the PM adds it with `claude mcp add`. That lands in
+    ~/.claude.json (user scope: top-level mcpServers; local scope: projects[<dir>].mcpServers)
+    or in the project's .mcp.json (project scope). Any server whose URL is the KB counts too,
+    whatever the PM named it.
+    """
+    def has(servers) -> bool:
+        if not isinstance(servers, dict):
+            return False
+        return any(name == KB_NAME or any(h in str((cfg or {}).get("url", "")) for h in KB_HOSTS)
+                   for name, cfg in servers.items())
+
+    found_config = False
+    cfg_dir = os.environ.get("CLAUDE_CONFIG_DIR")
+    for f in ([Path(cfg_dir) / ".claude.json"] if cfg_dir else []) + [Path.home() / ".claude.json"]:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        found_config = True
+        if has(d.get("mcpServers")) or has((d.get("projects") or {}).get(str(project), {}).get("mcpServers")):
+            return True
+    try:
+        if has(json.loads((project / ".mcp.json").read_text(encoding="utf-8")).get("mcpServers")):
+            return True
+    except (OSError, ValueError):
+        pass
+    return False if found_config else None
 
 
 def main() -> None:
@@ -66,6 +102,13 @@ def main() -> None:
     print(f"Full PM Assistant prompt (tool list, quick commands, workflow): {PROMPT}")
     print(f"Team document standards: {ROOT / 'standards' / 'registry.yaml'}")
     print(f"\nactive_app: {slug}   (from {where})")
+    if not os.environ.get("ASTRALER_PM_NO_KB_HINT") and kb_installed(Path(where).parent.parent) is False:
+        print(f"\nKNOWLEDGE BASE NOT INSTALLED: the `{KB_NAME}` MCP server is not configured on this machine, "
+              "so search_knowledge / get_section / get_document / list_documents are unavailable. "
+              "In your first reply, tell the PM once, in their language, that skills work better with it and "
+              f"suggest installing it in a terminal (once per machine):\n    {KB_INSTALL}\n"
+              f"then `/mcp` -> {KB_NAME} -> Authenticate with the team key, and restart Claude Code. "
+              "Do not repeat this later in the session.")
     print("</astraler-mobile-pm>")
 
 

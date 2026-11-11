@@ -148,7 +148,7 @@ lại.
 
 Anh chốt ngày 2026-11-10:
 - dựng instance **riêng**, không dùng chung `astraler-news`;
-- đặt trên account Cloudflare cá nhân `Thien.tranhung@gmail.com's Account` (`6c1e5df4…`);
+- đặt trên account Cloudflare công ty `Minhuyendo@gmail.com's Account` (`0f7fa74a…`), chuyển từ account cá nhân `6c1e5df4…` ngày 2026-11-11;
 - dùng **một API key duy nhất**, cùng kiểu với `astraler-news`.
 
 Ở lại Cloudflare, không dùng Supabase: `bge-m3` đa ngôn ngữ có sẵn, chi phí nằm trong gói Workers Paid.

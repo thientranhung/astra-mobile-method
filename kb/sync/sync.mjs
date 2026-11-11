@@ -18,7 +18,7 @@ const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 
-const BASE = process.env.KB_URL ?? 'https://astraler-pm-kb.thien-tranhung.workers.dev';
+const BASE = process.env.KB_URL ?? 'https://pm.kb.astraler.com';
 const REPO = process.env.KB_UPSTREAM_REPO ?? 'https://gitlab.com/hunghoang/pm-assistant-mcp.git';
 const RAW_SUBDIR = 'src/pm_assistant/bundled_data/raw';
 const DRY = flag('--dry-run');

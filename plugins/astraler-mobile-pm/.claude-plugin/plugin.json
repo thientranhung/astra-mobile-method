@@ -1,6 +1,6 @@
 {
   "name": "astraler-mobile-pm",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "AI toolkit for Mobile Product Managers in Claude Code: discovery, triage, strategy (PSM), business case, personas, quarterly bets, PRD, sprint planning, A/B test, ASO, app reviews, release notes, knowledge base, metrics, competitor analysis. Team document standards live in standards/ and are synced from Confluence with /astra-mobile-sync-standards.",
   "author": {
     "name": "Astraler Technology"

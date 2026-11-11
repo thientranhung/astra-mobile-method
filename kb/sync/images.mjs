@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 const DRY = args.includes('--dry-run');
 const OUT = opt('--extract-to');   // only extract the images into this folder (for writing captions), push nothing
-const BASE = process.env.KB_URL ?? 'https://astraler-pm-kb.thien-tranhung.workers.dev';
+const BASE = process.env.KB_URL ?? 'https://pm.kb.astraler.com';
 const REPO = process.env.KB_UPSTREAM_REPO ?? 'https://gitlab.com/hunghoang/pm-assistant-mcp.git';
 const here = dirname(fileURLToPath(import.meta.url));
 const log = (...a) => console.log(new Date().toISOString(), ...a);
