@@ -1,6 +1,6 @@
 """Pydantic models for PM Assistant tool inputs and outputs."""
 
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -216,7 +216,14 @@ class TaxonomyExportInput(BaseModel):
 # app-level context (Figma flows, analytics IDs, team info).
 # When extending: bump PROJECT_CONTEXT_SCHEMA_VERSION and add migration in project_context.py.
 
-PROJECT_CONTEXT_SCHEMA_VERSION = 5
+PROJECT_CONTEXT_SCHEMA_VERSION = 6  # 6: stage + waiting_on (2026-11-11)
+
+# Where the app is in its life. The first three follow the PM Workflow stages in
+# setup/pm-assistant.md (1-2 discovery, 3-5 strategy, 6-7 definition); the rest come after the PRD.
+# Unset means an app from before v6: treat it as `growth`, a live app.
+PROJECT_STAGES = ("discovery", "strategy", "definition", "design", "build", "launch", "growth")
+PRE_LAUNCH_STAGES = ("discovery", "strategy", "definition", "design", "build")
+ProjectStage = Literal["discovery", "strategy", "definition", "design", "build", "launch", "growth"]
 
 
 class ProjectAppInfo(BaseModel):
@@ -488,9 +495,19 @@ class ProjectBlockedAnalysis(BaseModel):
     notes: Optional[str] = Field(default=None, description="What would fix it, or why it is harder than it looks.")
 
 
+class ProjectWaitingOn(BaseModel):
+    what: str = Field(min_length=1, description="What the project is waiting for. Example: 'Figma screens from the designer'")
+    who: Optional[str] = Field(default=None, description="Who it is waiting on. Example: 'design team'")
+    since: Optional[str] = Field(default=None, description="ISO date the wait started. Example: '2026-11-11'")
+    expected: Optional[str] = Field(default=None, description="ISO date it is expected. Past this date the session hook flags it as overdue.")
+    notes: Optional[str] = Field(default=None, description="Anything that changes what to do meanwhile.")
+
+
 class ProjectContext(BaseModel):
     schema_version: int = Field(default=PROJECT_CONTEXT_SCHEMA_VERSION)
     app: ProjectAppInfo
+    stage: Optional[ProjectStage] = Field(default=None, description="discovery | strategy | definition | design | build | launch | growth. Before `launch`, missing Figma, analytics or a tracker is expected, not a gap. Unset = a live app (growth). Suggested skills per stage: setup/stages.json.")
+    waiting_on: list[ProjectWaitingOn] = Field(default_factory=list, max_length=30, description="External things the project is waiting for, e.g. Figma from the designer. Append with `waiting_on[+]`; remove an entry when it arrives.")
     figma: ProjectFigmaContext = Field(default_factory=ProjectFigmaContext)
     analytics: ProjectAnalyticsContext = Field(default_factory=ProjectAnalyticsContext)
     team: ProjectTeamContext = Field(default_factory=ProjectTeamContext)

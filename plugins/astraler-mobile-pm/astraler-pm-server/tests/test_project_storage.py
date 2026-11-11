@@ -40,7 +40,7 @@ def test_migration_copies_and_never_touches_legacy(homes):
     target = home / "my-app" / "project.json"
     data = json.loads(target.read_text())
     assert data["$schema"] == "../_shared/project.schema.json"
-    assert data["schema_version"] == 5 and data["app"]["slug"] == "my-app"
+    assert data["schema_version"] == 6 and data["app"]["slug"] == "my-app"
     assert (home / "_shared" / "app-store-connect.json").is_file()
     assert (home / "_runtime" / "migration.json").is_file()
     assert storage.project_slugs() == ["my-app"]
@@ -65,3 +65,52 @@ def test_newer_schema_is_refused(homes):
     p.write_text(json.dumps({"schema_version": 99, "app": {"slug": "future", "name": "F"}}))
     with pytest.raises(ValueError, match="newer than"):
         _parse_manifest_file(p)
+
+
+def test_v5_manifest_loads_without_stage_and_keeps_it_on_write(homes):
+    """A v5 file (no stage, no waiting_on) reads as unset, then a v6 write round-trips both."""
+    from pm_assistant.tools.project_context import _parse_manifest_file, _write_manifest
+    home, _ = homes
+    p = home / "old" / "project.json"
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"schema_version": 5, "app": {"slug": "old", "name": "Old"}}))
+    ctx = _parse_manifest_file(p)
+    assert ctx.stage is None and ctx.waiting_on == [] and ctx.schema_version == 6
+
+    ctx = ctx.model_copy(update={"stage": "design"})
+    from pm_assistant.models.schemas import ProjectWaitingOn
+    ctx.waiting_on.append(ProjectWaitingOn(what="Figma", expected="2026-11-20"))
+    _write_manifest(p, ctx)
+    again = _parse_manifest_file(p)
+    assert again.stage == "design" and again.waiting_on[0].what == "Figma"
+
+
+def test_unknown_stage_is_rejected(homes):
+    from pm_assistant.tools.project_context import _parse_manifest_file
+    home, _ = homes
+    p = home / "bad" / "project.json"
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"schema_version": 6, "app": {"slug": "bad", "name": "B"}, "stage": "beta"}))
+    with pytest.raises(Exception, match="stage"):
+        _parse_manifest_file(p)
+
+
+def test_get_project_context_shows_stage_and_overdue_wait(homes):
+    import asyncio
+    from fastmcp import FastMCP
+    from pm_assistant.tools.project_context import register_project_context_tools
+    home, _ = homes
+    p = home / "spark" / "project.json"
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"schema_version": 6, "app": {"slug": "spark", "name": "Spark"}, "stage": "design",
+                             "waiting_on": [{"what": "Figma screens", "who": "designer", "expected": "2000-01-01"}]}))
+    mcp = FastMCP("t")
+    register_project_context_tools(mcp)
+    from fastmcp import Client
+
+    async def call():
+        async with Client(mcp) as c:
+            return await c.call_tool("get_project_context", {"input": {"slug": "spark"}})
+    text = asyncio.run(call()).content[0].text
+    assert "**Stage:** design (pre-launch)" in text
+    assert "Figma screens" in text and "overdue" in text

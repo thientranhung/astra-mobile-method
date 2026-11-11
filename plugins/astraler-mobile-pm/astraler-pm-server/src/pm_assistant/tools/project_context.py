@@ -28,6 +28,7 @@ from pydantic import BaseModel, ValidationError
 
 from pm_assistant import storage
 from pm_assistant.models.schemas import (
+    PRE_LAUNCH_STAGES,
     PROJECT_CONTEXT_SCHEMA_VERSION,
     GetProjectContextInput,
     ProjectContext,
@@ -507,13 +508,39 @@ def register_project_context_tools(mcp: FastMCP) -> None:
         else:
             blocked_block = "  _(none recorded)_"
 
+        if ctx.stage in PRE_LAUNCH_STAGES:
+            stage_line = (
+                f"\n**Stage:** {ctx.stage} (pre-launch). Missing Figma, analytics or a tracker is "
+                "expected at this stage: say it once if it limits the answer, don't flag it as a gap "
+                "or ask for it."
+            )
+        elif ctx.stage:
+            stage_line = f"\n**Stage:** {ctx.stage}"
+        else:
+            stage_line = "\n**Stage:** not set (treated as growth, a live app)"
+        today = date.today().isoformat()
+        if ctx.waiting_on:
+            waiting_block = "\n".join(
+                f"  - **{w.what}**"
+                + (f" (from {w.who})" if w.who else "")
+                + (f", since {w.since}" if w.since else "")
+                + (f", expected {w.expected}" if w.expected else "")
+                + (" ⚠️ overdue" if w.expected and w.expected < today else "")
+                + (f"\n    - {w.notes}" if w.notes else "")
+                for w in ctx.waiting_on
+            )
+        else:
+            waiting_block = "  _(nothing)_"
+
         return (
-            f"# Project Context: {ctx.app.name} (`{ctx.app.slug}`)\n\n"
+            f"# Project Context: {ctx.app.name} (`{ctx.app.slug}`)\n"
+            + stage_line + "\n\n"
             f"**Platforms:** {', '.join(ctx.app.platforms) or '?'}"
             + (f" — iOS: `{ctx.app.bundle_id_ios}`" if ctx.app.bundle_id_ios else "")
             + (f" — Android: `{ctx.app.bundle_id_android}`" if ctx.app.bundle_id_android else "")
             + (f"\n**Category:** {ctx.app.category}" if ctx.app.category else "")
             + f"\n**Last Figma refresh:** {stale_line}\n\n"
+            f"## Waiting On ({len(ctx.waiting_on)})\n{waiting_block}\n\n"
             f"## Figma Files\n{figma_block}\n\n"
             f"## Analytics\n{analytics_block}\n\n"
             f"## Monetization\n{mon_block}\n\n"

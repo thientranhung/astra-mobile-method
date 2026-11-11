@@ -1,0 +1,61 @@
+{
+  "_comment": "App stages, in order. The manifest's `stage` field names one of these keys. The session hook prints the active stage's goal, its suggested skills and what is expected to be missing; skills read `stage` from get_project_context. Edit this file, not the skills, to change what a stage suggests. The first three follow the PM Workflow stages in setup/pm-assistant.md. An unset stage means an app from before schema v6: treat it as growth.",
+  "stages": {
+    "discovery": {
+      "workflow": "PM Workflow stages 1-2",
+      "pre_launch": true,
+      "goal": "Find a problem worth solving and decide whether to look deeper.",
+      "skills": ["astra-mobile-opportunity-map", "astra-mobile-triage-brief", "astra-mobile-competitive-brief", "astra-mobile-aso-keywords", "astra-mobile-knowledge-search"],
+      "not_yet": ["Figma", "analytics", "tracker"],
+      "exit": "A triage brief the team agrees to take further."
+    },
+    "strategy": {
+      "workflow": "PM Workflow stages 3-5",
+      "pre_launch": true,
+      "goal": "Define the strategy and prove the business case before any build.",
+      "skills": ["astra-mobile-growth-strategy-canvas", "astra-mobile-lean-business-case", "astra-mobile-idea-evaluation", "astra-mobile-competitive-brief", "astra-mobile-ceo"],
+      "not_yet": ["Figma", "analytics", "tracker"],
+      "exit": "A GO on the lean business case (the stage 4 gate)."
+    },
+    "definition": {
+      "workflow": "PM Workflow stages 6-7",
+      "pre_launch": true,
+      "goal": "Say exactly what to build and how it will be measured.",
+      "skills": ["astra-mobile-user-persona", "astra-mobile-write-prd", "astra-mobile-data-taxonomy", "astra-mobile-pre-mortem", "astra-mobile-review-board"],
+      "not_yet": ["Figma", "analytics", "tracker"],
+      "exit": "PRD approved, Ready for dev; the event taxonomy for v1 defined."
+    },
+    "design": {
+      "workflow": "after the PRD",
+      "pre_launch": true,
+      "goal": "Turn the PRD into screens; keep the spec and the tracking plan in step with the design.",
+      "skills": ["astra-mobile-write-prd", "astra-mobile-data-taxonomy", "astra-mobile-pre-mortem", "astra-mobile-review-board", "astra-mobile-project-init"],
+      "not_yet": ["analytics", "tracker"],
+      "exit": "Figma handed over; run /astra-mobile-project-init <slug> refresh to record its files and flows."
+    },
+    "build": {
+      "workflow": "after the PRD",
+      "pre_launch": true,
+      "goal": "Build v1 with tracking in it from day one.",
+      "skills": ["astra-mobile-sprint-planning", "astra-mobile-data-taxonomy", "astra-mobile-write-experiment", "astra-mobile-release-notes", "astra-mobile-pre-mortem"],
+      "not_yet": ["live analytics data"],
+      "exit": "v1 submitted to the stores; events verified on the development environment."
+    },
+    "launch": {
+      "workflow": "after the PRD",
+      "pre_launch": false,
+      "goal": "Ship, get the store listing right, read the first numbers.",
+      "skills": ["astra-mobile-release-notes", "astra-mobile-aso-keywords", "astra-mobile-app-review-analysis", "astra-mobile-first-product-analysis", "astra-mobile-weekly-report"],
+      "not_yet": [],
+      "exit": "A first product analysis with a baseline for every core metric."
+    },
+    "growth": {
+      "workflow": "live app",
+      "pre_launch": false,
+      "goal": "Grow a live app: quarterly bets, experiments, diagnostics.",
+      "skills": ["astra-mobile-weekly-report", "astra-mobile-metrics-review", "astra-mobile-write-bet", "astra-mobile-write-experiment", "astra-mobile-experiment-analysis", "astra-mobile-metric-investigation", "astra-mobile-ceo"],
+      "not_yet": [],
+      "exit": ""
+    }
+  }
+}

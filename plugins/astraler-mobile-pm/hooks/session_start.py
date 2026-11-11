@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(os.environ.get("CLAUDE_PLUGIN_ROOT", Path(__file__).resolve().parent.parent))
@@ -79,6 +80,55 @@ def kb_installed(project: Path) -> bool | None:
     return False if found_config else None
 
 
+def data_root() -> Path:
+    """Same lookup as pm_assistant.storage.data_root (the hook can't import the server)."""
+    for var in ("ASTRALER_PM_HOME", "PM_DATA_DIR"):
+        if os.environ.get(var):
+            return Path(os.environ[var]).expanduser()
+    return Path.home() / ".claude-astraler-pm"
+
+
+def stage_lines(slug: str) -> list[str]:
+    """The app's stage, what it suggests, and what the project is waiting on. Empty on any error."""
+    try:
+        m = json.loads((data_root() / slug / "project.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    out: list[str] = []
+    stage = m.get("stage")
+    try:
+        stages = json.loads((ROOT / "setup" / "stages.json").read_text(encoding="utf-8"))["stages"]
+    except (OSError, ValueError, KeyError):
+        stages = {}
+    s = stages.get(stage or "", {})
+    if not stage:
+        out.append("stage: not set (treated as growth, a live app). Set it with `/astra-mobile-project-init "
+                   f"{slug} fill` if the app has not launched yet.")
+    elif s.get("pre_launch"):
+        missing = ", ".join(s.get("not_yet") or []) or "live data"
+        out.append(f"stage: {stage} (pre-launch). {s.get('goal', '')}")
+        out.append(f"At this stage, having no {missing} yet is EXPECTED: never flag it as a gap, warn that "
+                   "skills degrade, or ask the PM for it. If it limits an answer, say so in one line and work "
+                   "with what exists.")
+    else:
+        out.append(f"stage: {stage}. {s.get('goal', '')}")
+    if s.get("skills"):
+        out.append("Suggested skills at this stage: " + ", ".join("/" + k for k in s["skills"]))
+    if s.get("exit"):
+        out.append(f"Stage is done when: {s['exit']}")
+    waits = [w for w in (m.get("waiting_on") or []) if isinstance(w, dict) and w.get("what")]
+    if waits:
+        today = date.today().isoformat()
+        out.append("Waiting on:")
+        for w in waits:
+            line = f"  - {w['what']}" + (f" (from {w['who']})" if w.get("who") else "")
+            line += f", since {w['since']}" if w.get("since") else ""
+            if w.get("expected"):
+                line += f", expected {w['expected']}" + (" — OVERDUE: mention it to the PM once" if w["expected"] < today else "")
+            out.append(line)
+    return out
+
+
 def main() -> None:
     try:
         sys.stdin.read()  # hook input; unused
@@ -102,6 +152,8 @@ def main() -> None:
     print(f"Full PM Assistant prompt (tool list, quick commands, workflow): {PROMPT}")
     print(f"Team document standards: {ROOT / 'standards' / 'registry.yaml'}")
     print(f"\nactive_app: {slug}   (from {where})")
+    for line in stage_lines(slug):
+        print(line)
     if not os.environ.get("ASTRALER_PM_NO_KB_HINT") and kb_installed(Path(where).parent.parent) is False:
         print(f"\nKNOWLEDGE BASE NOT INSTALLED: the `{KB_NAME}` MCP server is not configured on this machine, "
               "so search_knowledge / get_section / get_document / list_documents are unavailable. "

@@ -92,7 +92,10 @@ read it via `get_project_context`. The project folder has room for more files la
 snapshots, sqlite). `_shared/` holds account-wide config (the App Store Connect key pointer and its
 write audit log); slugs cannot start with `_`. On first start the server **copies** manifests and the
 App Store config from the old `~/.claude-pm-data/` and never modifies that folder. The schema is
-**`schema_version: 5`** (`astraler-pm-server/src/pm_assistant/models/schemas.py`). Don't add prompts
+**`schema_version: 6`** (`astraler-pm-server/src/pm_assistant/models/schemas.py`). v6 added `stage`
+(discovery → growth; unset means a live app) and `waiting_on`. The session hook prints both, and
+`setup/stages.json` lists each stage's goal, suggested skills and what is not due yet. Before
+`launch`, a missing Figma, analytics project or tracker is expected, not a gap. Don't add prompts
 asking the PM for Figma URLs or analytics IDs.
 
 **The active app is per working folder.** `/astra-mobile-project-init` writes `.claude/astraler-pm.json`

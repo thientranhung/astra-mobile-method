@@ -74,6 +74,15 @@ The manifest is the single source of truth for this app — no separate `team-co
 - **Target markets** (optional) — e.g. Vietnam, Southeast Asia
 - **App Store URL** / **Play Store URL** (optional)
 
+**Stage** — ask this right after the app's identity, because it decides what the rest of the wizard
+expects. Offer the list from `setup/stages.json` with one line each:
+`discovery` (stages 1-2) · `strategy` (3-5) · `definition` (6-7, PRD) · `design` · `build` · `launch` · `growth` (live app).
+- **Before `launch`**, missing Figma, analytics or a tracker is normal. Ask for them as optional,
+  accept "not yet" without a warning, and don't tell the PM that skills degrade.
+- **Waiting on** (optional): anything the project is blocked on outside the team, such as "Figma
+  from the designer". Record `what`, `who`, `since` (today if unsure) and `expected` if the PM
+  knows it. The session hook shows it every session and flags it once it is overdue.
+
 **Figma** (flexible — pick the mode that matches the team's Figma organization)
 
 Ask PM which layout they use, then branch:
@@ -92,7 +101,9 @@ Ask PM which layout they use, then branch:
 
 At least ONE URL is required for flow discovery. PM can also skip all Figma URLs — manifest will be saved without flows, they run `/astra-mobile-project-init <slug> refresh` later.
 
-**Analytics** — technically optional, but **nine skills degrade without it**. Skipping here is the single most common reason a later skill asks the PM for something the manifest was supposed to hold. Say so when the PM tries to skip, and offer `fill` mode for later rather than treating it as settled.
+**Analytics** — for a pre-launch stage, ask once as optional and move on: there is nothing to
+measure yet, and `fill` adds it when the project exists. For `launch` and `growth`: technically
+optional, but **nine skills degrade without it**. Skipping here is the single most common reason a later skill asks the PM for something the manifest was supposed to hold. Say so when the PM tries to skip, and offer `fill` mode for later rather than treating it as settled.
 
 - **Amplitude project ID** — numeric project id. Without it: `/astra-mobile-metrics-review`, `/astra-mobile-metric-investigation`, `/astra-mobile-retention-deep-dive`, `/astra-mobile-activation-audit`, `/astra-mobile-feature-health-check`, `/astra-mobile-experiment-analysis`, `/astra-mobile-ab-test-analysis`, `/astra-mobile-diagnose-monetization`, `/astra-mobile-diagnose-acquisition` all fall back to asking which project to query
 - **GA4 property id** — legacy, safe to skip. Acquisition comes from `~~attribution` (AppsFlyer); `/astra-mobile-weekly-report` moved to Amplitude in v0.10.0. Only `/astra-mobile-first-product-analysis` still touches GA4, as its third choice
@@ -195,6 +206,7 @@ Fill mode exists because analytics IDs and revenue figures arrive after the Figm
 
 | Gap | What stays broken |
 |-----|-------------------|
+| `stage` | skills assume a live app and treat missing Figma or analytics as gaps |
 | `analytics.amplitude.project_id` | nine skills ask which project to query |
 | `analytics.amplitude.revenue` | ARPPU, churn and trial-to-paid can't be measured — every money conclusion stays a range |
 | `analytics.bigquery.dataset` | no reconciliation source for revenue and no cost data, so no CAC |
@@ -204,7 +216,10 @@ Fill mode exists because analytics IDs and revenue figures arrive after the Figm
 | no flow with `is_key_event: true` | "active user" is undefined, and every retention and activation number rests on it |
 | `monetization.primary_model` | monetization diagnostics can't pick a playbook |
 
-Only list the ones actually empty. If nothing is empty, say so and stop — don't invent work.
+Only list the ones actually empty. **Skip the rows the stage says are not due yet**: before `launch`,
+leave out the analytics, revenue, targets and Key Event rows, and mention them in one line
+("analytics comes after build; run fill again then"). Also offer to update `stage` and
+`waiting_on` if they have changed. If nothing is empty, say so and stop — don't invent work.
 
 **Step 3f.2 — Discover before asking.** Several gaps can be closed by querying rather than interviewing, and a discovered value is more reliable than a remembered one:
 
@@ -315,14 +330,16 @@ Work it in this order:
 
 ### Step 7: Build and save the ProjectContext
 
-Construct a `ProjectContext` object matching the pydantic schema v2:
+Construct a `ProjectContext` object matching the current pydantic schema (`schema_version` is
+filled in by the server; don't set it):
 
 ```python
 ProjectContext(
-  schema_version=2,
   app=ProjectAppInfo(slug=..., name=..., bundle_id_ios=..., bundle_id_android=...,
                      platforms=[...], category=..., target_markets=[...],
                      app_store_url=..., play_store_url=...),
+  stage="design",                      # one of setup/stages.json; unset = live app
+  waiting_on=[ProjectWaitingOn(what="Figma screens", who="designer", since="2026-11-11", expected=...)],
   figma=ProjectFigmaContext(
     files=[ProjectFigmaFile(label=..., file_url=..., file_key=..., is_branch=..., branch_key=...)],
     last_refreshed_at=<today ISO date>,
@@ -448,13 +465,17 @@ End with:
 ✅ Project context ready: `~/.claude-astraler-pm/<slug>/project.json`
 
 - App: <name> (<platforms>)
+- Stage: <stage> — waiting on: <items, or "nothing">
 - Figma files: N (all-in-one + design-system + ...)
 - Flows discovered: N (Key Event: <page name>)
 - Analytics: Amplitude=<id>, BigQuery=<dataset>, GA4=<property>   ← print `not set` per field, don't omit the line
 - Team: PM=<name>, Jira=<key>, velocity=<pts>/sprint
 - Strategy: North Star=<...>, <N> OKRs, <N> competitors
 
-**If anything above reads `not set`, say what it costs and offer to fix it now:**
+**If anything above reads `not set`, say what it costs and offer to fix it now** — except what the
+stage says is not due yet: before `launch`, an empty Figma or analytics line is expected, so say
+"comes later" instead of what it costs. For the next steps, suggest the stage's skills from
+`setup/stages.json` rather than the list below.
 
 > Amplitude project id is not set — the nine analytics skills will ask you which
 > project to query every time. Run `/astra-mobile-project-init <slug> fill` when you have it.
@@ -480,6 +501,8 @@ Next steps:
 - PM Notes section preserved verbatim.
 - Analytics / team fields preserved unless PM overrides this session.
 - `last_refreshed_at` updated to today.
+- `stage` and `waiting_on` preserved. If the refresh brought in something the project was waiting on
+  (the designer's Figma), remove that `waiting_on` entry and offer to move `stage` on (design → build).
 - `save_project_context` is called with `overwrite=True`.
 
 ## Fill semantics
