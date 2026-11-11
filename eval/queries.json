@@ -291,6 +291,41 @@
     "Inside Product Naming Convention"
    ],
    "section": null
+  },
+  {
+   "id": "st-01",
+   "lang": "en",
+   "q": "experiment page hypothesis because we believe that",
+   "doc": "Experiments Template",
+   "section": "Hypothesis",
+   "added": "2026-11-11, standards snapshots added to the KB"
+  },
+  {
+   "id": "st-02",
+   "lang": "vi",
+   "q": "trang experiment cần những mục gì",
+   "doc": "Experiments Template",
+   "section": null,
+   "added": "2026-11-11"
+  },
+  {
+   "id": "st-03",
+   "lang": "en",
+   "q": "bet quality bar blocking checks",
+   "doc": "Bet Quality Bar",
+   "section": null,
+   "added": "2026-11-11"
+  },
+  {
+   "id": "st-04",
+   "lang": "vi",
+   "q": "tiêu chí chặn khi review một bet",
+   "doc": [
+    "Bet Quality Bar",
+    "Bets and Roadmapping v2"
+   ],
+   "section": null,
+   "added": "2026-11-11"
   }
  ]
 }

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Sync the PM knowledge base from pm-assistant-mcp into the astraler-pm-kb Worker.
+// Sync the PM knowledge base from pm-assistant-mcp, plus the plugin's own standards snapshots
+// (EXTRA_DOCS below), into the astraler-pm-kb Worker.
 // Pushes new or changed markdown files, deletes files that disappeared upstream.
 //
 //   node kb/sync/sync.mjs [--dry-run] [--force] [--source-dir <dir>] [--allow-mass-delete]
@@ -83,6 +84,37 @@ async function convertSheets(root) {
   return out;
 }
 
+// ---------- the plugin's own team documents ----------
+// Snapshots in the plugin's standards/ that upstream does not carry. Indexed under "Standards/",
+// read straight from the repo so an edit to the snapshot reaches the KB on the next sync, and
+// listed here so the delete step never removes them.
+const REPO_ROOT = join(here, '..', '..');
+const STANDARDS = join(REPO_ROOT, 'plugins', 'astraler-mobile-pm', 'standards');
+const EXTRA_DOCS = [
+  { path: 'Standards/Experiments Template.md', src: 'experiment/template.md', title: 'Experiments Template (snapshot)',
+    what: "the CPO's *Experiments Template* (Confluence, space PM)",
+    // the snapshot keeps the template inside ```markdown fences; unwrap them so each of its
+    // sections is indexed on its own, and give the toolkit's block its own labelled heading
+    fix: (md) => md
+      .replace(/\nBelow the template, clearly separated, the toolkit's additions\./,
+        "\n## Toolkit additions (not part of the team template)\n\nBelow the template, clearly separated, the toolkit's additions.")
+      .replace(/^```(markdown)?\s*$/gm, '') },
+  { path: 'Standards/Bet Quality Bar.md', src: 'bet/quality-bar.md', title: 'Bet Quality Bar — Review Rubric',
+    what: "the Bet Quality Bar, the review rubric for bets that the CPO approved (companion to Bets and Roadmapping v2)" },
+];
+async function extraDocs() {
+  const out = new Map();
+  for (const d of EXTRA_DOCS) {
+    let body = (await readFile(join(STANDARDS, d.src), 'utf8')).replace(/^# .*\n/, '');
+    if (d.fix) body = d.fix(body);
+    const head = `# ${d.title}\n\n> **Source**: the astraler-mobile-pm plugin's snapshot of ${d.what}, ` +
+      `file \`standards/${d.src}\`. Status \`unverified\`: not yet checked against the source page ` +
+      `(see standards/registry.yaml). Blocks labelled as the toolkit's are not part of the source.\n`;
+    out.set(d.path, head + body);
+  }
+  return out;
+}
+
 // ---------- source ----------
 let srcRoot, commit = null, cleanup = async () => {};
 if (opt('--source-dir')) {
@@ -111,6 +143,8 @@ try {
     if (local.has(f)) { log(`  skip sheet ${f}: a markdown file of that name exists`); continue; }
     local.set(f, md); files.push(f);
   }
+
+  for (const [f, md] of await extraDocs()) { local.set(f, md); files.push(f); }
 
   const toPush = [...local].filter(([f, c]) => FORCE || remoteHash.get(f) !== sha(c));
   const toDelete = remote.map((d) => d.file_path).filter((f) => !local.has(f));
