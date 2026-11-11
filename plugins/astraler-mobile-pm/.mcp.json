@@ -1,7 +1,13 @@
 {
   "mcpServers": {
-    "pm-assistant": {
-      "command": "pm-assistant"
+    "astraler-pm": {
+      "command": "uv",
+      "args": ["run", "--frozen", "--quiet", "--project", "${CLAUDE_PLUGIN_ROOT}/astraler-pm-server", "astraler-pm-server"],
+      "env": { "UV_PROJECT_ENVIRONMENT": "${HOME}/.claude-astraler-pm/_runtime/venv" }
+    },
+    "astraler-pm-kb": {
+      "type": "http",
+      "url": "https://astraler-pm-kb.thien-tranhung.workers.dev/mcp"
     },
     "apple-docs": {
       "command": "npx",

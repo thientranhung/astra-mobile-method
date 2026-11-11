@@ -36,12 +36,16 @@ When using search results:
 - **Combine with general knowledge**: If the team docs cover a framework, explain it using both the team's version and general PM best practices
 - **Acknowledge gaps**: If no relevant results found, say so and answer from general knowledge
 
-### 3. Document Management
+### 3. Read deeper
 
-Other knowledge tools available:
-- `index_documents` — Add new PDFs/PPTX/DOCX to the knowledge base
-- `list_knowledge_documents` — See what's indexed
-- `remove_knowledge_document` — Remove outdated documents
+The knowledge base is the `astraler-pm-kb` server (Cloudflare, hybrid semantic + keyword search, Vietnamese or English):
+- `get_section <id>` — the whole section a result came from, with its provenance (Confluence page, author, date fetched). For an `[IMAGE]` result it also returns the image itself and a 1-hour link the PM can open.
+- `get_document <file_path>` — a whole document.
+- `list_documents` — what is indexed.
+
+PMs don't add documents from a chat. A maintainer runs `node kb/sync/sync.mjs` from the plugin repo (see `kb/README.md`); if the PM shares a document that should be in the KB, say so and name it.
+
+If `astraler-pm-kb` is not connected (it needs a one-time sign-in through `/mcp` with the team key), say that once and answer from general knowledge, labelled as such.
 
 ## When to Use
 
@@ -55,11 +59,11 @@ Other knowledge tools available:
 
 ## Checking What's Indexed
 
-Don't assume a fixed document list — the knowledge base changes as the team adds or removes docs. To see the current inventory, call `list_knowledge_documents`, which returns each indexed document with its chunk count. The bundled starter KB typically covers **Product Retention**, **Product Activation**, **Feature Strategy**, and **Product Growth Strategy**, but treat that as a starting point, not an authoritative list.
+Don't assume a fixed document list — the knowledge base changes as the team adds or removes docs. To see the current inventory, call `list_documents`, which returns each document with its source page, author and section count. The bundled starter KB typically covers **Product Retention**, **Product Activation**, **Feature Strategy**, and **Product Growth Strategy**, but treat that as a starting point, not an authoritative list.
 
 ## Tips
 
 - Search with specific terms: "retention D7 benchmark" works better than "retention"
 - The knowledge base grows as team adds more documents
-- Index new documents after training sessions, workshops, or when adopting new frameworks
+- When a workshop or new framework produces a document, ask a maintainer to add it to the KB
 - Combine KB search with BigQuery data for evidence-based answers

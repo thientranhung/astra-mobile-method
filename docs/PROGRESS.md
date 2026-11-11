@@ -95,11 +95,29 @@ Thiết kế: [DESIGN.md § 9](DESIGN.md). Code nằm ở `kb/` (worker, sync, e
    (thêm `--dry-run` để xem trước).
 3. Nối plugin (19 chỗ gọi `search_knowledge`, `.mcp.json`): chờ anh duyệt.
 
+## Gộp pm-assistant vào plugin (2026-11-11)
+
+Anh quyết: đưa nguyên server vào plugin (không viết CLI), dữ liệu mỗi project một thư mục, JSON.
+- `plugins/astraler-mobile-pm/astraler-pm-server/`: fork pm-assistant-mcp 1.38.2.
+  - Bỏ Chroma, Docling, `bundled_data` và installer. Từ 225 gói còn 102, không còn torch. 27 tool.
+  - `.mcp.json` chạy server bằng `uv run --project ${CLAUDE_PLUGIN_ROOT}/astraler-pm-server`, venv
+    nằm ở `~/.claude-astraler-pm/_runtime/venv`. Đã thử qua `claude --plugin-dir`: server connected.
+- Dữ liệu (`pm_assistant/storage.py`): `~/.claude-astraler-pm/<slug>/project.json`, `_shared/`
+  (App Store, schema), `_runtime/`. Lần đầu khởi động thì **chép** từ `~/.claude-pm-data/`, không sửa
+  bản cũ. Test: 20/20, gồm migration (bản cũ giữ nguyên từng byte) và round-trip JSON. Thử toàn trình
+  qua MCP: list, get, update, save đều chạy đúng.
+- Kho: skill gọi `search_knowledge` của `astraler-pm-kb`. Đã nạp thêm file xlsx Amplitude Events
+  Template (chuyển bằng `kb/sync/xlsx2md.py`). Thiếu file này thì 6–7 câu `search_knowledge` của
+  `/data-taxonomy` không tìm ra.
+- Eval 37 câu (thêm `sk-*` là câu nguyên văn của skill): semantic R@1 mức tài liệu 97%, R@5 100%.
+- Validator đọc tên tool từ mã nguồn server và Worker: 0 lỗi.
+
+**Còn lại:** chuyển script `kb/` sang Python (chờ anh duyệt), cài thử trong folder `spark`, và đăng
+nhập `astraler-pm-kb` qua `/mcp` một lần.
+
 ## Đang chặn
 
-- `pm-assistant` chưa cài trên máy:
-  `uv tool install "git+https://gitlab.com/hunghoang/pm-assistant-mcp.git"`.
-  `figma-astraler-mcp` cũng chưa có.
+- `figma-astraler-mcp` chưa cài (không bắt buộc).
 - Chưa có link ba trang chuẩn của CPO (space PM), hoặc chưa được cấp quyền xem.
 
 ## Đã quyết

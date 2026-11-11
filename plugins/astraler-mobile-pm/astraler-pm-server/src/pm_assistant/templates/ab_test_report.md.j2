@@ -1,0 +1,46 @@
+# A/B Test: {{ test_name }}
+
+**Primary Metric:** {{ primary_metric }} | **Confidence:** {{ confidence_threshold }}%
+{% if secondary_metrics %}**Secondary:** {{ secondary_metrics | join(", ") }}{% endif %}
+
+{% if parse_error %}
+> Parse error: {{ parse_error }}
+{% elif has_data %}
+
+## Results
+
+| | Users | Conversions | Rate |
+|---|---|---|---|
+| Control | {{ "{:,}".format(stats.control_users) }} | {{ "{:,}".format(stats.control_conversions) }} | {{ stats.control_rate }}% |
+| Variant | {{ "{:,}".format(stats.variant_users) }} | {{ "{:,}".format(stats.variant_conversions) }} | {{ stats.variant_rate }}% |
+
+| Metric | Value |
+|---|---|
+| Lift | {% if stats.is_positive %}+{% endif %}{{ stats.relative_lift }}% |
+| Z-Score | {{ stats.z_score }} (need >= {{ z_threshold }}) |
+| Significant | {% if is_significant %}**YES**{% else %}NO{% endif %} |
+
+## Recommendation
+
+{% if is_significant and stats.is_positive %}
+**SHIP VARIANT** — +{{ stats.relative_lift }}% lift, confidence reached {{ confidence_threshold }}%.
+{% elif is_significant and not stats.is_positive %}
+**KEEP CONTROL** — Variant worse by {{ stats.relative_lift }}%. Review hypothesis.
+{% else %}
+**NEED MORE DATA** — Z={{ stats.z_score }} < {{ z_threshold }}. Continue running test.
+{% endif %}
+
+{% if secondary_metrics %}
+## Secondary Metrics
+
+| Metric | Note |
+|---|---|
+{% for m in secondary_metrics %}| {{ m }} | Check for regressions |
+{% endfor %}{% endif %}
+
+{% if test_data is mapping and test_data.get("duration_days") %}
+**Duration:** {{ test_data.get("duration_days") }} days
+{% endif %}
+{% else %}
+Provide test_data as JSON to analyze.
+{% endif %}

@@ -1,0 +1,72 @@
+# App Review Analysis: {{ app_name }}
+
+**Platform:** {{ platform }} | **Focus:** {{ focus }}
+
+## Reviews Data
+
+```
+{{ reviews }}
+```
+
+---
+
+## Analysis Framework
+
+Analyze the reviews above and fill in each section:
+
+### 1. Sentiment Overview
+
+| Sentiment | Count | % | Key Themes |
+|-----------|-------|---|------------|
+| Positive | | | |
+| Neutral | | | |
+| Negative | | | |
+
+### 2. Top Pain Points & Bugs
+{% if focus in ["all", "bugs"] %}
+| # | Issue | Frequency | Severity (1-5) | Sample Quote |
+|---|-------|-----------|-----------------|--------------|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+{% endif %}
+
+### 3. Feature Requests
+{% if focus in ["all", "feature_requests"] %}
+| # | Request | Frequency | Already in Backlog? | Priority Recommendation |
+|---|---------|-----------|--------------------|-----------------------|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+{% endif %}
+
+### 4. UX Issues
+{% if focus in ["all", "ux"] %}
+| # | UX Issue | User Impact | Screen/Flow | Suggested Fix |
+|---|---------|------------|-------------|--------------|
+| 1 | | | | |
+| 2 | | | | |
+{% endif %}
+
+### 5. What Users Love
+| # | Positive Theme | Frequency | Protect in Roadmap? |
+|---|---------------|-----------|-------------------|
+| 1 | | | |
+| 2 | | | |
+
+{% if platform == "both" %}
+### 6. iOS vs Android Delta
+| Aspect | iOS | Android | Notable Difference |
+|--------|-----|---------|-------------------|
+| Average rating | | | |
+| Top complaint | | | |
+| Top praise | | | |
+{% endif %}
+
+### Recommended Actions (by priority)
+
+| Priority | Action | Expected Impact | Effort |
+|----------|--------|----------------|--------|
+| P0 (Critical) | | | |
+| P1 (High) | | | |
+| P2 (Medium) | | | |

@@ -62,3 +62,7 @@ application_default_credentials.json
 kb/worker/node_modules/
 kb/worker/.wrangler/
 kb/eval/results/
+
+# bundled MCP server: never commit a venv
+plugins/*/astraler-pm-server/.venv/
+plugins/*/astraler-pm-server/**/__pycache__/

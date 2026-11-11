@@ -1,0 +1,62 @@
+[project]
+name = "astraler-pm-server"
+version = "2.0.0"
+description = "Astraler PM MCP server, bundled in the astraler-mobile-pm Claude Code plugin: per-app project context, sprint planning, A/B test stats, ASO keyword gaps, app review framework, release notes, taxonomy xlsx export, GA4 and App Store Connect. Forked from pm-assistant-mcp 1.38.2."
+readme = "README.md"
+license = { text = "Proprietary" }
+requires-python = ">=3.12"
+authors = [{ name = "Astraler Technology" }]
+keywords = [
+    "mcp",
+    "product-manager",
+    "mobile",
+    "analytics",
+    "sprint-planning",
+    "ab-testing",
+    "aso",
+    "retention",
+    "activation",
+]
+dependencies = [
+    "fastmcp>=2.0,<3.0",
+    "jinja2>=3.1,<4.0",
+    "pydantic>=2.0,<3.0",
+    "openpyxl>=3.1.5",
+    "pyyaml>=6.0",
+    # Pinned: pydocket 0.18.2 (transitive via fastmcp) imports FakeConnection,
+    # which was renamed to FakeRedisConnection in fakeredis 2.35.0.
+    # Remove once fastmcp ships a pydocket >= 0.19.0.
+    "fakeredis<2.35",
+    # GA4 tools (replaces separate analytics-mcp package — removes uvx dependency).
+    # Versions aligned with Google's official analytics-mcp project.
+    "google-analytics-admin>=0.28,<1.0",
+    "google-analytics-data>=0.21,<1.0",
+    "google-auth>=2.40,<3.0",
+    # App Store Connect reviews (v1.31.0): ES256 JWT + one REST call. Both were
+    # already transitive dependencies; declared so a resolver change cannot drop them.
+    "PyJWT[crypto]>=2.8,<3.0",
+    "httpx>=0.27,<1.0",
+]
+
+[project.scripts]
+astraler-pm-server = "pm_assistant.server:main"
+
+[project.urls]
+Homepage = "https://gitlab.com/hunghoang/pm-assistant-mcp"
+Repository = "https://gitlab.com/hunghoang/pm-assistant-mcp"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pm_assistant"]
+
+# bundled_data/ (starter team KB: raw markdown + pre-built ChromaDB index +
+# Docling processed cache) lives inside src/pm_assistant/, so the `packages`
+# entry above already ships it in the wheel. Do NOT add a force-include for it —
+# hatchling would then add every file twice and fail the build with
+# "A second file is being added to the wheel archive at the same path".
+
+[tool.hatch.build.targets.sdist]
+include = ["src/pm_assistant", "README.md", "pyproject.toml"]

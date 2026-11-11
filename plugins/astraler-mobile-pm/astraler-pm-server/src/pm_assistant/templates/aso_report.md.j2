@@ -1,0 +1,44 @@
+# ASO Keywords: {{ app_name }}
+
+**Markets:** {{ target_markets | join(", ") }} | **Current:** {{ total_current }} | **Competitor:** {{ total_competitor }}
+
+## Overview
+
+| | Count |
+|---|---|
+| Current keywords | {{ total_current }} |
+| Competitor keywords | {{ total_competitor }} |
+| Shared | {{ shared_keywords | length }} |
+| Gaps (competitor has, you don't) | {{ total_gaps }} |
+| Unique (you have, competitor doesn't) | {{ unique_keywords | length }} |
+
+{% if keyword_gaps %}
+## Keyword Gaps
+
+| # | Keyword |
+|---|---|
+{% for kw in keyword_gaps %}| {{ loop.index }} | {{ kw }} |
+{% endfor %}
+{% endif %}
+
+{% if unique_keywords %}
+## Your Unique Keywords
+
+{% for kw in unique_keywords %}- `{{ kw }}`
+{% endfor %}
+{% endif %}
+
+{% if shared_keywords %}
+## Shared Keywords
+
+{% for kw in shared_keywords %}- {{ kw }}
+{% endfor %}
+{% endif %}
+
+{% if has_apptweak %}
+## AppTweak Data
+
+```json
+{{ apptweak_data | tojson(indent=2) if apptweak_data is mapping else apptweak_data }}
+```
+{% endif %}

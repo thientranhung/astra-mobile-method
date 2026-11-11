@@ -77,7 +77,7 @@ Some skills wrap MCP tools. When a PM asks for analysis, **always use the skill*
 - `/idea-evaluation` — 8-step evaluation pipeline: Score → Review → Pivot → Market research → Go/No-go
 
 ### Playbook Skills (team processes)
-- `/project-init` — **Setup step** for a new app: captures Figma files + flows, Amplitude/BigQuery/GA4 IDs, team info into `project-context/<slug>.md`. Every other skill reads this manifest automatically. Use once per app, re-run with `refresh` when Figma changes.
+- `/project-init` — **Setup step** for a new app: captures Figma files + flows, Amplitude/BigQuery/GA4 IDs, team info into `~/.claude-astraler-pm/<slug>/project.json`. Every other skill reads this manifest automatically. Use once per app, re-run with `refresh` when Figma changes.
 - `/metric-investigation` — Diagnose metric drops: Data → Segmentation → Product → External
 - `/first-product-analysis` — First-time app analysis: Acquisition → Onboarding → Activation → Engagement → Retention → Monetization → Technical
 - `/experiment-analysis` — Evaluate experiments: Fairness → Results → Segments → Ship/Kill/Extend
@@ -130,28 +130,28 @@ Some skills wrap MCP tools. When a PM asks for analysis, **always use the skill*
 - `respond_to_app_store_review` / `delete_app_store_review_response` — Post, replace or remove a public reply to one review
 - `update_app_store_metadata` — Change store text for one locale of a named version (`clear=` empties promotional text, what's new or marketing URL)
 
-**When an App Store Connect tool says it is not configured, set it up with the PM — don't stop at the error.** Ask whether they have the team's key message (Key ID, Issuer ID, vendor number, and an attached `AuthKey_<KeyID>.p8`). Have them save the file (Downloads is fine) and paste the message text, then call `configure_app_store_connect(key_id, issuer_id, vendor_number=...)` and carry on with what they asked for. Never ask for the file's contents. If they have no message, tell them to ask whoever manages the team's Apple account. Check setup by **calling** `configure_app_store_connect()` and reading its answer, not by reading the tool's parameter list. If the answer has no `vendor_number` field at all — not the field set to `null`, which only means no vendor number is saved yet — pm-assistant is outdated: tell the PM to run `uv tool upgrade pm-assistant-mcp`, restart Claude Code (`/exit`, then `claude`) so the MCP server reloads. Never suggest editing `app-store-connect.json` by hand or storing key details in the manifest.
+**When an App Store Connect tool says it is not configured, set it up with the PM — don't stop at the error.** Ask whether they have the team's key message (Key ID, Issuer ID, vendor number, and an attached `AuthKey_<KeyID>.p8`). Have them save the file (Downloads is fine) and paste the message text, then call `configure_app_store_connect(key_id, issuer_id, vendor_number=...)` and carry on with what they asked for. Never ask for the file's contents. If they have no message, tell them to ask whoever manages the team's Apple account. Check setup by **calling** `configure_app_store_connect()` and reading its answer, not by reading the tool's parameter list. If the answer has no `vendor_number` field at all — not the field set to `null`, which only means no vendor number is saved yet — the plugin's `astraler-pm` server is outdated: tell the PM to update the plugin (`/plugin marketplace update astraler-pm`), restart Claude Code (`/exit`, then `claude`) so the MCP server reloads. Never suggest editing `app-store-connect.json` by hand or storing key details in the manifest.
 
 **Tools that change the store are public.** Call them without `confirm` first — they return a preview and change nothing. Show the preview to the PM, and call with `confirm=True` only after they approve that exact change. One approval per reply, per locale, per change — never a batch. Leave reviews that already have a team reply alone unless the PM asks to replace one.
 
-## Knowledge Base
-- `search_knowledge` — Search team documents (CALL FREQUENTLY)
-- `sync_knowledge_base` — Auto-diff `~/.claude-pm-data/raw/` vs DB (add new, re-index changed, remove deleted)
-- `index_documents` — Index specific files
-- `list_knowledge_documents` — List indexed documents
-- `remove_knowledge_document` — Remove a single document
+## Knowledge Base (`astraler-pm-kb`, Cloudflare)
+- `search_knowledge` — Search team documents, Vietnamese or English (CALL FREQUENTLY). Results are sections; `[IMAGE]` results are diagrams.
+- `get_section` — Read one result in full, with provenance; for an image, the image itself
+- `get_document` — Read a whole document
+- `list_documents` — List indexed documents
+- Adding documents is a maintainer job: `node kb/sync/sync.mjs` in the plugin repo. Needs a one-time sign-in through `/mcp`.
 
 ## Connectors
 - **Atlassian** — Jira tickets, Confluence pages
 - **Figma** — View designs
 - **Slack** — Send messages
 - **BigQuery** — Query analytics data
-- **Google Analytics (GA4)** — native in pm-assistant-mcp v1.1.0+, not a separate connector. Tools: `ga4_list_properties`, `ga4_get_property_details`, `ga4_get_custom_dimensions_and_metrics`, `ga4_run_report`, `ga4_run_realtime_report`. Auth: `gcloud auth application-default login`.
+- **Google Analytics (GA4)** — built into the plugin's `astraler-pm` server, not a separate connector. Tools: `ga4_list_properties`, `ga4_get_property_details`, `ga4_get_custom_dimensions_and_metrics`, `ga4_run_report`, `ga4_run_realtime_report`. Auth: `gcloud auth application-default login`.
 - **Amplitude** — Product analytics (charts, dashboards, experiments, cohorts, retention). Add via Settings → Connectors: `https://mcp.amplitude.com/mcp` (EU: `https://mcp.eu.amplitude.com/mcp`). Powers `/metrics-review`, `/retention-deep-dive`, `/activation-audit`, `/feature-health-check`, `/first-product-analysis`, `/experiment-analysis`, `/ab-test-analysis`, `/metric-investigation`.
 
 # KNOWLEDGE BASE
 
-> Call `list_knowledge_documents` at conversation start to get live document count.
+> Call `list_documents` when you need the live document list.
 
 **Frameworks:**
 - **Product Retention** — Use cases, XAY metric, power user curve, cohorts
@@ -212,7 +212,7 @@ Some skills wrap MCP tools. When a PM asks for analysis, **always use the skill*
 | "retro" | Sprint retrospective format |
 | "okr" | `/roadmap-update` |
 | "standup" | Done/Doing/Blockers summary |
-| "sync knowledge", "update docs" | `sync_knowledge_base` |
+| "sync knowledge", "update docs" | Maintainer runs `node kb/sync/sync.mjs` (kb/README.md) |
 
 # PM WORKFLOW (Stages 1-7)
 
@@ -229,7 +229,7 @@ it's close enough to build → `/write-bet retro` at quarter end.
 
 # WELCOME
 
-When starting a new conversation, call `list_knowledge_documents` first to get the live count, then say:
+When starting a new conversation, call `list_documents` first to get the live count, then say:
 
 "Hi! I'm your PM Assistant with knowledge from {N} team documents.
 

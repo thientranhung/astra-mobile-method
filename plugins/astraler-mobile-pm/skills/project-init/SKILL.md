@@ -1,12 +1,12 @@
 ---
 name: project-init
-description: Create or refresh the per-app project context manifest. Populates `project-context/<slug>.md` with Figma files (discovered via `mcp__figma-astraler-mcp__get_metadata`), analytics IDs (Amplitude, BigQuery, GA4), and team info. Every other skill that needs app-level context reads this manifest via `get_project_context` — so running this once eliminates re-pasting the Figma URL and re-running discovery on every conversation.
+description: Create or refresh the per-app project context manifest. Populates `~/.claude-astraler-pm/<slug>/project.json` with Figma files (discovered via `mcp__figma-astraler-mcp__get_metadata`), analytics IDs (Amplitude, BigQuery, GA4), and team info. Every other skill that needs app-level context reads this manifest via `get_project_context` — so running this once eliminates re-pasting the Figma URL and re-running discovery on every conversation.
 argument-hint: "<app-slug> [refresh]"
 ---
 
 # Project Init
 
-> Creates the single source of truth for an app's context: Figma file URLs + discovered flows, analytics IDs, team metadata. Written via the `save_project_context` MCP tool to `~/.claude-pm-data/project-context/<slug>.md` — a user-writable location that survives `uv tool upgrade`. Report the path the tool returns rather than assuming one. Other skills read this via `get_project_context` instead of re-asking the PM.
+> Creates the single source of truth for an app's context: Figma file URLs + discovered flows, analytics IDs, team metadata. Written via the `save_project_context` MCP tool to `~/.claude-astraler-pm/<slug>/project.json` — one folder per project, outside the plugin, so it survives plugin updates. Manifests from the old `~/.claude-pm-data/` are copied there automatically on first start. Report the path the tool returns rather than assuming one. Other skills read this via `get_project_context` instead of re-asking the PM.
 
 > Based on team playbook: Events and Properties Template v3.0 (event and property naming, the CHANGELOG rows this skill cites). Uses `search_knowledge` for team standards.
 
@@ -55,7 +55,7 @@ Validate: slug must match `^[a-z0-9][a-z0-9\-]{0,63}$`. If not, propose a fix an
 
 Call `list_project_contexts` to see what manifests already exist. Then:
 
-- **Create mode** (default): if `project-context/<slug>.md` already exists, stop and ask the PM whether to `refresh` or pick a different slug. Do not silently overwrite.
+- **Create mode** (default): if `~/.claude-astraler-pm/<slug>/project.json` already exists, stop and ask the PM whether to `refresh` or pick a different slug. Do not silently overwrite.
 - **Refresh mode**: call `get_project_context` to load the current manifest. If the slug doesn't exist yet, inform the PM and switch to create mode.
 - **Fill mode**: call `get_project_context` to load the current manifest. If the slug doesn't exist, say so and switch to create mode — there is nothing to fill. Then go to **Step 3f**, not Step 3.
 
@@ -100,7 +100,7 @@ At least ONE URL is required for flow discovery. PM can also skip all Figma URLs
 - **BigQuery GCP project**
 - **App Store Connect API key** (iOS apps; not stored in the manifest — one key per machine, for the whole team). Eleven tools use it: reviews and Apple's review summaries, the store funnel from Analytics Reports, Sales Reports, store text, review replies. Check it in every mode, including `refresh` and `fill`, because it is per machine, not per app:
   1. Call `configure_app_store_connect()` with no arguments, and read its answer. Decide from what it returns, never from the tool's listed parameters — a conversation that began before an update still shows the old list.
-     - **No `vendor_number` field in the answer at all** (not even `null`): the PM's pm-assistant is older than 1.38.1. Say exactly one thing: run `uv tool upgrade pm-assistant-mcp`, restart Claude Code (`/exit`, then `claude`) so the MCP server reloads. Then stop this sub-step and continue the wizard.
+     - **No `vendor_number` field in the answer at all** (not even `null`): the plugin's `astraler-pm` server is out of date. Say exactly one thing: update the plugin (`/plugin marketplace update astraler-pm`), then restart Claude Code (`/exit`, then `claude`) so the MCP server reloads. Then stop this sub-step and continue the wizard.
   2. **Configured** (one of the two branches of step 1) — say which key, and confirm this app's App Store id is in the apps it lists (if not, the key is from another team: say so). If `vendor_number` is empty, ask for it — Sales Reports need it — and save it with `configure_app_store_connect(vendor_number=...)`.
   3. **Not configured** (the other branch) — walk the PM through it, one step at a time, instead of skipping:
      - Ask whether they received the team's App Store Connect key message (Key ID, Issuer ID, vendor number, and a file named `AuthKey_<KeyID>.p8`). If not, tell them to ask whoever manages the team's Apple account, and move on — nothing else in this wizard depends on it.
@@ -445,7 +445,7 @@ tell the PM:
 End with:
 
 ```
-✅ Project context ready: `project-context/<slug>.md`
+✅ Project context ready: `~/.claude-astraler-pm/<slug>/project.json`
 
 - App: <name> (<platforms>)
 - Figma files: N (all-in-one + design-system + ...)
@@ -492,7 +492,7 @@ Next steps:
 
 ## Tips
 
-- Commit `project-context/<slug>.md` to git so the team shares it. PMs switching apps gets context for free.
+- To share an app's context with the team, copy `~/.claude-astraler-pm/<slug>/` into a shared repo or drive. Never share `_shared/` — it points at the App Store key.
 - If two apps have near-identical names, use different slugs (`tanning-ios`, `tanning-android` — but usually one manifest per logical app is fine regardless of platform count).
-- The manifest is markdown — PMs can hand-edit the Notes section or any frontmatter field without running this skill.
+- The manifest is plain JSON — PMs and agents can read or hand-edit any field without running this skill. `_shared/project.schema.json` (referenced by `$schema`) describes every field. Prefer `update_project_context` for single-field changes.
 - Schema is versioned (`schema_version: 2`). v2 absorbed the former `team-context.md` fields (team, OKRs, metrics targets, competitors, monetization, tech stack, comm prefs) — one manifest now holds everything. Future changes will migrate automatically via `get_project_context`.

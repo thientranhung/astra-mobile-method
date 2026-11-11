@@ -1,0 +1,39 @@
+{% if audience == "app_store" %}
+# v{{ version }}
+
+{% if features %}{% for item in features %}- **{{ item.title }}**{% if item.description %}: {{ item.description }}{% endif %}
+{% endfor %}{% endif %}
+{% if improvements %}{% for item in improvements %}- {{ item.title }}{% if item.description %}: {{ item.description }}{% endif %}
+{% endfor %}{% endif %}
+{% if fixes %}- Bug fixes and performance improvements
+{% endif %}
+{% elif audience == "internal" %}
+# Release v{{ version }} — {{ platform | upper if platform != "both" else "iOS & Android" }}
+
+{% if features %}### Features
+{% for item in features %}- **{{ item.title }}**{% if item.description %} — {{ item.description }}{% endif %}
+{% endfor %}{% endif %}
+
+{% if improvements %}### Improvements
+{% for item in improvements %}- **{{ item.title }}**{% if item.description %} — {{ item.description }}{% endif %}
+{% endfor %}{% endif %}
+
+{% if fixes %}### Bug Fixes
+{% for item in fixes %}- **{{ item.title }}**{% if item.description %} — {{ item.description }}{% endif %}
+{% endfor %}{% endif %}
+
+**Total:** {{ total_changes }} changes
+{% else %}
+# v{{ version }} — What's New
+
+{% if features %}## New
+{% for item in features %}**{{ item.title }}**{% if item.description %} — {{ item.description }}{% endif %}
+
+{% endfor %}{% endif %}
+{% if improvements %}## Improved
+{% for item in improvements %}- {{ item.title }}
+{% endfor %}{% endif %}
+{% if fixes %}## Fixed
+{% for item in fixes %}- {{ item.title }}
+{% endfor %}{% endif %}
+{% endif %}

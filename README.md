@@ -13,20 +13,21 @@ is how they are installed, how the app is selected, and where documents go. See
 
 ```
 Claude Code
-├── astraler-mobile-pm plugin (this repo)
-│   ├── skills/ + commands/          prompts the model runs
-│   ├── standards/                   team templates and rubrics, plus registry.yaml
-│   ├── hooks/session_start.py       loads the PM rules and the active app
-│   └── .mcp.json                    pm-assistant, apple-docs, android-docs, figma-astraler-mcp
-├── pm-assistant  (separate repo, uv tool)   32 tools + team knowledge base
-└── connectors you add yourself      Atlassian, Amplitude, Slack, Linear…
+└── astraler-mobile-pm plugin (this repo)
+    ├── skills/ + commands/        prompts the model runs
+    ├── standards/                 team templates and rubrics, plus registry.yaml
+    ├── hooks/session_start.py     loads the PM rules and the active app
+    ├── astraler-pm-server/        bundled Python MCP server (27 tools): project context,
+    │                              A/B test, sprint, ASO, release notes, taxonomy xlsx, GA4, App Store
+    └── .mcp.json                  astraler-pm (above), astraler-pm-kb (knowledge base on Cloudflare),
+                                   apple-docs, android-docs, figma-astraler-mcp
+kb/                                the astraler-pm-kb Worker + sync/eval scripts (maintainers)
 ```
 
-- **pm-assistant** ([pm-assistant-mcp](https://gitlab.com/hunghoang/pm-assistant-mcp)) is a
-  Python MCP server: 15 PM tools, 5 GA4 tools and 12 App Store Connect tools, plus a pre-built
-  ChromaDB index of team playbooks. It is versioned on its own.
-- **Runtime data** (knowledge base, indexed PDFs, per-app manifests) lives in `~/.claude-pm-data/`
-  (override with `PM_DATA_DIR`). Nothing user-specific is committed here.
+- **Data** lives in `~/.claude-astraler-pm/`, one folder per project (`<slug>/project.json`), never in
+  the plugin folder. Data from the old `~/.claude-pm-data/` is copied over automatically on first start.
+- `astraler-pm-server` is a fork of [pm-assistant-mcp](https://gitlab.com/hunghoang/pm-assistant-mcp) 1.38.2,
+  without its local Chroma knowledge base. Nothing to install separately.
 
 ## Install
 
@@ -40,12 +41,7 @@ Claude Code
 - Go, optional: used by `figma-astraler-mcp`. Without it, `/project-init` and `/data-taxonomy` lose
   live Figma discovery.
 
-### 2. The `pm-assistant` server
-
-```bash
-uv tool install "git+https://gitlab.com/hunghoang/pm-assistant-mcp.git"
-which pm-assistant        # should print a path
-```
+### 2. GA4 (optional)
 
 GA4 (only for `/weekly-report`, `/first-product-analysis` and other GA4 skills) uses Google ADC.
 On the `astraler.com` Workspace, individual login is blocked, so use the shared service account. See
@@ -71,8 +67,9 @@ Inside Claude Code:
 /plugin install astraler-mobile-pm@astraler-pm
 ```
 
-Restart Claude Code. The first `pm-assistant` start can take a few minutes while Docling downloads
-its models.
+Restart Claude Code. The first start of the bundled server takes a few seconds while `uv` builds
+its environment in `~/.claude-astraler-pm/_runtime/venv`. Then run `/mcp`, pick `astraler-pm-kb` and
+sign in once with the team key, so skills can search the knowledge base.
 
 ### 5. Connectors
 
@@ -85,7 +82,7 @@ Confluence matters most: without it, documents are saved locally under `./pm-doc
 
 1. Open Claude Code in the folder you work on that app from.
 2. Run `/project-init <slug>`. The wizard collects Figma files, analytics IDs, team, OKRs and
-   metric targets, and saves the manifest to `~/.claude-pm-data/project-context/<slug>.md`.
+   metric targets, and saves the manifest to `~/.claude-astraler-pm/<slug>/project.json`.
    It also writes `.claude/astraler-pm.json` in the current folder, which names the active app.
 3. From then on the session hook loads the PM rules and the active app at the start of every
    session, and skills read the manifest with `get_project_context` instead of asking again.
@@ -108,14 +105,10 @@ not the installed copy, which is overwritten on every update.
 
 ## Update and uninstall
 
-| Piece | Update | Remove |
-|---|---|---|
-| `pm-assistant` (**update this first**) | `uv tool upgrade pm-assistant-mcp` | `uv tool uninstall pm-assistant-mcp` |
-| Plugin | `/plugin marketplace update astraler-pm` | `/plugin uninstall astraler-mobile-pm@astraler-pm` |
-
-The two pieces share the manifest schema (`schema_version: 5`). A server older than the manifest
-refuses to read it on purpose. Otherwise it would drop fields it doesn't know and write the loss
-back.
+| | Command |
+|---|---|
+| Update | `/plugin marketplace update astraler-pm`, then restart Claude Code |
+| Remove | `/plugin uninstall astraler-mobile-pm@astraler-pm` (your data in `~/.claude-astraler-pm/` stays) |
 
 ## For maintainers
 
@@ -134,11 +127,10 @@ of it, and the duplicate skills collide.
 
 | Problem | Fix |
 |---|---|
-| `pm-assistant` tools missing | `which pm-assistant`; reinstall (step 2), then restart Claude Code. `/mcp` shows server status |
+| `astraler-pm` tools missing | `which uv` (step 1); `/mcp` shows server status. Delete `~/.claude-astraler-pm/_runtime/venv` to force a rebuild |
+| Knowledge search fails | `/mcp` → `astraler-pm-kb` → sign in with the team key |
 | Skills ask for the app every time | No `.claude/astraler-pm.json` in this folder: run `/project-init <slug>` here |
 | A document was saved to `pm-docs/` instead of Confluence | The Atlassian connector isn't connected, or the target folder wasn't found. The skill names which |
-| Knowledge search returns nothing | Say "sync knowledge base"; check `~/.claude-pm-data/raw/` has documents |
-| Docling hangs on the first PDF | It is downloading OCR models (~200 MB); wait a few minutes |
 
 ## License
 

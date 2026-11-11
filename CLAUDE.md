@@ -13,24 +13,24 @@ It was ported from the Claude Desktop plugin `mobile-pm` (v1.x). The original li
 `../mobile-pm-toolkit-main` for comparison. Port design: `docs/DESIGN.md`; progress:
 `docs/PROGRESS.md`.
 
-The product is split across **two Git repos**:
-- **this repo**: the plugin. Skills (`plugins/astraler-mobile-pm/skills/`), the command
-  (`commands/brainstorm.md`), `standards/`, the `SessionStart` hook, and `.mcp.json`. Prompts and
-  config, plus one small hook script.
-- **`pm-assistant-mcp`** ([separate repo](https://gitlab.com/hunghoang/pm-assistant-mcp)): the
-  Python FastMCP server providing 15 PM tools, 5 GA4 tools, 12 App Store Connect tools and a
-  pre-built ChromaDB knowledge base. Installed system-wide via `uv tool install`. **Editing MCP tool
-  logic, ChromaDB, Docling, or the `ProjectContext` pydantic schema happens in that repo, not here.**
-
-`.mcp.json` references the `pm-assistant` binary by command name only, so the two repos are
-coupled by tool/schema contract but versioned independently.
+Everything ships from **this one repo** (decided 2026-11-11; there is no second repo to keep in step):
+- **Skills and command:** `plugins/astraler-mobile-pm/skills/`, `commands/brainstorm.md`, plus `standards/`, the
+  `SessionStart` hook and `.mcp.json`.
+- **`astraler-pm-server/`** (inside the plugin): the Python FastMCP server. It gives 27 tools: project
+  context, A/B test, sprint, ASO, reviews, release notes, the taxonomy xlsx, GA4 and App Store Connect.
+  It is a fork of `pm-assistant-mcp` 1.38.2 (author Hùng Hoàng, GitLab `hunghoang/pm-assistant-mcp`),
+  without its Chroma/Docling knowledge base. `.mcp.json` starts it with `uv run --project
+  ${CLAUDE_PLUGIN_ROOT}/astraler-pm-server`; the venv lives in `~/.claude-astraler-pm/_runtime/venv`.
+  The inner package keeps the name `pm_assistant` so upstream fixes can still be ported by hand.
+- **`kb/`:** the `astraler-pm-kb` knowledge base Worker on Cloudflare, with its sync, image and eval
+  scripts. See `kb/README.md`.
 
 ## Commands
 
 ```bash
 # Validate every skill and standard: tool names against the real MCP registries, /slash refs,
 # frontmatter, and manifest field paths against the ProjectContext schema.
-python3 scripts/validate-skills.py
+python3 scripts/validate-skills.py      # reads tool names from astraler-pm-server and kb/worker source
 
 # Test the plugin locally, inside Claude Code:
 #   /plugin marketplace add /Users/tranthien/Documents/5.GITHUB/astraler-mobile-pm
@@ -67,18 +67,23 @@ named in the 9 platform-relevant skills, gated on the topic being iOS- or Androi
 create the experiment.
 
 **App context flows through the MCP, not the skills.** Per-app config (Figma file keys and
-flows, Amplitude/BigQuery/GA4 IDs, team, OKRs, metrics) is one manifest per app at
-`<data dir>/project-context/<slug>.md`, written by `/project-init` via `save_project_context`.
-Other skills read it via `get_project_context`. The schema is **`schema_version: 5`** pydantic
-(defined in the MCP repo); `project-context/_template.md` shows the shape. Don't add prompts asking
-the PM for Figma URLs or analytics IDs.
+flows, Amplitude/BigQuery/GA4 IDs, team, OKRs, metrics) is one manifest per project at
+`~/.claude-astraler-pm/<slug>/project.json`. It is plain JSON, with `"$schema"` pointing at
+`_shared/project.schema.json`. `/project-init` writes it via `save_project_context`, and other skills
+read it via `get_project_context`. The project folder has room for more files later (exports,
+snapshots, sqlite). `_shared/` holds account-wide config (the App Store Connect key pointer and its
+write audit log); slugs cannot start with `_`. On first start the server **copies** manifests and the
+App Store config from the old `~/.claude-pm-data/` and never modifies that folder. The schema is
+**`schema_version: 5`** (`astraler-pm-server/src/pm_assistant/models/schemas.py`). Don't add prompts
+asking the PM for Figma URLs or analytics IDs.
 
 **The active app is per working folder.** `/project-init` writes `.claude/astraler-pm.json`
 (`active_app: <slug>`) in the folder Claude Code runs from. The `SessionStart` hook
 (`hooks/hooks.json` → `hooks/session_start.py`) prints the core rules from `setup/pm-assistant.md`
 plus that pointer into every session. This replaces Desktop's Custom Instructions paste.
 
-**Runtime user data is out-of-repo**, in `~/.claude-pm-data/` (override with `PM_DATA_DIR`).
+**Runtime user data is out-of-repo and out of the plugin folder**, in `~/.claude-astraler-pm/` (override with
+`ASTRALER_PM_HOME`). A plugin update replaces the plugin folder, so nothing may be written there.
 Documents saved without Confluence go to `./pm-docs/<type>/` in the user's working folder.
 
 ## Team standards come from the CPO's documents, not from this repo
@@ -109,8 +114,8 @@ Three rules when editing any of this:
 
 ## Versioning
 
-**Adding a field to `ProjectContext` means bumping `PROJECT_CONTEXT_SCHEMA_VERSION` in the MCP
-repo.** Skipping the bump causes silent data loss. An older server sees a version it still
+**Adding a field to `ProjectContext` means bumping `PROJECT_CONTEXT_SCHEMA_VERSION` in
+`astraler-pm-server/src/pm_assistant/models/schemas.py`.** Skipping the bump causes silent data loss. An older server sees a version it still
 supports, parses the file, drops every field it doesn't know, and writes that back.
 
 A release bumps the version in **both** of these in lockstep:
@@ -128,11 +133,12 @@ session, with no re-run of `/project-init`.
 
 ## Gotchas
 
-- `.mcp.json` declares only `pm-assistant`, `apple-docs`, `android-docs`, `figma-astraler-mcp`. Do
-  not add Atlassian, Amplitude, Slack or other general connectors. Users add those themselves, and
+- `.mcp.json` declares only the plugin's own servers (`astraler-pm`, `astraler-pm-kb`) and `apple-docs`,
+  `android-docs`, `figma-astraler-mcp`. Do not add Atlassian, Amplitude, Slack or other general connectors. Users add those themselves, and
   a second declaration gives a duplicate, frozen set of tools.
-- Do not re-introduce `plugins/*/data/` or `plugins/*/pm-assistant/`. They moved to the
-  `pm-assistant-mcp` repo (v0.4.0).
+- Do not re-add a local knowledge base (Chroma, Docling, `bundled_data/`) to `astraler-pm-server`. The KB is
+  `astraler-pm-kb`; documents go in with `node kb/sync/sync.mjs`.
+- Test the server: `cd plugins/astraler-mobile-pm/astraler-pm-server && uv run --with pytest pytest -q`.
 - Do not install the Anthropic `product-management` plugin alongside this. This plugin is a fork
   of it, and both together cause duplicate-skill warnings.
 - Skills call each other as `/write-prd` etc. That works: verified 2026-11-10 with Claude Code

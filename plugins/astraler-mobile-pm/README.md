@@ -16,8 +16,9 @@ Anthropic `product-management` plugin alongside this one**, because the duplicat
 /plugin install astraler-mobile-pm@astraler-pm
 ```
 
-The `pm-assistant` MCP server, which does the computation, installs separately with `uv tool`.
-The repo root `README.md` has the full install, update and uninstall steps.
+The plugin brings its own MCP server (`astraler-pm-server/`, started with `uv`) for project context,
+calculations, App Store Connect and GA4, plus the `astraler-pm-kb` knowledge base. Only `uv` needs
+to be installed. The repo root `README.md` has the full steps.
 
 ## Commands
 
@@ -122,8 +123,8 @@ Connect your analytics, tracker and knowledge tools for the best results. Withou
 the context manually — a skill names the gap in one line and carries on rather than substituting
 a weaker source.
 
-**Declared in `.mcp.json`:** `pm-assistant`, `apple-docs` and `android-docs` for platform
-documentation, and `figma-astraler-mcp` for design.
+**Declared in `.mcp.json`:** `astraler-pm` (bundled server), `astraler-pm-kb` (knowledge base),
+`apple-docs` and `android-docs` for platform documentation, and `figma-astraler-mcp` for design.
 
 **Everything else you add yourself** as a Claude Code plugin or with `claude mcp add`: Atlassian
 (Jira, Confluence), Amplitude, AppsFlyer, Slack, Linear, Notion and the rest. Confluence is where

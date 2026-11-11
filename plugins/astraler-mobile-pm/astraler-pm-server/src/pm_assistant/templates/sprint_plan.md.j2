@@ -1,0 +1,35 @@
+# Sprint Plan
+
+**Goal:** {{ sprint_goal }} | **Duration:** {{ sprint_duration_weeks }} weeks | **Capacity:** {{ team_capacity }} SP
+
+## Sprint Backlog
+
+| # | Title | SP | Priority | Dependencies |
+|---|---|---|---|---|
+{% if selected_items %}{% for item in selected_items %}| {{ loop.index }} | {{ item.title }} | {{ item.story_points }} | {{ item.priority }} | {{ item.dependencies | join(", ") if item.dependencies else "—" }} |
+{% endfor %}{% endif %}
+
+## Capacity
+
+| | |
+|---|---|
+| Committed | {{ total_points }} SP |
+| Capacity | {{ team_capacity }} SP |
+| Utilization | {{ utilization }}% |
+| Buffer | {{ remaining }} SP |
+
+{% if utilization is defined %}{% if utilization > 85 %}> Warning: Utilization > 85% — keep buffer for unexpected work.
+{% elif utilization < 60 %}> Note: Low utilization — consider adding items from backlog.
+{% endif %}{% endif %}
+
+{% if risk_flags %}## Risks
+{% for risk in risk_flags %}- {{ risk }}
+{% endfor %}{% endif %}
+
+{% if dependency_warnings %}## Dependencies
+{% for w in dependency_warnings %}- {{ w }}
+{% endfor %}{% endif %}
+
+{% if excluded_items %}## Deferred
+{% for item in excluded_items %}- **{{ item.title }}** ({{ item.story_points }} SP, {{ item.priority }})
+{% endfor %}{% endif %}

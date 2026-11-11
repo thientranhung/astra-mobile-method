@@ -100,7 +100,7 @@ These sheets are reference knowledge. Do NOT generate them; search the knowledge
 > and change between template versions. `naming conventions data taxonomy` and
 > `data governance` do resolve, against the Governance Playbook and the naming-convention doc.
 >
-> To close this properly, add the template to the bundled KB and run `sync_knowledge_base`.
+> To close this properly, add the template to the knowledge base (`astraler-pm-kb`, a maintainer runs `node kb/sync/sync.mjs`).
 
 - **`System Properties`** — Default fields auto-set by Amplitude SDK (event_type, user_id, device_id, session_id, time, event_id, platform, os_name, country, city…). PM never defines these. Use `search_knowledge("system fields amplitude SDK")`. *(Renamed from `System Fields` in v3.0.)*
 - **`BigQuery Schema`** — Backend table schemas for `raw_subscription_events` and related billing tables (event_id, event_timestamp, event_type, apple_notification_type, apple_subtype, app_id…). Use `search_knowledge("bigquery schema raw_subscription_events")` when discussing revenue/subscription analytics.

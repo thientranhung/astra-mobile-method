@@ -25,19 +25,22 @@ COMMANDS_DIR = PLUGIN / "commands"
 # ---------------------------------------------------------------- tool registry
 # Verifiable servers: we have the source or the live schema for these, so an
 # unknown name here is a hard error.
-PM_ASSISTANT = {
-    "analyze_ab_test", "analyze_app_reviews", "analyze_aso_keywords", "fetch_app_store_reviews", "configure_app_store_connect",
-    "fetch_app_store_review_summaries", "fetch_app_store_ratings",
-    "list_app_store_analytics_reports", "fetch_app_store_analytics", "create_app_store_analytics_request",
-    "fetch_app_store_metadata", "respond_to_app_store_review", "delete_app_store_review_response",
-    "update_app_store_metadata", "fetch_app_store_sales_report",
-    "export_taxonomy_to_xlsx", "ga4_get_custom_dimensions_and_metrics",
-    "ga4_get_property_details", "ga4_list_properties", "ga4_run_realtime_report",
-    "ga4_run_report", "generate_release_notes", "get_project_context",
-    "index_documents", "list_knowledge_documents", "list_project_contexts",
-    "plan_sprint", "remove_knowledge_document", "save_project_context", "update_project_context",
-    "search_knowledge", "sync_knowledge_base",
-}
+def _bundled_server_tools() -> set[str]:
+    """Tool names of the bundled astraler-pm server, read from its source: every function under @mcp.tool()."""
+    src = PLUGIN / "astraler-pm-server" / "src" / "pm_assistant" / "tools"
+    names: set[str] = set()
+    for f in src.glob("*.py"):
+        names |= set(re.findall(r"@mcp\.tool\([^)]*\)\s*\n\s*(?:async\s+)?def\s+(\w+)", f.read_text(encoding="utf-8")))
+    if not names:
+        sys.exit(f"validate-skills: found no @mcp.tool functions under {src}")
+    return names
+
+
+# Bundled in this plugin (astraler-pm-server/): read from source, so it cannot drift.
+PM_ASSISTANT = _bundled_server_tools()
+
+# astraler-pm-kb (kb/worker in this repo): the MCP_TOOLS list in kb/worker/src/index.ts.
+KB = set(re.findall(r"name: '(\w+)'", (ROOT / "kb" / "worker" / "src" / "index.ts").read_text(encoding="utf-8").split("const MCP_TOOLS", 1)[1].split("];", 1)[0]))
 
 AMPLITUDE = {
     # The connector's unified surface, as listed in a live session on 2026-10-08.
@@ -71,7 +74,7 @@ FIGMA_ASTRALER = {
     "search_nodes",
 }
 
-VERIFIABLE = PM_ASSISTANT | AMPLITUDE | FIGMA_ASTRALER
+VERIFIABLE = PM_ASSISTANT | KB | AMPLITUDE | FIGMA_ASTRALER
 
 # Bundled external servers whose schema we cannot read from this repo. Referenced
 # names are reported as INFO so they stay visible without failing the build.
@@ -104,8 +107,7 @@ NEEDS_PROJECT_CONTEXT = {
     "metrics-review", "retention-deep-dive", "weekly-report",
 }
 
-# ProjectContext manifest shape, mirrored from models/schemas.py in the
-# pm-assistant-mcp repo. A skill that reads a field the manifest doesn't have gets
+# ProjectContext manifest shape, mirrored from astraler-pm-server/src/pm_assistant/models/schemas.py. A skill that reads a field the manifest doesn't have gets
 # silence at runtime, not an error — so the drift has to be caught here.
 MANIFEST = {
     "schema_version": (), "notes_markdown": (),
