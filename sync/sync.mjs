@@ -7,11 +7,12 @@
 // Source: shallow clone of the upstream repo (default), or --source-dir for a local copy.
 // API key: env KB_API_KEY, else macOS Keychain service "astraler-pm-kb-api-key". Never printed.
 // Node 20+, no dependencies.
-import { readdir, readFile, mkdtemp, rm, stat } from 'node:fs/promises';
+import { readdir, readFile, mkdtemp, rm, stat, copyFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join, relative, sep } from 'node:path';
+import { join, relative, sep, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
@@ -51,12 +52,34 @@ async function call(key, method, path, body) {
   throw lastErr;
 }
 
-async function walk(dir, root = dir, out = []) {
+async function walk(dir, root = dir, out = [], ext = '.md') {
   for (const name of await readdir(dir)) {
     const p = join(dir, name);
-    if ((await stat(p)).isDirectory()) await walk(p, root, out);
-    else if (name.endsWith('.md')) out.push(relative(root, p).split(sep).join('/'));
+    if ((await stat(p)).isDirectory()) await walk(p, root, out, ext);
+    else if (name.endsWith(ext)) out.push(relative(root, p).split(sep).join('/'));
   }
+  return out;
+}
+
+// Spreadsheets (e.g. the Amplitude events template) become markdown via xlsx2md.py, indexed as
+// "<name>.md". Needs uv; openpyxl is fetched on the fly.
+const here = dirname(fileURLToPath(import.meta.url));
+async function convertSheets(root) {
+  const out = new Map();
+  const sheets = await walk(root, root, [], '.xlsx').catch(() => []);
+  if (!sheets.length) return out;
+  const tmp = await mkdtemp(join(tmpdir(), 'pm-kb-xlsx-'));
+  try {
+    for (const [i, rel] of sheets.entries()) {
+      const dir = join(tmp, String(i));             // each file in its own folder before conversion
+      execFileSync('mkdir', ['-p', dir]);
+      const src = join(dir, 'in.xlsx'), dst = join(dir, 'out.md');
+      await copyFile(join(root, rel), src);
+      execFileSync('uv', ['run', '-q', '--no-project', '--with', 'openpyxl', 'python', '-I', join(here, 'xlsx2md.py'), src, dst], { stdio: ['ignore', 'ignore', 'inherit'] });
+      const md = (await readFile(dst, 'utf8')).replace(/^# in\n/, `# ${rel.split('/').pop().replace(/\.xlsx$/, '')}\n`).replace('`in.xlsx`', `\`${rel.split('/').pop()}\``);
+      out.set(rel.replace(/\.xlsx$/, '.md'), md);
+    }
+  } finally { await rm(tmp, { recursive: true, force: true }); }
   return out;
 }
 
@@ -84,6 +107,10 @@ try {
   const remoteHash = new Map(remote.map((d) => [d.file_path, d.file_hash]));
   const local = new Map();
   for (const f of files) local.set(f, await readFile(join(srcRoot, f), 'utf8'));
+  for (const [f, md] of await convertSheets(srcRoot)) {
+    if (local.has(f)) { log(`  skip sheet ${f}: a markdown file of that name exists`); continue; }
+    local.set(f, md); files.push(f);
+  }
 
   const toPush = [...local].filter(([f, c]) => FORCE || remoteHash.get(f) !== sha(c));
   const toDelete = remote.map((d) => d.file_path).filter((f) => !local.has(f));
