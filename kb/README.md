@@ -52,6 +52,14 @@ Worker, D1, R2 và KV đặt tên `astraler-<kb>-kb`, Vectorize `astraler-<kb>-k
 `<kb>.kb.astraler.com`. Địa chỉ công khai của instance lấy từ `vars.BASE_URL` trong file đó,
 không nằm trong code. Hiện có: `pm`.
 
+## Tài liệu ngoài upstream (`Standards/`)
+
+`sync.mjs` nạp thêm các snapshot chuẩn của team mà upstream không có, đọc thẳng từ
+`plugins/astraler-mobile-pm/standards/` (danh sách `EXTRA_DOCS` trong script):
+`Standards/Experiments Template.md` và `Standards/Bet Quality Bar.md`. Sửa snapshot thì lần sync
+sau tự cập nhật; bước xoá không đụng tới chúng. Muốn thêm tài liệu nữa thì thêm một dòng vào
+`EXTRA_DOCS`, không nạp tay qua `/ingest-doc` (lần sync sau sẽ xoá).
+
 ## Sửa Worker
 
 ```bash
