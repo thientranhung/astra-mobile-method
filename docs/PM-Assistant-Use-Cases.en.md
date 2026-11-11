@@ -10,7 +10,7 @@
 
 **3. The assistant recommends, you decide.** Results end with a recommendation and its evidence. Shipping, stopping or changing course is still your call.
 
-How to type: open the app's Project, type `/` followed by the command, then a sentence in English or Vietnamese. Example: `/metric-investigation trial starts down 20% vs last week`.
+How to type: open the app's Project, type `/` followed by the command, then a sentence in English or Vietnamese. Example: `/astra-mobile-metric-investigation trial starts down 20% vs last week`.
 
 ---
 
@@ -18,35 +18,35 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 | Your situation | Type |
 |---|---|
-| Monday morning, last week's numbers | `/weekly-report` |
-| A number just dropped, no idea why | `/metric-investigation` |
-| Leadership asks "why is revenue flat" | `/diagnose-monetization` |
-| People install but do not use the app | `/activation-audit` |
-| People use it for a few days, then stop | `/retention-deep-dive` |
-| Keep or drop feature X | `/feature-health-check` |
-| Just ran an A/B test, read the result | `/experiment-analysis` |
-| Store reviews are complaining | `/app-review-analysis` |
-| Rank higher in store search | `/aso-keywords` |
-| Installs plateau, ad costs rising | `/diagnose-acquisition` |
-| Are automated pushes / emails running | `/campaign-audit` |
-| Which printer / car / drone models fail most | `/outcome-breakdown` |
-| A new app idea | `/triage-brief` |
-| Prove a new app will make money | `/lean-business-case` |
-| Need a product strategy | `/growth-strategy-canvas` |
-| Compare with competitors | `/competitive-brief` |
-| A pile of interview or survey notes | `/synthesize-research` |
-| User profiles for design | `/user-persona` |
-| Write a quarterly bet | `/write-bet` |
-| The bet has run, quarter is ending | `/write-bet retro` |
-| Write a PRD | `/write-prd` |
-| Have an existing PRD checked | `/write-prd review` |
-| PRD done, before engineering starts | `/pre-mortem` |
-| Plan a sprint | `/sprint-planning` |
-| Change roadmap priorities | `/roadmap-update` |
-| A release is coming | `/release-notes` |
-| An update for leadership / the team | `/stakeholder-update` |
-| Look something up in the team playbooks | `/knowledge-search` |
-| Not sure what you want yet | `/brainstorm` |
+| Monday morning, last week's numbers | `/astra-mobile-weekly-report` |
+| A number just dropped, no idea why | `/astra-mobile-metric-investigation` |
+| Leadership asks "why is revenue flat" | `/astra-mobile-diagnose-monetization` |
+| People install but do not use the app | `/astra-mobile-activation-audit` |
+| People use it for a few days, then stop | `/astra-mobile-retention-deep-dive` |
+| Keep or drop feature X | `/astra-mobile-feature-health-check` |
+| Just ran an A/B test, read the result | `/astra-mobile-experiment-analysis` |
+| Store reviews are complaining | `/astra-mobile-app-review-analysis` |
+| Rank higher in store search | `/astra-mobile-aso-keywords` |
+| Installs plateau, ad costs rising | `/astra-mobile-diagnose-acquisition` |
+| Are automated pushes / emails running | `/astra-mobile-campaign-audit` |
+| Which printer / car / drone models fail most | `/astra-mobile-outcome-breakdown` |
+| A new app idea | `/astra-mobile-triage-brief` |
+| Prove a new app will make money | `/astra-mobile-lean-business-case` |
+| Need a product strategy | `/astra-mobile-growth-strategy-canvas` |
+| Compare with competitors | `/astra-mobile-competitive-brief` |
+| A pile of interview or survey notes | `/astra-mobile-synthesize-research` |
+| User profiles for design | `/astra-mobile-user-persona` |
+| Write a quarterly bet | `/astra-mobile-write-bet` |
+| The bet has run, quarter is ending | `/astra-mobile-write-bet retro` |
+| Write a PRD | `/astra-mobile-write-prd` |
+| Have an existing PRD checked | `/astra-mobile-write-prd review` |
+| PRD done, before engineering starts | `/astra-mobile-pre-mortem` |
+| Plan a sprint | `/astra-mobile-sprint-planning` |
+| Change roadmap priorities | `/astra-mobile-roadmap-update` |
+| A release is coming | `/astra-mobile-release-notes` |
+| An update for leadership / the team | `/astra-mobile-stakeholder-update` |
+| Look something up in the team playbooks | `/astra-mobile-knowledge-search` |
+| Not sure what you want yet | `/astra-mobile-brainstorm` |
 
 ---
 
@@ -54,17 +54,17 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Monday morning: last week's numbers
 
-**Type:** `/weekly-report`
+**Type:** `/astra-mobile-weekly-report`
 
 **You get:** a one-page report you can send to the team. It shows free, trial and paying users; the funnel from app open to purchase; revenue actually kept after refunds and App Store / Google Play fees; and a table of the devices that fail most. The week runs Monday to Sunday.
 
-**Then:** read revenue, refunds and store fees together. Gross up while net down is common and the report says so. Anything odd goes to `/metric-investigation`.
+**Then:** read revenue, refunds and store fees together. Gross up while net down is common and the report says so. Anything odd goes to `/astra-mobile-metric-investigation`.
 
 **Easy to misread:** a week that has not ended always looks lower than it is because data is still arriving. The report only uses complete weeks.
 
 ## A number just dropped
 
-**Type:** `/metric-investigation trial starts down 20% vs last week`
+**Type:** `/astra-mobile-metric-investigation trial starts down 20% vs last week`
 
 **You get:** the cause narrowed step by step. First the assistant rules out a change in how things are measured (a new version, a changed event). Then it splits by iOS/Android, version, install source and country, until the group causing the drop shows up.
 
@@ -74,7 +74,7 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## A scorecard, no file needed
 
-**Type:** `/metrics-review week 17–23/08`
+**Type:** `/astra-mobile-metrics-review week 17–23/08`
 
 **You get:** the main metrics against the app's baselines. If the team has not set targets, the scorecard says it is comparing to baselines and invents no targets.
 
@@ -82,11 +82,11 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Leadership asks "why is revenue flat while users grow"
 
-**Type:** `/diagnose-monetization`
+**Type:** `/astra-mobile-diagnose-monetization`
 
 **You get:** the revenue funnel, one step at a time: how many see the paywall, how many start a trial, how many convert, how many are lost to failed cards. Each leak is priced per month.
 
-**Then:** the biggest leak is the first thing to work on. If it is the paywall, run an experiment and read it with `/experiment-analysis`.
+**Then:** the biggest leak is the first thing to work on. If it is the paywall, run an experiment and read it with `/astra-mobile-experiment-analysis`.
 
 **Easy to misread:** on a real app, 71% of new-subscriber revenue came from people who **never took a trial** and bought outright. Looking only at the trial funnel misses most of the money.
 
@@ -96,7 +96,7 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## People install but cannot get going
 
-**Type:** `/activation-audit`
+**Type:** `/astra-mobile-activation-audit`
 
 **You get:** which screen users drop on between opening the app and first value (printer connected, first page printed). It separates "they could not find it" from "they found it and did not do it".
 
@@ -104,7 +104,7 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## People use it a few days, then stop
 
-**Type:** `/retention-deep-dive`
+**Type:** `/astra-mobile-retention-deep-dive`
 
 **You get:** a definition of "retained" that fits your app (how often, doing what, who), and retention curves by user group.
 
@@ -112,13 +112,13 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Keep or drop a feature
 
-**Type:** `/feature-health-check the Fax feature`
+**Type:** `/astra-mobile-feature-health-check the Fax feature`
 
 **You get:** the feature placed in one of four boxes: core, liability, growing project, or over-performing, based on how many see it, use it, come back to it, and like it.
 
 ## Store reviews
 
-**Type:** `/app-review-analysis`
+**Type:** `/astra-mobile-app-review-analysis`
 
 **You get:** the last 30 days of iOS reviews pulled straight from the App Store (a technical teammate plugs in the key once), compared with the previous 30: what people complain about, the share of each theme, which reviews got a reply. Android needs you to export the reviews file from Play Console and paste it.
 
@@ -126,11 +126,11 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## A pile of interview notes, surveys, support tickets
 
-**Type:** `/synthesize-research` and paste the notes, or point at the folder.
+**Type:** `/astra-mobile-synthesize-research` and paste the notes, or point at the folder.
 
 **You get:** recurring themes ranked by frequency and impact, with quotes as evidence.
 
-**Then:** need user profiles for design, type `/user-persona`. Need it in a PRD, `/write-prd`.
+**Then:** need user profiles for design, type `/astra-mobile-user-persona`. Need it in a PRD, `/astra-mobile-write-prd`.
 
 ---
 
@@ -138,7 +138,7 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Just ran a paywall or onboarding A/B test
 
-**Type:** `/experiment-analysis` and pick the test from the list.
+**Type:** `/astra-mobile-experiment-analysis` and pick the test from the list.
 
 **You get:** the "fairness" part first: is there a real control group, were users split randomly, did both groups see the test screen equally. Then the result: is the difference statistically meaningful, the revenue impact, and a ship / extend / stop recommendation.
 
@@ -148,13 +148,13 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Only need to know whether one variant won
 
-**Type:** `/ab-test-analysis`
+**Type:** `/astra-mobile-ab-test-analysis`
 
 **You get:** whether the difference is statistically meaningful, and more importantly whether the test was **big enough to see** the difference you care about. "No difference" on a too-small sample is not "no difference".
 
 ## Installs plateau, ad costs rising
 
-**Type:** `/diagnose-acquisition`
+**Type:** `/astra-mobile-diagnose-acquisition`
 
 **You get:** which channels work, cost per user by channel, organic vs paid share, store page to install rate.
 
@@ -162,13 +162,13 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Rank higher in store search
 
-**Type:** `/aso-keywords US market, competitor HP Smart`
+**Type:** `/astra-mobile-aso-keywords US market, competitor HP Smart`
 
 **You get:** the keywords you have, the ones competitors have that you lack, and proposed title, subtitle and keyword field.
 
 ## Are automated pushes and emails running
 
-**Type:** `/campaign-audit P0` (P0 means only the most important group of campaigns)
+**Type:** `/astra-mobile-campaign-audit P0` (P0 means only the most important group of campaigns)
 
 **You get:** which campaigns the team's playbook says must run (failed-card reminders, save-the-canceller…), how many people qualify each month, and which ones **actually** send. Each gap is priced.
 
@@ -176,11 +176,11 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Which printer, car or drone models fail
 
-**Type:** `/outcome-breakdown`
+**Type:** `/astra-mobile-outcome-breakdown`
 
 **You get:** a table per model: how many tried to connect, how many failed, how much it cost. Ranked by money lost, not by rate.
 
-**Easy to misread:** this table only sees brands the app **already** supports. To decide which brand to add next, look at the brand-selection screen (`/activation-audit`) and at reviews, not at this table.
+**Easy to misread:** this table only sees brands the app **already** supports. To decide which brand to add next, look at the brand-selection screen (`/astra-mobile-activation-audit`) and at reviews, not at this table.
 
 ---
 
@@ -188,33 +188,33 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## A new app idea
 
-**Type:** `/triage-brief an app that finds hidden cameras in hotel rooms`
+**Type:** `/astra-mobile-triage-brief an app that finds hidden cameras in hotel rooms`
 
 **You get:** one page: the problem, who has it, how it makes money, and evidence on the store and Google that people are searching. Verdict: dig further or park.
 
-**Then:** if it is worth digging, `/growth-strategy-canvas` for the strategy, then `/lean-business-case` to prove the money before engineering starts.
+**Then:** if it is worth digging, `/astra-mobile-growth-strategy-canvas` for the strategy, then `/astra-mobile-lean-business-case` to prove the money before engineering starts.
 
 ## Prove a new app will make money
 
-**Type:** `/lean-business-case`
+**Type:** `/astra-mobile-lean-business-case`
 
 **You get:** a one-page memo: market size, projected monthly revenue, payback, go or no-go. This is the mandatory gate before building any new app.
 
 ## Need a product strategy
 
-**Type:** `/growth-strategy-canvas`
+**Type:** `/astra-mobile-growth-strategy-canvas`
 
 **You get:** the strategy map in the team's template: who you sell to, what they need, how you differ, which channel, how it earns, and the growth loop.
 
 ## Compare with competitors
 
-**Type:** `/competitive-brief HP Smart, Canon PRINT`
+**Type:** `/astra-mobile-competitive-brief HP Smart, Canon PRINT`
 
 **You get:** how competitors position, features, pricing, strengths and weaknesses, and a comparison table for a battle card.
 
 ## Evaluate a feature idea
 
-**Type:** `/idea-evaluation`
+**Type:** `/astra-mobile-idea-evaluation`
 
 **You get:** a score out of 10 on user value, differentiation and evidence, with up to three pivot rounds if the score is low. Below 7 after three rounds, park it.
 
@@ -224,7 +224,7 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Write a quarterly bet
 
-**Type:** `/write-bet leaderboard for myDMV`
+**Type:** `/astra-mobile-write-bet leaderboard for myDMV`
 
 **You get:** before it writes anything, the assistant asks the questions that decide the bet — which metric moves, from what to what, by when, how confident you are and why, what it costs in PM / Designer / Developer time, and who owns it. Then a bet in the *Bets and Roadmapping v2* format: the SMART header with its starting point, a narrative carrying Expected Impact, Confidence and the reason for it, Effort, ICE = Impact × Confidence / Effort, and one owner. What the assistant adds beyond the document — what has to be true, a guardrail, kill criteria — sits separately below and is labelled as the toolkit's; you can drop it. Finally it reviews its own draft, again labelling which findings are the toolkit's.
 
@@ -232,7 +232,7 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## The bet has run, quarter is ending
 
-**Type:** `/write-bet retro leaderboard myDMV`
+**Type:** `/astra-mobile-write-bet retro leaderboard myDMV`
 
 **You get:** preparation for the End-of-Quarter Bet Review meeting (Leadership + PMs, week 13): Hit / Partial / Miss against the goal as originally written, the actual numbers with charts linked, why it turned out that way, what was learned, and a **proposed** decision — kill it, iterate a refined version, scale it to more apps, or hand it to the experimentation backlog. The meeting decides.
 
@@ -240,41 +240,41 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Write a PRD
 
-**Type:** `/write-prd print from email`
+**Type:** `/astra-mobile-write-prd print from email`
 
-**You get:** a PRD in the team's template — Context, Scope with numbered REQs, Technical Scope, Non-goals, Experience, Launch plan, Instrumentation, Decision log. It asks before it writes: six questions at most, only the ones that change the document, and nothing the manifest already knows (users, competitors, baseline numbers). Then it grades its own draft against the CPO's PRD Quality Bar rubric, check by check — Pass, Blocking or Advisory — a Blocking one has to be fixed, or you record why you are shipping anyway in the Decision log, before the PRD counts as ready for engineering. To have it check a PRD that already exists, type `/write-prd review` with the link.
+**You get:** a PRD in the team's template — Context, Scope with numbered REQs, Technical Scope, Non-goals, Experience, Launch plan, Instrumentation, Decision log. It asks before it writes: six questions at most, only the ones that change the document, and nothing the manifest already knows (users, competitors, baseline numbers). Then it grades its own draft against the CPO's PRD Quality Bar rubric, check by check — Pass, Blocking or Advisory — a Blocking one has to be fixed, or you record why you are shipping anyway in the Decision log, before the PRD counts as ready for engineering. To have it check a PRD that already exists, type `/astra-mobile-write-prd review` with the link.
 
 **Easy to misread:** if the team has not set targets, the PRD records the baseline and says "no target yet"; it does not promote the baseline to a target.
 
 ## PRD done, before engineering starts
 
-**Type:** `/pre-mortem print from email`
+**Type:** `/astra-mobile-pre-mortem print from email`
 
 **You get:** the assistant assumes the feature failed three months from now and lists the causes. For each cause: which metric, what threshold triggers an alarm, who owns it. The cause teams skip most is "there is no way to tell whether it worked".
 
-**Then:** the "needs measuring" list goes to the data team through `/data-taxonomy`.
+**Then:** the "needs measuring" list goes to the data team through `/astra-mobile-data-taxonomy`.
 
 ## Plan a sprint
 
-**Type:** `/sprint-planning`
+**Type:** `/astra-mobile-sprint-planning`
 
 **You get:** what goes into the sprint and what is stretch, based on the team's real capacity after leave and meetings.
 
 ## Change roadmap priorities
 
-**Type:** `/roadmap-update add feature X, move Y to next quarter`
+**Type:** `/astra-mobile-roadmap-update add feature X, move Y to next quarter`
 
 **You get:** the new Now / Next / Later roadmap and what was pushed to make room.
 
 ## A release is coming
 
-**Type:** `/release-notes 4.2.0`
+**Type:** `/astra-mobile-release-notes 4.2.0`
 
 **You get:** three versions: "What's New" for the store, an internal changelog, a blog post.
 
 ## An update for leadership or the team
 
-**Type:** `/stakeholder-update this week, for leadership`
+**Type:** `/astra-mobile-stakeholder-update this week, for leadership`
 
 **You get:** the update in the right voice for the audience: leadership, engineering, or customers. Attach the weekly report if there is one.
 
@@ -284,19 +284,19 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Look something up in the team playbooks
 
-**Type:** `/knowledge-search how to name events`
+**Type:** `/astra-mobile-knowledge-search how to name events`
 
 **You get:** the relevant passages from the team's 23 documents, with document and section names.
 
 ## Not sure what you want yet
 
-**Type:** `/brainstorm`
+**Type:** `/astra-mobile-brainstorm`
 
 **You get:** a thinking partner that pushes back, with no fixed output format.
 
 ## A brand-new app, nothing set up
 
-Type `/project-init <short-name>` (for example `smart-printer`) **together with a technical teammate** for 15 minutes: the assistant asks for the app's name, Figma link, analytics ids, team. Done once; every other command then knows the app. To add one piece of information later, `/project-init <app-name> fill` asks only for what is still empty.
+Type `/astra-mobile-project-init <short-name>` (for example `smart-printer`) **together with a technical teammate** for 15 minutes: the assistant asks for the app's name, Figma link, analytics ids, team. Done once; every other command then knows the app. To add one piece of information later, `/astra-mobile-project-init <app-name> fill` asks only for what is still empty.
 
 ---
 

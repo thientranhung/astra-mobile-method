@@ -8,7 +8,7 @@
 
 1. Introduction — two pieces, how one command runs, the 7 stages
 2. Installation — binary, plugin, verification, updates, GA4, App Store Connect
-3. Setting up an app — Project, `/project-init`, the manifest and its conventions
+3. Setting up an app — Project, `/astra-mobile-project-init`, the manifest and its conventions
 4. Connectors — categories instead of products, the rule for a missing connector
 5. Knowledge base — two layers, 23 documents, syncing
 6. Skills — a situation → skill table, then 36 skills + 1 command by stage
@@ -40,7 +40,7 @@ Plugin and binary are two repos, released independently, coupled by the manifest
 
 ## How one command runs
 
-1. You type `/weekly-report` inside the app's Project.
+1. You type `/astra-mobile-weekly-report` inside the app's Project.
 2. The skill calls `get_project_context` for the app's manifest: Amplitude project id, BigQuery dataset, Figma flows, team, baselines.
 3. The skill calls connectors by **category**: `~~product analytics` for in-app behaviour, `~~attribution` for installs and campaigns, `~~project tracker` for shipped work.
 4. The output carries a query link for every number, or an *assumed* label where it is an assumption.
@@ -52,15 +52,15 @@ Step 5 is where most runs go wrong. See section 7.
 
 | Stage | Question | Skills |
 |---|---|---|
-| 1. Discovery | What is in the market, where is the gap | `/opportunity-map` |
-| 2. Triage | Is this idea worth digging into | `/triage-brief`, `/idea-evaluation` |
-| 3. Strategy | Who to sell to, what is different, which channel | `/growth-strategy-canvas`, `/competitive-brief`, `/synthesize-research`, `/user-persona` |
-| 4. Investment gate | Will it produce ARR, is it worth a quarter's bet | `/lean-business-case`, `/build-metric-tree`, `/write-bet` |
-| 5. Go-to-market | Channel, price, loop | `/growth-strategy-canvas` (second half), `/diagnose-acquisition` |
-| 6. Spec & build | What to build, what to measure, how it fails | `/write-bet`, `/write-experiment`, `/write-prd`, `/pre-mortem`, `/data-taxonomy`, `/sprint-planning`, `/roadmap-update` |
-| 7. Measure & iterate | Now that it runs | `/weekly-report`, `/metrics-review`, `/metric-investigation`, `/experiment-analysis`, `/ab-test-analysis`, `/activation-audit`, `/retention-deep-dive`, `/feature-health-check`, `/diagnose-monetization`, `/campaign-audit`, `/app-review-analysis`, `/aso-keywords`, `/outcome-breakdown`, `/release-notes`, `/stakeholder-update` |
+| 1. Discovery | What is in the market, where is the gap | `/astra-mobile-opportunity-map` |
+| 2. Triage | Is this idea worth digging into | `/astra-mobile-triage-brief`, `/astra-mobile-idea-evaluation` |
+| 3. Strategy | Who to sell to, what is different, which channel | `/astra-mobile-growth-strategy-canvas`, `/astra-mobile-competitive-brief`, `/astra-mobile-synthesize-research`, `/astra-mobile-user-persona` |
+| 4. Investment gate | Will it produce ARR, is it worth a quarter's bet | `/astra-mobile-lean-business-case`, `/astra-mobile-build-metric-tree`, `/astra-mobile-write-bet` |
+| 5. Go-to-market | Channel, price, loop | `/astra-mobile-growth-strategy-canvas` (second half), `/astra-mobile-diagnose-acquisition` |
+| 6. Spec & build | What to build, what to measure, how it fails | `/astra-mobile-write-bet`, `/astra-mobile-write-experiment`, `/astra-mobile-write-prd`, `/astra-mobile-pre-mortem`, `/astra-mobile-data-taxonomy`, `/astra-mobile-sprint-planning`, `/astra-mobile-roadmap-update` |
+| 7. Measure & iterate | Now that it runs | `/astra-mobile-weekly-report`, `/astra-mobile-metrics-review`, `/astra-mobile-metric-investigation`, `/astra-mobile-experiment-analysis`, `/astra-mobile-ab-test-analysis`, `/astra-mobile-activation-audit`, `/astra-mobile-retention-deep-dive`, `/astra-mobile-feature-health-check`, `/astra-mobile-diagnose-monetization`, `/astra-mobile-campaign-audit`, `/astra-mobile-app-review-analysis`, `/astra-mobile-aso-keywords`, `/astra-mobile-outcome-breakdown`, `/astra-mobile-release-notes`, `/astra-mobile-stakeholder-update` |
 
-Throughout: `/project-init`, `/knowledge-search`, `/audit-skills`, `/first-product-analysis`, `/brainstorm`.
+Throughout: `/astra-mobile-project-init`, `/astra-mobile-knowledge-search`, `/astra-mobile-audit-skills`, `/astra-mobile-first-product-analysis`, `/astra-mobile-brainstorm`.
 
 ---
 
@@ -86,11 +86,11 @@ The plugin already references `pm-assistant` in `.mcp.json`, so nothing is neede
 
 ### (Optional) GA4 auth
 
-Only for the GA4 tools. Acquisition moved to `~~attribution`; GA4 remains the third-choice source for `/first-product-analysis`. See `docs/GA4-SETUP.md`; the teammate quick path is `docs/GA4-QUICKSTART.md` (a shared service-account key, no `gcloud login`).
+Only for the GA4 tools. Acquisition moved to `~~attribution`; GA4 remains the third-choice source for `/astra-mobile-first-product-analysis`. See `docs/GA4-SETUP.md`; the teammate quick path is `docs/GA4-QUICKSTART.md` (a shared service-account key, no `gcloud login`).
 
 ### (Optional) App Store Connect key — for reviews, store analytics, sales and store-text updates
 
-**Why:** Apple does not expose customer reviews through its API without a **team API key** from App Store Connect. A key belongs to a *team*, not an app, so it only sees that team's apps. Without a key `/app-review-analysis` still works from the public RSS (iOS, ~50 reviews per page) or a CSV export; the analytics, sales and store-write tools require a key.
+**Why:** Apple does not expose customer reviews through its API without a **team API key** from App Store Connect. A key belongs to a *team*, not an app, so it only sees that team's apps. Without a key `/astra-mobile-app-review-analysis` still works from the public RSS (iOS, ~50 reviews per page) or a CSV export; the analytics, sales and store-write tools require a key.
 
 **Which role for which group of tools** — one key can hold several roles:
 
@@ -105,7 +105,7 @@ Do not hand a PM a full-permission Admin key. The team key (Sales and Reports + 
 
 1. Get a private message (DM, 1Password) from the person who manages the key, with the Key ID, Issuer ID, vendor number and the `AuthKey_<KeyID>.p8` file attached.
 2. Save the attached file. Downloads is fine.
-3. Run `/project-init <app>`, or type "set up the App Store Connect key" and paste the message text. Claude calls `configure_app_store_connect`; the tool finds the file in Downloads, Desktop or Documents, checks it with Apple, and copies it into `~/.claude-pm-data/` (readable only by you). Then delete the file from Downloads.
+3. Run `/astra-mobile-project-init <app>`, or type "set up the App Store Connect key" and paste the message text. Claude calls `configure_app_store_connect`; the tool finds the file in Downloads, Desktop or Documents, checks it with Apple, and copies it into `~/.claude-pm-data/` (readable only by you). Then delete the file from Downloads.
 
 No Terminal commands or file paths needed. Do not paste the contents of the `.p8` into chat.
 
@@ -182,13 +182,13 @@ Typing `/` should list the `mobile-pm` skills. Missing tools → the restart was
 | Plugin | Customize → Plugins → `mobile-pm` → **Check for updates** → Update. The version shown there is Desktop's, not the plugin's; the plugin version is in `plugin.json`. |
 | Binary | `uv tool upgrade pm-assistant-mcp`, then restart Desktop. If the release added knowledge-base documents, also chat **"sync knowledge base"** (section 5). |
 
-> **Upgrading to v1.6.8 / v1.38.2:** from 1.6.6 or 1.6.7, only steps 2, 3 and 5 below; the binary is unchanged. This release changes `/write-experiment`'s Amplitude step (save only, never started; onboarding and paywall reuse the existing feature flag and experiment) and drops from the plugin the servers that duplicate Claude's own connectors (Atlassian, Amplitude, Gmail, Google Calendar). 1.6.7 added `/write-experiment` and moved the skills onto the Amplitude connector's new tool names. From anything older than 1.6.6, do all six (App Store Connect Sales Reports and the store-write tools):
+> **Upgrading to v1.6.8 / v1.38.2:** from 1.6.6 or 1.6.7, only steps 2, 3 and 5 below; the binary is unchanged. This release changes `/astra-mobile-write-experiment`'s Amplitude step (save only, never started; onboarding and paywall reuse the existing feature flag and experiment) and drops from the plugin the servers that duplicate Claude's own connectors (Atlassian, Amplitude, Gmail, Google Calendar). 1.6.7 added `/astra-mobile-write-experiment` and moved the skills onto the Amplitude connector's new tool names. From anything older than 1.6.6, do all six (App Store Connect Sales Reports and the store-write tools):
 > 1. `uv tool upgrade pm-assistant-mcp`. If you previously ran `pm-assistant-install` to wire main chat, run it again after upgrading.
 > 2. Update the plugin in Desktop (Customize → Plugins → `mobile-pm` → Update).
 > 3. Settings → Connectors: enable **Atlassian** and **Amplitude** (and Gmail, Google Calendar if you use them) if they aren't already. The plugin no longer carries these servers; anyone who relied on the plugin's copies has no Jira/Confluence/Amplitude tools until they do.
 > 4. This release does **not** change the bundled knowledge base, so "sync knowledge base" is not needed.
 > 5. Quit Claude Desktop with **Cmd+Q** (closing the window is not enough), reopen it, and start a **new conversation** — an older conversation still sees the tool list from before the update.
-> 6. Re-run `/project-init <slug>` — the system prompt changed in 1.6.6 (new App Store Connect tools).
+> 6. Re-run `/astra-mobile-project-init <slug>` — the system prompt changed in 1.6.6 (new App Store Connect tools).
 
 ## Uninstalling
 
@@ -202,13 +202,13 @@ Plugin: Customize → Plugins → `mobile-pm` → Uninstall. Binary: `uv tool un
 
 Claude Desktop → Projects → New Project, named `<app> PM`. One Project = one app = one manifest. The Project's Custom Instructions hold the system prompt and the line `active_app: <slug>`, which is how every skill knows which app it is working on.
 
-## `/project-init` — three modes
+## `/astra-mobile-project-init` — three modes
 
 | Command | Does | When |
 |---|---|---|
-| `/project-init <slug>` | Create: the wizard collects app info, Figma, analytics ids, team, discovers flows from Figma, picks the Key Event, writes the manifest | New app |
-| `/project-init <slug> refresh` | Re-runs Figma discovery, keeps the PM's notes | Figma restructured, new flows |
-| `/project-init <slug> fill` | Asks only for empty fields, no Figma calls | Analytics ids arrived later, one value to add |
+| `/astra-mobile-project-init <slug>` | Create: the wizard collects app info, Figma, analytics ids, team, discovers flows from Figma, picks the Key Event, writes the manifest | New app |
+| `/astra-mobile-project-init <slug> refresh` | Re-runs Figma discovery, keeps the PM's notes | Figma restructured, new flows |
+| `/astra-mobile-project-init <slug> fill` | Asks only for empty fields, no Figma calls | Analytics ids arrived later, one value to add |
 
 The wizard states the mode before doing anything. Create mode on an existing manifest stops and asks; it never overwrites.
 
@@ -226,7 +226,7 @@ What the wizard asks for:
 
 The wizard writes `~/Desktop/<slug>-pm-setup.md`, opens it in your editor and copies it to the clipboard. Project → Customize → Custom Instructions → Cmd+V → Save. The last line must be `active_app: <slug>`. Check by asking **"What is the current project?"**: Claude must name the app and read the manifest.
 
-The system prompt is always the latest one bundled in the plugin. Hand edits to Custom Instructions are overwritten by the next `/project-init`, so do not edit there.
+The system prompt is always the latest one bundled in the plugin. Hand edits to Custom Instructions are overwritten by the next `/astra-mobile-project-init`, so do not edit there.
 
 ## What the manifest holds
 
@@ -313,7 +313,7 @@ On first run the binary copies the bundled index into the personal folder. From 
 
 Team playbooks, fetched from Confluence and transcribed verbatim with page id: Data Taxonomy Governance, Operational Playbooks for Product Analytics, First Product Analysis, Paywall Experiment Analysis, Onboarding Experiment Analysis, Metric Investigation, Lifecycle Marketing Campaigns, Subscription events, In-app Rating And Review, Onboarding Optimization, iOS Product Research, Bets and Roadmapping v2, PRD Guideline and Template, Inside Product Naming Convention, and four Amplitude pages (Feature Flags vs Experiments, Experiment Setup Instruction, Feature Flags Setup Instruction, Feature Flags vs Firebase Remote Config). Frameworks: Product Activation, Product Retention, Product Growth Strategy, Feature Strategy, Revised PSM. Template: Amplitude Events and Properties v3.0 (xlsx, columns preserved).
 
-These playbooks are the **source of truth for the skills**: `/audit-skills` compares each skill with the playbook it cites to catch semantic drift.
+These playbooks are the **source of truth for the skills**: `/astra-mobile-audit-skills` compares each skill with the playbook it cites to catch semantic drift.
 
 ## Syncing — the step people forget
 
@@ -326,7 +326,7 @@ Upgrading the binary does **not** put new documents into your personal index, be
 
 ## Using it
 
-`/knowledge-search <question>` queries it directly. Skills marked "Based on team playbook" call `search_knowledge` as they run.
+`/astra-mobile-knowledge-search <question>` queries it directly. Skills marked "Based on team playbook" call `search_knowledge` as they run.
 
 ---
 
@@ -338,216 +338,216 @@ Read this table first. The right column is the skill for the job; the middle col
 
 | You need | Not this | Type |
 |---|---|---|
-| To start on an app with no manifest | any other skill; they will ask for ids | `/project-init <slug>` |
-| To add an analytics id that arrived late | `/project-init <slug>` in create mode; it will stop | `/project-init <slug> fill` |
-| Weekly numbers to send the team | `/metrics-review`; no file | `/weekly-report` |
-| A scorecard against baselines, no file needed | `/weekly-report`; long | `/metrics-review <week>` |
-| A metric just dropped, why | `/metrics-review`; totals only | `/metric-investigation <metric>` |
-| Which metric actually moves revenue | `/metric-investigation`; needs the tree first | `/build-metric-tree <top-line>` |
-| An app never analysed before | `/metrics-review`; no baseline yet | `/first-product-analysis` |
-| Read a paywall/onboarding experiment | `/ab-test-analysis`; no fairness or revenue | `/experiment-analysis <id>` |
-| Significance for one arm only | `/experiment-analysis`; heavy | `/ab-test-analysis` |
-| Users install but never connect / never reach Aha | `/retention-deep-dive`; that is after the habit | `/activation-audit` |
-| Define "retained" and read cohorts | `/activation-audit`; that is before the habit | `/retention-deep-dive` |
-| Keep, fix or kill one feature | `/first-product-analysis`; whole app | `/feature-health-check <feature>` |
-| Revenue flat while usage grows | `/experiment-analysis`; one test | `/diagnose-monetization` |
-| Installs plateau, CAC up, a channel died | `/aso-keywords`; store only | `/diagnose-acquisition` |
-| Are lifecycle campaigns actually running | `/diagnose-monetization`; funnel, not messaging | `/campaign-audit P0` |
-| Setup failures by printer / car / drone model | `/weekly-report`; five-row summary only | `/outcome-breakdown` |
-| What store reviews say | `/synthesize-research`; for interviews | `/app-review-analysis` |
-| Interviews, surveys, tickets into themes | `/user-persona`; needs themes first | `/synthesize-research` |
-| Personas for design | `/synthesize-research` if themes exist | `/user-persona` |
-| Store listing, keywords | `/competitive-brief`; broader than keywords | `/aso-keywords` |
-| How competitors position | `/aso-keywords`; keywords only | `/competitive-brief` |
-| A new market, is there a gap | `/triage-brief`; one idea | `/opportunity-map` |
-| One idea, worth digging | `/opportunity-map`; whole market | `/triage-brief` then `/idea-evaluation` |
-| Product strategy (PSM, loops) | `/lean-business-case`; that is the gate | `/growth-strategy-canvas` |
-| Will a new app make ARR | `/idea-evaluation`; for bets inside an app | `/lean-business-case` |
-| Write a quarterly bet | `/idea-evaluation`, that is the deep vetting | `/write-bet` |
-| The bet has run, quarter is ending | `/metrics-review`, that is the scorecard | `/write-bet retro` |
-| Plan an onboarding/paywall experiment | `/write-bet`, that is a quarter's work | `/write-experiment` |
-| Write a PRD | `/idea-evaluation`; the decision is made | `/write-prd` |
-| Is this PRD good enough to hand off | reading it again yourself | `/write-prd review` |
-| Spec done, before build | `/write-prd` again | `/pre-mortem` then `/data-taxonomy` |
-| Events for a new feature, or a data audit | `/project-init`; that is app config | `/data-taxonomy` |
-| Fit a sprint to capacity | `/roadmap-update`; that is priority | `/sprint-planning` |
-| Reprioritise, move a timeline | `/sprint-planning`; that is one sprint | `/roadmap-update` |
-| Store "What's New" copy | `/stakeholder-update` | `/release-notes` |
-| An update for leadership / team | `/release-notes` | `/stakeholder-update <audience>` |
-| Look something up in the team playbooks | `/audit-skills`; that compares | `/knowledge-search` |
-| Does a skill still match its playbook | `/knowledge-search`; retrieval only | `/audit-skills <skill>` |
-| Think out loud, no fixed output | every skill | `/brainstorm` |
+| To start on an app with no manifest | any other skill; they will ask for ids | `/astra-mobile-project-init <slug>` |
+| To add an analytics id that arrived late | `/astra-mobile-project-init <slug>` in create mode; it will stop | `/astra-mobile-project-init <slug> fill` |
+| Weekly numbers to send the team | `/astra-mobile-metrics-review`; no file | `/astra-mobile-weekly-report` |
+| A scorecard against baselines, no file needed | `/astra-mobile-weekly-report`; long | `/astra-mobile-metrics-review <week>` |
+| A metric just dropped, why | `/astra-mobile-metrics-review`; totals only | `/astra-mobile-metric-investigation <metric>` |
+| Which metric actually moves revenue | `/astra-mobile-metric-investigation`; needs the tree first | `/astra-mobile-build-metric-tree <top-line>` |
+| An app never analysed before | `/astra-mobile-metrics-review`; no baseline yet | `/astra-mobile-first-product-analysis` |
+| Read a paywall/onboarding experiment | `/astra-mobile-ab-test-analysis`; no fairness or revenue | `/astra-mobile-experiment-analysis <id>` |
+| Significance for one arm only | `/astra-mobile-experiment-analysis`; heavy | `/astra-mobile-ab-test-analysis` |
+| Users install but never connect / never reach Aha | `/astra-mobile-retention-deep-dive`; that is after the habit | `/astra-mobile-activation-audit` |
+| Define "retained" and read cohorts | `/astra-mobile-activation-audit`; that is before the habit | `/astra-mobile-retention-deep-dive` |
+| Keep, fix or kill one feature | `/astra-mobile-first-product-analysis`; whole app | `/astra-mobile-feature-health-check <feature>` |
+| Revenue flat while usage grows | `/astra-mobile-experiment-analysis`; one test | `/astra-mobile-diagnose-monetization` |
+| Installs plateau, CAC up, a channel died | `/astra-mobile-aso-keywords`; store only | `/astra-mobile-diagnose-acquisition` |
+| Are lifecycle campaigns actually running | `/astra-mobile-diagnose-monetization`; funnel, not messaging | `/astra-mobile-campaign-audit P0` |
+| Setup failures by printer / car / drone model | `/astra-mobile-weekly-report`; five-row summary only | `/astra-mobile-outcome-breakdown` |
+| What store reviews say | `/astra-mobile-synthesize-research`; for interviews | `/astra-mobile-app-review-analysis` |
+| Interviews, surveys, tickets into themes | `/astra-mobile-user-persona`; needs themes first | `/astra-mobile-synthesize-research` |
+| Personas for design | `/astra-mobile-synthesize-research` if themes exist | `/astra-mobile-user-persona` |
+| Store listing, keywords | `/astra-mobile-competitive-brief`; broader than keywords | `/astra-mobile-aso-keywords` |
+| How competitors position | `/astra-mobile-aso-keywords`; keywords only | `/astra-mobile-competitive-brief` |
+| A new market, is there a gap | `/astra-mobile-triage-brief`; one idea | `/astra-mobile-opportunity-map` |
+| One idea, worth digging | `/astra-mobile-opportunity-map`; whole market | `/astra-mobile-triage-brief` then `/astra-mobile-idea-evaluation` |
+| Product strategy (PSM, loops) | `/astra-mobile-lean-business-case`; that is the gate | `/astra-mobile-growth-strategy-canvas` |
+| Will a new app make ARR | `/astra-mobile-idea-evaluation`; for bets inside an app | `/astra-mobile-lean-business-case` |
+| Write a quarterly bet | `/astra-mobile-idea-evaluation`, that is the deep vetting | `/astra-mobile-write-bet` |
+| The bet has run, quarter is ending | `/astra-mobile-metrics-review`, that is the scorecard | `/astra-mobile-write-bet retro` |
+| Plan an onboarding/paywall experiment | `/astra-mobile-write-bet`, that is a quarter's work | `/astra-mobile-write-experiment` |
+| Write a PRD | `/astra-mobile-idea-evaluation`; the decision is made | `/astra-mobile-write-prd` |
+| Is this PRD good enough to hand off | reading it again yourself | `/astra-mobile-write-prd review` |
+| Spec done, before build | `/astra-mobile-write-prd` again | `/astra-mobile-pre-mortem` then `/astra-mobile-data-taxonomy` |
+| Events for a new feature, or a data audit | `/astra-mobile-project-init`; that is app config | `/astra-mobile-data-taxonomy` |
+| Fit a sprint to capacity | `/astra-mobile-roadmap-update`; that is priority | `/astra-mobile-sprint-planning` |
+| Reprioritise, move a timeline | `/astra-mobile-sprint-planning`; that is one sprint | `/astra-mobile-roadmap-update` |
+| Store "What's New" copy | `/astra-mobile-stakeholder-update` | `/astra-mobile-release-notes` |
+| An update for leadership / team | `/astra-mobile-release-notes` | `/astra-mobile-stakeholder-update <audience>` |
+| Look something up in the team playbooks | `/astra-mobile-audit-skills`; that compares | `/astra-mobile-knowledge-search` |
+| Does a skill still match its playbook | `/astra-mobile-knowledge-search`; retrieval only | `/astra-mobile-audit-skills <skill>` |
+| Think out loud, no fixed output | every skill | `/astra-mobile-brainstorm` |
 
 Still unsure: every skill carries a **"when not to use"** line under its name, and a skill run on the wrong job points to the right one.
 
-Each entry gives the purpose, when not to use it (and which skill instead), and an example prompt. Skills built on a playbook name it; `/audit-skills` keeps the two aligned.
+Each entry gives the purpose, when not to use it (and which skill instead), and an example prompt. Skills built on a playbook name it; `/astra-mobile-audit-skills` keeps the two aligned.
 
 ## Setup and maintenance
 
-### `/project-init <slug> [refresh|fill]`
+### `/astra-mobile-project-init <slug> [refresh|fill]`
 
-Create or update the app's manifest. See section 3. Not for designing events (`/data-taxonomy`) or checking skills (`/audit-skills`).
+Create or update the app's manifest. See section 3. Not for designing events (`/astra-mobile-data-taxonomy`) or checking skills (`/astra-mobile-audit-skills`).
 
-### `/data-taxonomy <feature | 'new app' | 'audit spec' | 'audit data'>`
+### `/astra-mobile-data-taxonomy <feature | 'new app' | 'audit spec' | 'audit data'>`
 
 Four modes: define events for a new feature or a whole app, audit the taxonomy against team standards, audit live data for split values (`Brother` and `brother`), unfilled properties, events firing that nobody declared, events silently blocked at ingestion. Based on the Data Taxonomy Governance Playbook and the Events & Properties template. Exports to the template xlsx with `export_taxonomy_to_xlsx`.
 
 From a live app: `Printer Setup Result` has `failure reason`, and 7,307 of 7,343 failures carried `(none)`. The right prescription is to populate the existing property, not to add a new `error_code`.
 
 ```
-/data-taxonomy audit data
-/data-taxonomy fax credit paywall
+/astra-mobile-data-taxonomy audit data
+/astra-mobile-data-taxonomy fax credit paywall
 ```
 
-### `/audit-skills <skill | all>`
+### `/astra-mobile-audit-skills <skill | all>`
 
 Compares a skill with the playbook it cites: acronyms, formulas, thresholds, framework axes, dropped steps. Run after editing a skill or before a release. The validator `scripts/validate-skills.py` checks wiring (tool names, `/slash` references, frontmatter, manifest fields); this skill checks meaning.
 
-### `/knowledge-search <topic>`
+### `/astra-mobile-knowledge-search <topic>`
 
-Queries the knowledge base. Retrieval only; to compare a skill with a playbook use `/audit-skills`.
+Queries the knowledge base. Retrieval only; to compare a skill with a playbook use `/astra-mobile-audit-skills`.
 
-### `/first-product-analysis <app>`
+### `/astra-mobile-first-product-analysis <app>`
 
-First-time analysis of an app: baseline, funnel, retention, monetization. Based on the First Product Analysis Playbook. Once the app has a baseline, move to `/metrics-review` and `/weekly-report`.
+First-time analysis of an app: baseline, funnel, retention, monetization. Based on the First Product Analysis Playbook. Once the app has a baseline, move to `/astra-mobile-metrics-review` and `/astra-mobile-weekly-report`.
 
 ## Discovery and strategy (stages 1–5)
 
-### `/opportunity-map <category>`
+### `/astra-mobile-opportunity-map <category>`
 
-Stage 1. Problem spaces, TAM, competitor gaps, iOS vs Android delta. For a single idea use `/triage-brief`.
+Stage 1. Problem spaces, TAM, competitor gaps, iOS vs Android delta. For a single idea use `/astra-mobile-triage-brief`.
 
-### `/triage-brief <idea>`
+### `/astra-mobile-triage-brief <idea>`
 
 Stage 2. Problem hypothesis, target user, first monetization thought, store and search references. Includes a platform check via `apple-docs`/`android-docs` when relevant. No store references usually means PARK.
 
-### `/idea-evaluation <idea>`
+### `/astra-mobile-idea-evaluation <idea>`
 
-Eight-step scoring with up to three pivot loops; User Value, Differentiation and Evidence all weighted 2×. Below 7 after three pivots, park it. For a new app, follow the ladder `/triage-brief` → `/growth-strategy-canvas` → `/lean-business-case`.
+Eight-step scoring with up to three pivot loops; User Value, Differentiation and Evidence all weighted 2×. Below 7 after three pivots, park it. For a new app, follow the ladder `/astra-mobile-triage-brief` → `/astra-mobile-growth-strategy-canvas` → `/astra-mobile-lean-business-case`.
 
-### `/competitive-brief <competitor | feature area>`
+### `/astra-mobile-competitive-brief <competitor | feature area>`
 
-Positioning, features, pricing, strengths and weaknesses, battle cards. Reads `competitors[]` from the manifest first. Keyword-level store comparison is `/aso-keywords`.
+Positioning, features, pricing, strengths and weaknesses, battle cards. Reads `competitors[]` from the manifest first. Keyword-level store comparison is `/astra-mobile-aso-keywords`.
 
-### `/growth-strategy-canvas <product>`
+### `/astra-mobile-growth-strategy-canvas <product>`
 
-Product Strategy Map per the Revised PSM: audience, jobs, value prop, differentiation, channel, monetization, growth loops, Kano. Stages 3 and 5. Stage 4 in between is `/lean-business-case`.
+Product Strategy Map per the Revised PSM: audience, jobs, value prop, differentiation, channel, monetization, growth loops, Kano. Stages 3 and 5. Stage 4 in between is `/astra-mobile-lean-business-case`.
 
-### `/lean-business-case <app>`
+### `/astra-mobile-lean-business-case <app>`
 
-One-page investment memo: TAM/SAM/SOM, MRR, ROI, go/no-go. Stage 4, required before any new app is built. For a bet inside a shipping app use `/idea-evaluation`.
+One-page investment memo: TAM/SAM/SOM, MRR, ROI, go/no-go. Stage 4, required before any new app is built. For a bet inside a shipping app use `/astra-mobile-idea-evaluation`.
 
-### `/synthesize-research <topic>`
+### `/astra-mobile-synthesize-research <topic>`
 
-Turns interviews, surveys and tickets into themes ranked by frequency and impact. A quote is evidence, not a finding. Run before `/user-persona`. Store reviews go to `/app-review-analysis`.
+Turns interviews, surveys and tickets into themes ranked by frequency and impact. A quote is evidence, not a finding. Run before `/astra-mobile-user-persona`. Store reviews go to `/astra-mobile-app-review-analysis`.
 
-### `/user-persona <product | segment>`
+### `/astra-mobile-user-persona <product | segment>`
 
 Personas from existing themes, using the manifest's screen cache for context. Needs themes; does not take raw transcripts.
 
-### `/build-metric-tree <top-line metric>`
+### `/astra-mobile-build-metric-tree <top-line metric>`
 
 Decomposes a metric into a tree of inputs, puts a real number on every node, finds the node that actually moves the top line. Based on Product Growth Strategy §32–33. On a live app this tree found that direct purchases (no trial) carry 71% of new-subscriber net revenue with no funnel measuring them.
 
-### `/outcome-breakdown <slug | outcome | 'weekly'>`
+### `/astra-mobile-outcome-breakdown <slug | outcome | 'weekly'>`
 
-Breaks a success/failure event down by the entity acted on: printer model, car make, drone model; ranks by cost. Runs weekly. `/weekly-report` carries a five-row summary of this analysis.
+Breaks a success/failure event down by the entity acted on: printer model, car make, drone model; ranks by cost. Runs weekly. `/astra-mobile-weekly-report` carries a five-row summary of this analysis.
 
-### `/brainstorm <topic>`
+### `/astra-mobile-brainstorm <topic>`
 
 A command, not a skill: a sharp thinking partner with no fixed output.
 
 ## Spec and build (stage 6)
 
-### `/write-bet <bet idea>`
+### `/astra-mobile-write-bet <bet idea>`
 
-A bet is a quarter's worth of resources put at risk: 1–3 per app per quarter, occupying roughly 70% of development capacity. This writes a candidate in the *Bets and Roadmapping v2* format: a SMART, outcome-oriented header that states the starting point ("by 5%, from x to y" — or, if the header doesn't, the narrative's first paragraph must, per the CPO); a narrative carrying Expected Impact, Confidence and the reason for it, Effort for PM / Designer / Developer, and ICE = Impact × Confidence / Effort; one owner. Anything the skill adds beyond the document (what has to be true, a guardrail, kill criteria…) is labelled as the toolkit's and can be dropped. The line between a bet and the experimentation backlog is the kind of effort, not the screen: a small paywall test belongs to the backlog, a major onboarding rebuild can still be a bet. A candidate that can't be scored yet sits in Future, not Next. Its *Bet Quality Bar* rubric is approved by the CPO; ICE rates each factor from 1 (lowest) to 10 (highest). `/write-bet review` audits a bet; `/write-bet retro` prepares a bet for the End-of-Quarter Bet Review — Hit/Partial/Miss against the original goal, why, what was learned, and a *proposed* Kill/Iterate/Scale/Graduate for the meeting to decide.
+A bet is a quarter's worth of resources put at risk: 1–3 per app per quarter, occupying roughly 70% of development capacity. This writes a candidate in the *Bets and Roadmapping v2* format: a SMART, outcome-oriented header that states the starting point ("by 5%, from x to y" — or, if the header doesn't, the narrative's first paragraph must, per the CPO); a narrative carrying Expected Impact, Confidence and the reason for it, Effort for PM / Designer / Developer, and ICE = Impact × Confidence / Effort; one owner. Anything the skill adds beyond the document (what has to be true, a guardrail, kill criteria…) is labelled as the toolkit's and can be dropped. The line between a bet and the experimentation backlog is the kind of effort, not the screen: a small paywall test belongs to the backlog, a major onboarding rebuild can still be a bet. A candidate that can't be scored yet sits in Future, not Next. Its *Bet Quality Bar* rubric is approved by the CPO; ICE rates each factor from 1 (lowest) to 10 (highest). `/astra-mobile-write-bet review` audits a bet; `/astra-mobile-write-bet retro` prepares a bet for the End-of-Quarter Bet Review — Hit/Partial/Miss against the original goal, why, what was learned, and a *proposed* Kill/Iterate/Scale/Graduate for the meeting to decide.
 
 From the CPO's review of a live bet page (2026-09-22 and 09-28): each lever in the header stays a few words, with the detail in the narrative; the narrative is two short paragraphs at most, and a list is written as a list; confidence is a score plus a few bullets each way; the impact model is a **table**, one row per input with its source, or a linked spreadsheet; impact is priced in the team's pLTV model where one exists, and renewal cycles are counted when the behaviour the bet moves also changes retention; the bet's metric is a funnel, or one chart that computes it, **split by iOS and Android inside the metric itself**. The bet rubric moves to v1.1 with one new Blocking check: a claim like "never reached" or "first time" is checked against every number on the page.
 
-### `/write-experiment <experiment idea>`
+### `/astra-mobile-write-experiment <experiment idea>`
 
-Writes an experiment page in the CPO's *Experiments Template*: Background with baseline KPIs, Hypothesis ("Because … we believe that … will result in …" plus a confidence), Estimate, Targeting (Where / Who / When / Size), Allocation by phase, start and end dates with the reasoning for reaching significance, Variants with Figma links, and Expected impact split iOS/Android with an owner, a tool and a checking frequency. Results and Learnings stay empty; `/experiment-analysis` fills them once it has run. It asks before drafting, six questions at most, and reviews the draft in a separate pass. There is no CPO rubric for experiments, so the review reads the template's own italic prompts as its checks and says so. If the PM agrees, the last step creates the experiment in Amplitude from the reviewed page: one per platform, remote, new users only (`first_seen` set for the launch date), traffic split per the Allocation table, Crash Free as a guardrail. Those conventions come from Minh Hồ's Amplitude skill — the team's, not the template's. Two rules are the toolkit's: for onboarding and paywall it reuses what the surface already has — new variants are added to the existing experiment (if it isn't running) and to the surface's feature flag (e.g. `dmv-onboarding-ios`), so every variant lives in both, and either one is created only when none exists; and it only saves — nothing is started, an ended experiment is not restarted, and an enabled flag keeps serving what it served. The PM starts the test in Amplitude once dev confirms the build reads the payload. `/write-experiment setup <page>` runs only the Amplitude step; `/write-experiment review <page>` only reviews.
+Writes an experiment page in the CPO's *Experiments Template*: Background with baseline KPIs, Hypothesis ("Because … we believe that … will result in …" plus a confidence), Estimate, Targeting (Where / Who / When / Size), Allocation by phase, start and end dates with the reasoning for reaching significance, Variants with Figma links, and Expected impact split iOS/Android with an owner, a tool and a checking frequency. Results and Learnings stay empty; `/astra-mobile-experiment-analysis` fills them once it has run. It asks before drafting, six questions at most, and reviews the draft in a separate pass. There is no CPO rubric for experiments, so the review reads the template's own italic prompts as its checks and says so. If the PM agrees, the last step creates the experiment in Amplitude from the reviewed page: one per platform, remote, new users only (`first_seen` set for the launch date), traffic split per the Allocation table, Crash Free as a guardrail. Those conventions come from Minh Hồ's Amplitude skill — the team's, not the template's. Two rules are the toolkit's: for onboarding and paywall it reuses what the surface already has — new variants are added to the existing experiment (if it isn't running) and to the surface's feature flag (e.g. `dmv-onboarding-ios`), so every variant lives in both, and either one is created only when none exists; and it only saves — nothing is started, an ended experiment is not restarted, and an enabled flag keeps serving what it served. The PM starts the test in Amplitude once dev confirms the build reads the payload. `/astra-mobile-write-experiment setup <page>` runs only the Amplitude step; `/astra-mobile-write-experiment review <page>` only reviews.
 
-### `/write-prd <feature>`
+### `/astra-mobile-write-prd <feature>`
 
-A PRD in the team's template: metadata block, Context, Scope with REQ-IDs, Technical Scope, Non-goals, Experience, Launch plan, Instrumentation, Decision log — section names and order fixed so a developer or an AI coding agent finds "Scope" or "Non-goals" without guessing. It asks before it drafts: six questions at most, only the ones that change the document, and nothing the manifest already answers (personas, `metrics_targets`, competitors, Jira/Confluence). Then it reviews the finished draft in a separate pass against the CPO's *PRD Quality Bar* rubric — Pass, Blocking gap or Advisory gap per check, then a Scope Review — a Blocking gap must be fixed, or overridden with the PM's reason written into the Decision log, before the PRD reaches "Ready for dev". Section 7 (Instrumentation) is written last, from the metrics and REQs already in the draft, following `/data-taxonomy`'s naming rules: reuse existing events, name new ones by the team's playbook. Once the PRD is agreed, `/data-taxonomy <feature>` produces the full spec as xlsx, linked from section 7. `/write-prd review <PRD>` only audits, including a PRD someone else wrote. A baseline in the manifest stays a baseline and is never promoted to a target. After the spec: `/pre-mortem`, then `/sprint-planning`.
+A PRD in the team's template: metadata block, Context, Scope with REQ-IDs, Technical Scope, Non-goals, Experience, Launch plan, Instrumentation, Decision log — section names and order fixed so a developer or an AI coding agent finds "Scope" or "Non-goals" without guessing. It asks before it drafts: six questions at most, only the ones that change the document, and nothing the manifest already answers (personas, `metrics_targets`, competitors, Jira/Confluence). Then it reviews the finished draft in a separate pass against the CPO's *PRD Quality Bar* rubric — Pass, Blocking gap or Advisory gap per check, then a Scope Review — a Blocking gap must be fixed, or overridden with the PM's reason written into the Decision log, before the PRD reaches "Ready for dev". Section 7 (Instrumentation) is written last, from the metrics and REQs already in the draft, following `/astra-mobile-data-taxonomy`'s naming rules: reuse existing events, name new ones by the team's playbook. Once the PRD is agreed, `/astra-mobile-data-taxonomy <feature>` produces the full spec as xlsx, linked from section 7. `/astra-mobile-write-prd review <PRD>` only audits, including a PRD someone else wrote. A baseline in the manifest stays a baseline and is never promoted to a target. After the spec: `/astra-mobile-pre-mortem`, then `/astra-mobile-sprint-planning`.
 
 The skill cuts padding, not content. The budget is per part: Context, the benefit paragraph and the Launch plan do not grow however large the feature; REQs, events, technical constraints and decisions do — ten requirements is ten lines. A single-feature PRD lands near 1,000 words, where the CPO's two samples sit. Past 1,500 words the skill has to say what the length buys, e.g. "2,400 words: 14 REQs across three sub-features". After the rubric it runs one pass that only removes: how a number was produced, sentences reporting that a check was done, mid-sentence cross-references, and long provenance — sources become a short tail like `29.4% — Amplitude, 10-16/08/2026` — then it tells the PM what it cut. The success metric's first sentence carries the metric and its movement; guardrails sit in bullets under it.
 
-### `/pre-mortem <feature | launch | migration>`
+### `/astra-mobile-pre-mortem <feature | launch | migration>`
 
 Assume it failed, find the causes, turn each into a tripwire with a metric, threshold and owner. "Cannot tell whether it worked" is the cause teams skip most. A cause inherited from an earlier report is re-checked with one query before it becomes a cause. Accepted risks go into the manifest, not private memory.
 
-### `/sprint-planning [sprint]`
+### `/astra-mobile-sprint-planning [sprint]`
 
-Fits agreed work to real capacity through `plan_sprint`: PTO, meetings, P0 vs stretch, carryover. Does not decide what belongs in the plan; that is `/roadmap-update`.
+Fits agreed work to real capacity through `plan_sprint`: PTO, meetings, P0 vs stretch, carryover. Does not decide what belongs in the plan; that is `/astra-mobile-roadmap-update`.
 
-### `/roadmap-update <change>`
+### `/astra-mobile-roadmap-update <change>`
 
-Add, drop, reprioritise; Now/Next/Later. RICE Reach should come from a `/build-metric-tree` node. ICE uses the same formula as a bet: Impact × Confidence / Effort, all three on 1–10.
+Add, drop, reprioritise; Now/Next/Later. RICE Reach should come from a `/astra-mobile-build-metric-tree` node. ICE uses the same formula as a bet: Impact × Confidence / Effort, all three on 1–10.
 
 ## Measure and iterate (stage 7)
 
-### `/weekly-report [slug]`
+### `/astra-mobile-weekly-report [slug]`
 
-Weekly HTML report from Amplitude: free/trial/premium segments derived from subscription events, funnels, Key Event, net-of-everything revenue, refunds, commission. Monday to Sunday, re-run until zero drift. Includes the per-model setup section from `/outcome-breakdown`. For an iOS app, adds one line cross-checking proceeds against Apple Sales Reports.
+Weekly HTML report from Amplitude: free/trial/premium segments derived from subscription events, funnels, Key Event, net-of-everything revenue, refunds, commission. Monday to Sunday, re-run until zero drift. Includes the per-model setup section from `/astra-mobile-outcome-breakdown`. For an iOS app, adds one line cross-checking proceeds against Apple Sales Reports.
 
-### `/metrics-review <period | focus>`
+### `/astra-mobile-metrics-review <period | focus>`
 
-L1 scorecard against baselines and targets. May take numbers from a zero-drift weekly report, but must walk all six L1 areas and mark "not measured" where the report has none. "Last complete week" is derived from the run date. Produces no artefact to circulate; that is `/weekly-report`. For an iOS app, the revenue row cross-checks against Apple Sales Reports.
+L1 scorecard against baselines and targets. May take numbers from a zero-drift weekly report, but must walk all six L1 areas and mark "not measured" where the report has none. "Last complete week" is derived from the run date. Produces no artefact to circulate; that is `/astra-mobile-weekly-report`. For an iOS app, the revenue row cross-checks against Apple Sales Reports.
 
-### `/metric-investigation <metric decline>`
+### `/astra-mobile-metric-investigation <metric decline>`
 
 Diagnoses a drop per the Metric Investigation playbook: segment, split by platform/version/source, rule out measurement changes before concluding behaviour.
 
-### `/stakeholder-update <type, audience>`
+### `/astra-mobile-stakeholder-update <type, audience>`
 
-An update by audience and cadence: exec, engineering, customer. Store "What's New" copy is `/release-notes`.
+An update by audience and cadence: exec, engineering, customer. Store "What's New" copy is `/astra-mobile-release-notes`.
 
-### `/retention-deep-dive <question>`
+### `/astra-mobile-retention-deep-dive <question>`
 
-Defines retention with XAY (frequency + core action + who), Use Case Maps, Power User Curve, cohort reading. Based on Product Retention. Before the habit forms, it is `/activation-audit`.
+Defines retention with XAY (frequency + core action + who), Use Case Maps, Power User Curve, cohort reading. Based on Product Retention. Before the habit forms, it is `/astra-mobile-activation-audit`.
 
-### `/activation-audit <problem>`
+### `/astra-mobile-activation-audit <problem>`
 
 Setup/Aha/Habit Moments, Four Fits, PNIP. Based on Product Activation. Also a test of the Figma gate: the skill must read flows from the manifest, not ask for URLs again. On a live app the audit found a 24–66× gap at one brand-selection screen, not in routing.
 
-### `/feature-health-check <feature | all>`
+### `/astra-mobile-feature-health-check <feature | all>`
 
 TARS (Target, Adoption, Retention, Satisfaction), S/T scores, the Core/Liability/Project/Over-performing matrix. Based on Feature Strategy.
 
-### `/diagnose-acquisition <symptom>`
+### `/astra-mobile-diagnose-acquisition <symptom>`
 
 Channels, CAC by segment, organic vs paid, store conversion, loops. Installs and spend come from `~~attribution`; if not connected, it says so. The store step (impressions, product page views) is read from Apple Analytics Reports for an iOS app.
 
-### `/diagnose-monetization <symptom>`
+### `/astra-mobile-diagnose-monetization <symptom>`
 
 Walks the revenue funnel stage by stage: paywall reach, trial-to-paid, billing recovery, price. ARPPU, churn and trial-to-paid are **measured** per `MEASURING-REVENUE.md`, not read from stale manifest figures. The 40–60% trial-to-paid band is a benchmark from the Lifecycle Marketing playbook §8.1, not a target; the skill labels it as such. For an iOS app, cross-checks revenue against Apple Sales Reports (`MEASURING-REVENUE.md`, *Cross-check*).
 
-### `/campaign-audit <slug | campaign id | 'P0'>`
+### `/astra-mobile-campaign-audit <slug | campaign id | 'P0'>`
 
 Which campaigns the playbook says should run, how many users qualify, which ones actually fire. Compares three sources: playbook, configured spec, delivery. Starts at `client_plateau`. An id shared across platforms is counted per platform before being reported live on both. A warehouse table just rebuilt yields nothing below the total.
 
-### `/experiment-analysis <experiment>`
+### `/astra-mobile-experiment-analysis <experiment>`
 
 Fairness (a real control, randomisation, SRM recomputed on the exposure event for the window read, even exposure, localization), significance, segments, revenue. Arms are defined by the **exposure event**, not by paywall id, because the default id also serves users outside the experiment. Based on the Onboarding and Paywall Experiment Analysis playbooks. On a live app, re-reading all arms found one killed by mistake: its goal metric was trial start while 72% of its paid users never took a trial.
 
-### `/ab-test-analysis <test>`
+### `/astra-mobile-ab-test-analysis <test>`
 
 The light version: significance, MDE at 80% power, SRM, guardrails. The primary metric keeps the definition used by the previous analysis, or the change is stated. A secondary rate is a step-to-step conversion inside one funnel on the same users.
 
-### `/app-review-analysis`
+### `/astra-mobile-app-review-analysis`
 
 iOS reviews straight from App Store Connect (needs the key, section 2), Android via CSV. Reads Apple's ratings and summary first, then compares the last 30 days with the prior 30, themes as share of reviewers, reply coverage. Written reviews are a **severity** signal, not frequency: 82% one-star among written reviews does not mean 82% of users are unhappy when the store shows 4.21★ on 76k ratings. The measured rating baseline is written to `metrics_targets.app_store_rating`. Can draft and post a reply to a review, one PM approval per reply.
 
-### `/aso-keywords <app, keywords, market>`
+### `/astra-mobile-aso-keywords <app, keywords, market>`
 
-Keyword gaps, competitor comparison, title/subtitle/keyword-field optimisation. For iOS, measures the search baseline (impressions, taps, downloads from search) before any change, and can apply new keywords, subtitle and promotional text once the PM approves the exact values. For the broader competitive position use `/competitive-brief`.
+Keyword gaps, competitor comparison, title/subtitle/keyword-field optimisation. For iOS, measures the search baseline (impressions, taps, downloads from search) before any change, and can apply new keywords, subtitle and promotional text once the PM approves the exact values. For the broader competitive position use `/astra-mobile-competitive-brief`.
 
-### `/release-notes <version | changes>`
+### `/astra-mobile-release-notes <version | changes>`
 
-Store "What's New", internal changelog, blog post. For iOS, can push "what's new" straight to the version being prepared, once the PM approves the exact text. For stakeholders use `/stakeholder-update`.
+Store "What's New", internal changelog, blog post. For iOS, can push "what's new" straight to the version being prepared, once the PM approves the exact text. For stakeholders use `/astra-mobile-stakeholder-update`.
 
 ---
 
@@ -582,43 +582,43 @@ Every skill that touches numbers links to `EVIDENCE.md`. The rules you need in o
 ## Monday, 15 minutes
 
 ```
-/weekly-report
+/astra-mobile-weekly-report
 ```
 
-Last complete week, after the numbers are final. Read refund-% of gross and commission together with net revenue; those three rows belong together. In a release week, the per-model setup section (`/outcome-breakdown`) is where the impact shows first.
+Last complete week, after the numbers are final. Read refund-% of gross and commission together with net revenue; those three rows belong together. In a release week, the per-model setup section (`/astra-mobile-outcome-breakdown`) is where the impact shows first.
 
 ## During the week
 
-- A metric drops → `/metric-investigation <metric>`. It rules out measurement changes before discussing behaviour.
-- A scorecard against baselines → `/metrics-review week <x>`. Pick the full suite so retention is not skipped.
-- Something for leadership → `/stakeholder-update weekly exec`, attach the weekly report.
+- A metric drops → `/astra-mobile-metric-investigation <metric>`. It rules out measurement changes before discussing behaviour.
+- A scorecard against baselines → `/astra-mobile-metrics-review week <x>`. Pick the full suite so retention is not skipped.
+- Something for leadership → `/astra-mobile-stakeholder-update weekly exec`, attach the weekly report.
 
 ## Per experiment
 
-- Before launch: `/write-experiment` writes the page in the CPO's template and saves the experiment (and, for onboarding/paywall, the feature flag) in Amplitude without starting it.
+- Before launch: `/astra-mobile-write-experiment` writes the page in the CPO's template and saves the experiment (and, for onboarding/paywall, the feature flag) in Amplitude without starting it.
 - Launch day: check the control has traffic, the goal metric is revenue for paywall/pricing tests, the exposure event is the default, a hold-out exists. The Amplitude Experiment Setup Instruction playbook in the knowledge base has the checklist.
-- After at least two full weeks, with paid matured seven days → `/experiment-analysis <id>`. Do not read early.
-- Significance for one arm only → `/ab-test-analysis`.
+- After at least two full weeks, with paid matured seven days → `/astra-mobile-experiment-analysis <id>`. Do not read early.
+- Significance for one arm only → `/astra-mobile-ab-test-analysis`.
 - After switching an experiment off, check the rollout weights no longer point at the losing arm.
 
 ## Monthly
 
-- `/app-review-analysis` on the last 30 days, iOS via the API; watch reply coverage and refunds.
-- `/aso-keywords` when the listing or a market changes.
-- `/feature-health-check all` quarterly; `/campaign-audit P0` quarterly.
+- `/astra-mobile-app-review-analysis` on the last 30 days, iOS via the API; watch reply coverage and refunds.
+- `/astra-mobile-aso-keywords` when the listing or a market changes.
+- `/astra-mobile-feature-health-check all` quarterly; `/astra-mobile-campaign-audit P0` quarterly.
 
 ## Before build
 
 ```
-/write-bet <idea>  →  (workshop selects it)  →  /write-prd <feature>  →  /pre-mortem <feature>
-                                →  /data-taxonomy <feature>  →  /sprint-planning
+/astra-mobile-write-bet <idea>  →  (workshop selects it)  →  /astra-mobile-write-prd <feature>  →  /astra-mobile-pre-mortem <feature>
+                                →  /astra-mobile-data-taxonomy <feature>  →  /astra-mobile-sprint-planning
 ```
 
 The pre-mortem yields the instrumentation bundle; data-taxonomy turns it into concrete events and properties, preferring to populate properties that already exist.
 
 ## Release day
 
-`/release-notes <version>` for the store, `/stakeholder-update launch` for the team. Two weeks later: `/app-review-analysis` and `/outcome-breakdown` to see where the release landed.
+`/astra-mobile-release-notes <version>` for the store, `/astra-mobile-stakeholder-update launch` for the team. Two weeks later: `/astra-mobile-app-review-analysis` and `/astra-mobile-outcome-breakdown` to see where the release landed.
 
 ---
 
@@ -627,7 +627,7 @@ The pre-mortem yields the instrumentation bundle; data-taxonomy turns it into co
 | Symptom | Cause | Do |
 |---|---|---|
 | PM tools missing, or a new tool absent | The old MCP process is still running | Cmd+Q Desktop and reopen. Check with `pm-assistant` in a terminal: the FastMCP banner means it works |
-| A skill asks for the Amplitude id or Figma URL again | Manifest field missing | `/project-init <slug> fill` |
+| A skill asks for the Amplitude id or Figma URL again | Manifest field missing | `/astra-mobile-project-init <slug> fill` |
 | Claude does not know the current app | Custom Instructions lack the `active_app` line | Paste again from `~/Desktop/<slug>-pm-setup.md` |
 | "Sync knowledge base" shows no new documents | No `uv tool upgrade`, or no restart | Upgrade → restart → chat "sync knowledge base" |
 | `fetch_app_store_reviews` returns 403 | The key's role cannot read reviews, **or** the app is not in the key's team | Call `configure_app_store_connect()` with no arguments; it says which |
@@ -650,7 +650,7 @@ The pre-mortem yields the instrumentation bundle; data-taxonomy turns it into co
 
 **Why does a skill so often say "not measurable" instead of answering?** Because that is the right answer when the source does not exist. The `blocked_analyses` ledger in the manifest records it so the next run does not ask again.
 
-**Does it work for apps other than printers?** Yes. Everything app-specific is in the manifest; skills are written by connector category, not by product. `/outcome-breakdown` is designed to run unchanged across printers, cars and drones.
+**Does it work for apps other than printers?** Yes. Everything app-specific is in the manifest; skills are written by connector category, not by product. `/astra-mobile-outcome-breakdown` is designed to run unchanged across printers, cars and drones.
 
 **A skill made a product decision — should I follow it?** Skills give a recommendation with evidence and stated assumptions. The decision is the PM's. When testing the plugin, a product finding is evidence about the skill, not a work item.
 
@@ -666,7 +666,7 @@ The pre-mortem yields the instrumentation bundle; data-taxonomy turns it into co
    → https://gitlab.com/hunghoang/mobile-pm-toolkit.git → Install mobile-pm
 3. Cmd+Q, reopen
 4. Settings → Connectors: enable Amplitude, Atlassian, BigQuery, Figma, AppsFlyer if you have it
-5. New Project "<app> PM" → /project-init <slug> → Cmd+V into Custom Instructions → Save
+5. New Project "<app> PM" → /astra-mobile-project-init <slug> → Cmd+V into Custom Instructions → Save
 6. Chat "sync knowledge base"
-7. /weekly-report
+7. /astra-mobile-weekly-report
 ```

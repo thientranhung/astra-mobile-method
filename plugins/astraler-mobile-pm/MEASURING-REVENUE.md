@@ -2,7 +2,7 @@
 
 The one procedure for turning revenue events into ARPPU, ARPU, churn, and trial-to-paid.
 
-Four skills price their conclusions off these numbers — `/lean-business-case`, `/diagnose-monetization`, `/build-metric-tree`, `/diagnose-acquisition`. They all read this file rather than each carrying their own version, because a formula rendered four times drifts four ways.
+Four skills price their conclusions off these numbers — `/astra-mobile-lean-business-case`, `/astra-mobile-diagnose-monetization`, `/astra-mobile-build-metric-tree`, `/astra-mobile-diagnose-acquisition`. They all read this file rather than each carrying their own version, because a formula rendered four times drifts four ways.
 
 ## The rule
 
@@ -20,7 +20,7 @@ So: if `analytics.amplitude.revenue.events` is configured, compute the figure fo
 
 Nothing there? Two possibilities, and they need different responses:
 
-- **Revenue exists but isn't configured** — check for yourself with `get_amp_taxonomy(action="events", projectId)`. Subscription pipes emit recognisable names (`Subscription Renewed`, `Trial Converted`, `Introductory Offer Converted`). If you find them, measure anyway *and* tell the PM to run `/project-init <slug> fill` so the next session doesn't rediscover it.
+- **Revenue exists but isn't configured** — check for yourself with `get_amp_taxonomy(action="events", projectId)`. Subscription pipes emit recognisable names (`Subscription Renewed`, `Trial Converted`, `Introductory Offer Converted`). If you find them, measure anyway *and* tell the PM to run `/astra-mobile-project-init <slug> fill` so the next session doesn't rediscover it.
 - **Revenue genuinely isn't in analytics** — fall back to the static figures, and say which ones you used.
 
 **The event list is a claim about completeness, and it is usually wrong in one direction.**
@@ -111,7 +111,7 @@ The deduped count for a range comes from the query's overall/total figure, **not
 
 **And a ratio of two independent unique counts is not a conversion rate.** That rule now lives
 in [EVIDENCE.md](EVIDENCE.md), because it is a measurement rule rather than a revenue one and it
-reaches every skill from there — including `/metric-investigation`, which does not link this
+reaches every skill from there — including `/astra-mobile-metric-investigation`, which does not link this
 file and produced exactly this error. Read it there; do not restate it here.
 
 **But before believing a low funnel result, check the conversion window.** Amplitude's funnel `conversionSeconds` defaults to **86,400 — one day** — and one day is shorter than most things worth measuring. A trial that runs three days converts outside it. A subscription renewal is billed by the store while the app is closed, so the user's next session falls outside it. Every such funnel comes back near zero, and near zero invites a dramatic explanation.
@@ -120,7 +120,7 @@ file and produced exactly this error. Read it there; do not restate it here.
 
 **Set the window from the behaviour, and say what you set it to.** A trial funnel needs the trial length plus a margin; a renewal funnel needs a billing period; a same-visit question needs a session window rather than a time one. A funnel result reported without its window is not interpretable, and a surprisingly low one is a window problem until proven otherwise.
 
-**Gross or net.** `revenue_property` is gross, before the store's cut. `/lean-business-case` carries a separate `Gross margin` row, so give it **gross** — passing net there subtracts the store commission twice. Use net when the question is cash in the bank.
+**Gross or net.** `revenue_property` is gross, before the store's cut. `/astra-mobile-lean-business-case` carries a separate `Gross margin` row, so give it **gross** — passing net there subtracts the store commission twice. Use net when the question is cash in the bank.
 
 `net_revenue_property ÷ revenue_property` over the same period is the **measured** store commission. Prefer it to the assumed 30%: apps on the small-business rate, and subscribers past their first year, are charged 15%, so the blended rate usually lands in the low twenties.
 
@@ -135,12 +135,12 @@ Say which case you are in. It changes how every downstream number should be read
 
 ## Step 6: The other three figures
 
-- **ARPU** = the same revenue total ÷ active users over the same period. **"Active users" means Key Event performers** — the portfolio standard, not `_active` and not app opens (see EVIDENCE.md). Check `_active` before using it for anything: on a subscription app the store pipe makes dormant subscribers "active" with no app version set, and one real app had 61.8% of `_active` in that state — an ARPU divided by it is understated by more than half. Filter `_active` to `version = (none)` to size the padding, and say which denominator you used. ARPU and ARPPU differ by the paid-conversion rate; never compare one against a metric built on the other. `/lean-business-case` Step 4 has the full unit-economics table and the LTV:CAC denominator rule.
+- **ARPU** = the same revenue total ÷ active users over the same period. **"Active users" means Key Event performers** — the portfolio standard, not `_active` and not app opens (see EVIDENCE.md). Check `_active` before using it for anything: on a subscription app the store pipe makes dormant subscribers "active" with no app version set, and one real app had 61.8% of `_active` in that state — an ARPU divided by it is understated by more than half. Filter `_active` to `version = (none)` to size the padding, and say which denominator you used. ARPU and ARPPU differ by the paid-conversion rate; never compare one against a metric built on the other. `/astra-mobile-lean-business-case` Step 4 has the full unit-economics table and the LTV:CAC denominator rule.
 - **Subscriber churn (monthly)** = expiries ÷ subscribers active at the start of the month. Cancellation events (`Subscription Cancelled`) fire when auto-renew is turned off, not when access ends — a user who cancels on day 2 still has access for the rest of the period. Count churn on expiry, and treat cancellation as the leading indicator it is.
 
   **Check the expiry event isn't also firing for trials before you divide by anything.** On a trial-led app it usually is, and then the count is not churn. Two symptoms: expiry uniques exceeding renewal uniques, and a trial-cancellation count of the same order. Split by whatever property carries trial-vs-paid (`purchase type`, `period type`) — and check how *populated* that property is, not just that it exists; one real app had it empty on 86% of expiry events because it was added late, which looks like a clean split until you total the buckets. A funnel from the renewal event to the expiry event does not rescue this: a user who churns this month usually last renewed *before* the window, so they never enter step 1 and the funnel reports near-zero churn.
 
-  If neither split works, say churn is not measurable with current instrumentation and raise it for `/data-taxonomy`. An LTV built on an unmeasurable churn rate is an assumption wearing a division sign — and since LTV divides by it, the error goes straight into payback.
+  If neither split works, say churn is not measurable with current instrumentation and raise it for `/astra-mobile-data-taxonomy`. An LTV built on an unmeasurable churn rate is an assumption wearing a division sign — and since LTV divides by it, the error goes straight into payback.
 - **Trial-to-paid** = trial-conversion events ÷ trial starts, **lagged by the trial length**. Dividing this month's conversions by this month's starts on a 7-day trial mixes two different cohorts and reads low during growth, high during decline.
 
 ## Step 7: Report the measurement, not just the number
@@ -170,4 +170,4 @@ A number without its period, its currency scope, and its denominator is not evid
 - **`Units` in the SALES report mixes product types** — first-time downloads, updates, in-app purchases. Group by `Product Type Identifier` before quoting it.
 - **SUBSCRIPTION is a daily snapshot of active subscriptions; SUBSCRIPTION_EVENT is the events (renewals, cancellations, conversions) of that day.** Do not sum a snapshot across days — that counts the same subscriber once per day.
 
-Apple's proceeds are after both its commission and sales taxes such as VAT (Apple: "customer price minus applicable taxes and Apple's commission"). If they and the analytics figure disagree by more than those two explain, that gap is a finding: say which is higher, by how much, for which period, and flag it for `/data-taxonomy`.
+Apple's proceeds are after both its commission and sales taxes such as VAT (Apple: "customer price minus applicable taxes and Apple's commission"). If they and the analytics figure disagree by more than those two explain, that gap is a finding: say which is higher, by how much, for which period, and flag it for `/astra-mobile-data-taxonomy`.

@@ -38,12 +38,12 @@ kb/                                the astraler-pm-kb Worker + sync/eval scripts
 - Python 3 on `PATH` (the session hook runs with `python3`)
 - Node.js 18+, optional: used by `apple-docs` and `android-docs`. Without it, platform-doc lookups
   are skipped.
-- Go, optional: used by `figma-astraler-mcp`. Without it, `/project-init` and `/data-taxonomy` lose
+- Go, optional: used by `figma-astraler-mcp`. Without it, `/astra-mobile-project-init` and `/astra-mobile-data-taxonomy` lose
   live Figma discovery.
 
 ### 2. GA4 (optional)
 
-GA4 (only for `/weekly-report`, `/first-product-analysis` and other GA4 skills) uses Google ADC.
+GA4 (only for `/astra-mobile-weekly-report`, `/astra-mobile-first-product-analysis` and other GA4 skills) uses Google ADC.
 On the `astraler.com` Workspace, individual login is blocked, so use the shared service account. See
 [docs/GA4-SETUP.md](docs/GA4-SETUP.md).
 
@@ -60,12 +60,22 @@ Keep the plugin running while using the Figma skills, because the server talks t
 
 ### 4. The plugin
 
-Inside Claude Code:
+Add the marketplace once per machine, then **install the plugin only in your mobile project
+folders**, so it never loads in unrelated projects:
 
+```bash
+claude plugin marketplace add thientranhung/astraler-mobile-pm-plugin   # once per machine
+cd ~/work/<app>                                                        # each mobile project folder
+claude plugin install astraler-mobile-pm@astraler-pm --scope local     # only this folder, only you
 ```
-/plugin marketplace add <git URL of this repo, or its local path>
-/plugin install astraler-mobile-pm@astraler-pm
-```
+
+`--scope local` writes `.claude/settings.local.json` (personal, not committed). Use `--scope project`
+instead to share the setting with everyone who opens that folder (`.claude/settings.json`).
+If the plugin is ever installed for the whole machine (`--scope user`), it still stays quiet in
+folders that are not mobile PM projects: the session hook loads the PM rules only where
+`.claude/astraler-pm.json` exists (written by `/astra-mobile-project-init`).
+
+Every command starts with `/astra-mobile-`: type that and press Tab to see them all.
 
 Restart Claude Code. The first start of the bundled server takes a few seconds while `uv` builds
 its environment in `~/.claude-astraler-pm/_runtime/venv`. Then run `/mcp`, pick `astraler-pm-kb` and
@@ -81,13 +91,13 @@ Confluence matters most: without it, documents are saved locally under `./pm-doc
 ## First use, per app
 
 1. Open Claude Code in the folder you work on that app from.
-2. Run `/project-init <slug>`. The wizard collects Figma files, analytics IDs, team, OKRs and
+2. Run `/astra-mobile-project-init <slug>`. The wizard collects Figma files, analytics IDs, team, OKRs and
    metric targets, and saves the manifest to `~/.claude-astraler-pm/<slug>/project.json`.
    It also writes `.claude/astraler-pm.json` in the current folder, which names the active app.
 3. From then on the session hook loads the PM rules and the active app at the start of every
    session, and skills read the manifest with `get_project_context` instead of asking again.
 
-Re-run `/project-init <slug> refresh` when Figma or the analytics setup changes.
+Re-run `/astra-mobile-project-init <slug> refresh` when Figma or the analytics setup changes.
 
 ## Team document standards
 
@@ -97,7 +107,7 @@ skills. `registry.yaml` lists every document type with its status, its Confluenc
 folder it is filed in (the Spark folder tree). When a team document is published, run:
 
 ```
-/sync-standards <type> <Confluence page URL>
+/astra-mobile-sync-standards <type> <Confluence page URL>
 ```
 
 The skill shows a diff and writes only after you approve. Run it from a git checkout of this repo,
@@ -117,7 +127,7 @@ python3 scripts/validate-skills.py   # tool names, /slash refs, frontmatter, man
 ```
 
 The validator checks wiring only. To check that a skill still matches the playbook it cites, run
-`/audit-skills <name>`, or `/audit-skills all` before a release. Progress on the port is tracked
+`/astra-mobile-audit-skills <name>`, or `/astra-mobile-audit-skills all` before a release. Progress on the port is tracked
 in [docs/PROGRESS.md](docs/PROGRESS.md).
 
 Do not install Anthropic's `product-management` plugin alongside this one. This toolkit is a fork
@@ -129,7 +139,7 @@ of it, and the duplicate skills collide.
 |---|---|
 | `astraler-pm` tools missing | `which uv` (step 1); `/mcp` shows server status. Delete `~/.claude-astraler-pm/_runtime/venv` to force a rebuild |
 | Knowledge search fails | `/mcp` → `astraler-pm-kb` → sign in with the team key |
-| Skills ask for the app every time | No `.claude/astraler-pm.json` in this folder: run `/project-init <slug>` here |
+| Skills ask for the app every time | No `.claude/astraler-pm.json` in this folder: run `/astra-mobile-project-init <slug>` here |
 | A document was saved to `pm-docs/` instead of Confluence | The Atlassian connector isn't connected, or the target folder wasn't found. The skill names which |
 
 ## License

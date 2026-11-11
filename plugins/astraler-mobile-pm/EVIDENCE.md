@@ -10,7 +10,7 @@ A number in a PM's document gets read, quoted, and acted on. By the time it reac
 - a number that was **assumed**
 - a number that was **invented**
 
-The third is not hypothetical. A real run of `/campaign-audit` named a messaging vendor that appears nowhere in the knowledge base, the manifest, or the app, and the recommendation built on it went one step from a stakeholder before anyone checked.
+The third is not hypothetical. A real run of `/astra-mobile-campaign-audit` named a messaging vendor that appears nowhere in the knowledge base, the manifest, or the app, and the recommendation built on it went one step from a stakeholder before anyone checked.
 
 The second is more common and harder to spot, because it looks identical to the first. A real resolution rate reported as 54% came from an actual query — it was simply the wrong arithmetic on the right data, and no reader could have known.
 
@@ -67,7 +67,7 @@ Two figures with different provenance never share a formatting style. If ARPPU w
 > already had it at four hits with that same skill named among them.*
 >
 > **A manifest loaded earlier in the session may be stale.** If anything could have written
-> to it since — `/project-init`, any skill calling `update_project_context`, another session —
+> to it since — `/astra-mobile-project-init`, any skill calling `update_project_context`, another session —
 > call `get_project_context` again rather than reusing the copy in context. Skipping "Step 0,
 > already loaded" is a real saving on a read-only session and a silent correctness bug on any
 > other, and the ledger is exactly the section that changes.

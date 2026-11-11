@@ -1,6 +1,6 @@
 # GA4 Setup for pm-assistant
 
-GA4 reporting (`/weekly-report`, `/first-product-analysis`, and any skill that calls
+GA4 reporting (`/astra-mobile-weekly-report`, `/astra-mobile-first-product-analysis`, and any skill that calls
 `ga4_*` tools) is **not** a Claude Connector. The GA4 tools are bundled natively inside
 `pm-assistant-mcp` and authenticate through **Google Application Default Credentials (ADC)**.
 They can read whatever GA4 properties the ADC identity has been granted access to.
@@ -68,7 +68,7 @@ PY
 ```
 
 Expected: `200 → N account(s)` with `N ≥ 1`. Then **restart Claude Desktop** and run
-`/weekly-report` — it should list your GA4 apps.
+`/astra-mobile-weekly-report` — it should list your GA4 apps.
 
 If you see `200 → 0 account(s)`, the key works but this SA hasn't been granted your app's GA4
 property yet → ask the admin to add it (Path B, step 3).
@@ -138,9 +138,9 @@ password:
 ## After setup — wire GA4 into the toolkit
 
 1. Ask *"list GA4 properties"* (or run the verify snippet) to see each app's `property_id`.
-2. Run `/project-init <slug>` per app and fill in **GA4 property id** → saved to
+2. Run `/astra-mobile-project-init <slug>` per app and fill in **GA4 property id** → saved to
    `analytics.ga4.property_id` in the app manifest. Every GA4 skill then reads it automatically.
-3. Run `/weekly-report` → pick the app → get the HTML dashboard.
+3. Run `/astra-mobile-weekly-report` → pick the app → get the HTML dashboard.
 
 ---
 

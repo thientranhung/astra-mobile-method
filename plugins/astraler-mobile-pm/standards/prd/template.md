@@ -79,7 +79,7 @@ convention the new events follow.>
 
 - `event_name` (property, property) — <new, or reused from the existing taxonomy>
 
-<Optional: Full event spec — link to the /data-taxonomy export>
+<Optional: Full event spec — link to the /astra-mobile-data-taxonomy export>
 
 ## 8. FAQ / Decision log
 
@@ -106,7 +106,7 @@ convention the new events follow.>
 | **Non-goals** | Deliberate cuts and unsupported edge cases, one line each with the why |
 | **Experience** | Design goals and outcomes; Figma links. Not started yet → **TBD — owner: [name], expected: [date]** |
 | **Launch plan** | Flags, staging, rollout %, backwards compatibility, rough timeline — about five lines. The guideline's samples spend ~30 words here |
-| **Instrumentation** | An event for every metric named in Context, reusing the existing taxonomy where it already covers something. Opens with one line saying the taxonomy was checked and which convention new events follow — as the guideline's Sample 1 does. Written from the rest of the draft, following the naming rules `/data-taxonomy` uses. The full spec `/data-taxonomy` exports afterwards is **linked, not pasted** — that link is the toolkit's addition, not part of the guideline |
+| **Instrumentation** | An event for every metric named in Context, reusing the existing taxonomy where it already covers something. Opens with one line saying the taxonomy was checked and which convention new events follow — as the guideline's Sample 1 does. Written from the rest of the draft, following the naming rules `/astra-mobile-data-taxonomy` uses. The full spec `/astra-mobile-data-taxonomy` exports afterwards is **linked, not pasted** — that link is the toolkit's addition, not part of the guideline |
 | **FAQ / Decision log** | Decisions made while drafting, with rationale; and any readiness-check override. One or two lines each. The samples carry two entries; five is a normal PRD, eight is the ceiling. An open question is the question and who answers it, not an owner/deadline/consequence block |
 
 Whether a section *passes* is the rubric's call, not this table's — see

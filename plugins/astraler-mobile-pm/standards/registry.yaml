@@ -2,7 +2,7 @@
 #
 # Skills read their entry before drafting. Edit this file — not the skills — when a team
 # document is published, a folder is renamed, or a skill should file somewhere else.
-# /sync-standards is the only skill that changes `status`, `source` and `synced_at`.
+# /astra-mobile-sync-standards is the only skill that changes `status`, `source` and `synced_at`.
 #
 # status:
 #   synced      snapshot was pulled from `source` on `synced_at`; cite it.
@@ -31,8 +31,8 @@ types:
       bet: "Bet PRDs"
       experiment: "Experiment PRDs"
       fix: "Bug fix, Enhance & Tech debt PRDs"
-    used_by: [write-prd]
-    reads: [sprint-planning, release-notes]
+    used_by: [astra-mobile-write-prd]
+    reads: [astra-mobile-sprint-planning, astra-mobile-release-notes]
 
   bet:
     status: unverified
@@ -40,8 +40,8 @@ types:
     synced_at: ""
     snapshot: [bet/template.md, bet/quality-bar.md]
     destination: ["1. Strategy & Management", "1.2 Bets"]
-    used_by: [write-bet]
-    reads: [write-prd, roadmap-update]
+    used_by: [astra-mobile-write-bet]
+    reads: [astra-mobile-write-prd, astra-mobile-roadmap-update]
 
   experiment:
     status: unverified
@@ -52,8 +52,8 @@ types:
     subfolders:
       ios: "4.1 iOS Experiments"
       android: "4.2 Android Experiments"
-    used_by: [write-experiment, experiment-analysis, ab-test-analysis]
-    reads: [write-prd]
+    used_by: [astra-mobile-write-experiment, astra-mobile-experiment-analysis, astra-mobile-ab-test-analysis]
+    reads: [astra-mobile-write-prd]
 
   roadmap:
     status: empty
@@ -61,8 +61,8 @@ types:
     synced_at: ""
     snapshot: []
     destination: ["1. Strategy & Management", "1.1 Roadmap"]
-    used_by: [roadmap-update]
-    reads: [write-bet, sprint-planning]
+    used_by: [astra-mobile-roadmap-update]
+    reads: [astra-mobile-write-bet, astra-mobile-sprint-planning]
 
   weekly-checkin:
     status: empty
@@ -70,8 +70,8 @@ types:
     synced_at: ""
     snapshot: []
     destination: ["1. Strategy & Management", "1.3 Weekly Check-ins"]
-    used_by: [weekly-report]
-    reads: [stakeholder-update]
+    used_by: [astra-mobile-weekly-report]
+    reads: [astra-mobile-stakeholder-update]
 
   plan-report:
     status: empty
@@ -79,7 +79,7 @@ types:
     synced_at: ""
     snapshot: []
     destination: ["1. Strategy & Management", "1.4 Plans & Reports"]
-    used_by: [stakeholder-update, lean-business-case]
+    used_by: [astra-mobile-stakeholder-update, astra-mobile-lean-business-case]
 
   release:
     status: empty
@@ -87,8 +87,8 @@ types:
     synced_at: ""
     snapshot: []
     destination: ["2. Production", "2.3 Releases"]
-    used_by: [release-notes]
-    reads: [feature-health-check]
+    used_by: [astra-mobile-release-notes]
+    reads: [astra-mobile-feature-health-check]
 
   ua-campaign:
     status: empty
@@ -96,7 +96,7 @@ types:
     synced_at: ""
     snapshot: []
     destination: ["3. Business & Growth", "3.1 UA Campaigns"]
-    used_by: [campaign-audit, diagnose-acquisition]
+    used_by: [astra-mobile-campaign-audit, astra-mobile-diagnose-acquisition]
 
   monetization:
     status: empty
@@ -104,7 +104,7 @@ types:
     synced_at: ""
     snapshot: []
     destination: ["3. Business & Growth", "3.2 Monetization (IAP & IAA)"]
-    used_by: [diagnose-monetization]
+    used_by: [astra-mobile-diagnose-monetization]
 
   aso:
     status: empty
@@ -112,7 +112,7 @@ types:
     synced_at: ""
     snapshot: []
     destination: ["3. Business & Growth", "3.4 ASO & Product Page"]
-    used_by: [aso-keywords, competitive-brief]
+    used_by: [astra-mobile-aso-keywords, astra-mobile-competitive-brief]
 
   store-vitals:
     status: empty
@@ -120,7 +120,7 @@ types:
     synced_at: ""
     snapshot: []
     destination: ["3. Business & Growth", "3.5 Store Vitals"]
-    used_by: [app-review-analysis]
+    used_by: [astra-mobile-app-review-analysis]
 
   research:
     status: empty
@@ -128,8 +128,8 @@ types:
     synced_at: ""
     snapshot: []
     destination: ["4. Data & Insights", "4.3 Research"]
-    used_by: [synthesize-research, user-persona, opportunity-map]
-    reads: [write-bet]
+    used_by: [astra-mobile-synthesize-research, astra-mobile-user-persona, astra-mobile-opportunity-map]
+    reads: [astra-mobile-write-bet]
 
   analytics-report:
     status: empty
@@ -137,7 +137,7 @@ types:
     synced_at: ""
     snapshot: []
     destination: ["4. Data & Insights", "4.5 Analytics Reports"]
-    used_by: [metrics-review, retention-deep-dive, activation-audit, metric-investigation]
+    used_by: [astra-mobile-metrics-review, astra-mobile-retention-deep-dive, astra-mobile-activation-audit, astra-mobile-metric-investigation]
 
 # Spark folders no skill files into yet — reserved for documents still to come:
 #   2.2 Dev Specs (iOS/Android × Onboarding, Paywall, Feature, Product Page, Ads),

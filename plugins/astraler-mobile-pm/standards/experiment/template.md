@@ -54,7 +54,7 @@ days to reach significance.>
 <Same table for Android when it is targeted — the template's table is per platform.>
 
 ## Results
-<Left empty — filled after the run by /experiment-analysis.>
+<Left empty — filled after the run by /astra-mobile-experiment-analysis.>
 
 ## Learnings
 <Left empty — what we learned, how to iterate, next steps.>

@@ -10,7 +10,7 @@
 
 **3. Trợ lý đề xuất, bạn quyết.** Kết quả luôn có phần khuyến nghị kèm bằng chứng. Quyết định ship, dừng, hay đổi hướng vẫn là của bạn.
 
-Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một câu mô tả bằng tiếng Việt hoặc tiếng Anh. Ví dụ: `/metric-investigation trial start giảm 20% từ tuần trước`.
+Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một câu mô tả bằng tiếng Việt hoặc tiếng Anh. Ví dụ: `/astra-mobile-metric-investigation trial start giảm 20% từ tuần trước`.
 
 ---
 
@@ -18,35 +18,35 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 | Bạn đang ở tình huống | Gõ |
 |---|---|
-| Sáng thứ hai, cần số tuần trước | `/weekly-report` |
-| Một con số vừa sụt, không biết vì sao | `/metric-investigation` |
-| Sếp hỏi "doanh thu sao phẳng" | `/diagnose-monetization` |
-| Người cài app nhưng không dùng | `/activation-audit` |
-| Người dùng vài ngày rồi bỏ | `/retention-deep-dive` |
-| Có nên giữ / bỏ tính năng X | `/feature-health-check` |
-| Vừa chạy A/B test, đọc kết quả | `/experiment-analysis` |
-| Review trên store chê nhiều | `/app-review-analysis` |
-| Muốn app lên cao hơn khi tìm kiếm trên store | `/aso-keywords` |
-| Lượt cài chững, chi phí quảng cáo tăng | `/diagnose-acquisition` |
-| Push / email tự động có chạy không | `/campaign-audit` |
-| Máy in / xe / drone loại nào hay lỗi | `/outcome-breakdown` |
-| Có ý tưởng app mới | `/triage-brief` |
-| Cần chứng minh app mới sẽ ra tiền | `/lean-business-case` |
-| Cần chiến lược sản phẩm | `/growth-strategy-canvas` |
-| Cần so với đối thủ | `/competitive-brief` |
-| Có đống ghi chú phỏng vấn, khảo sát | `/synthesize-research` |
-| Cần chân dung người dùng để thiết kế | `/user-persona` |
-| Viết bet cho quý | `/write-bet` |
-| Bet chạy xong, cuối quý | `/write-bet retro` |
-| Viết PRD | `/write-prd` |
-| Nhờ đọc lại PRD đã viết | `/write-prd review` |
-| PRD xong, trước khi dev làm | `/pre-mortem` |
-| Xếp việc cho sprint | `/sprint-planning` |
-| Đổi ưu tiên roadmap | `/roadmap-update` |
-| Sắp phát hành bản mới | `/release-notes` |
-| Cần báo cáo cho sếp / team | `/stakeholder-update` |
-| Muốn tra playbook của team | `/knowledge-search` |
-| Chưa rõ muốn gì, cần nghĩ cùng | `/brainstorm` |
+| Sáng thứ hai, cần số tuần trước | `/astra-mobile-weekly-report` |
+| Một con số vừa sụt, không biết vì sao | `/astra-mobile-metric-investigation` |
+| Sếp hỏi "doanh thu sao phẳng" | `/astra-mobile-diagnose-monetization` |
+| Người cài app nhưng không dùng | `/astra-mobile-activation-audit` |
+| Người dùng vài ngày rồi bỏ | `/astra-mobile-retention-deep-dive` |
+| Có nên giữ / bỏ tính năng X | `/astra-mobile-feature-health-check` |
+| Vừa chạy A/B test, đọc kết quả | `/astra-mobile-experiment-analysis` |
+| Review trên store chê nhiều | `/astra-mobile-app-review-analysis` |
+| Muốn app lên cao hơn khi tìm kiếm trên store | `/astra-mobile-aso-keywords` |
+| Lượt cài chững, chi phí quảng cáo tăng | `/astra-mobile-diagnose-acquisition` |
+| Push / email tự động có chạy không | `/astra-mobile-campaign-audit` |
+| Máy in / xe / drone loại nào hay lỗi | `/astra-mobile-outcome-breakdown` |
+| Có ý tưởng app mới | `/astra-mobile-triage-brief` |
+| Cần chứng minh app mới sẽ ra tiền | `/astra-mobile-lean-business-case` |
+| Cần chiến lược sản phẩm | `/astra-mobile-growth-strategy-canvas` |
+| Cần so với đối thủ | `/astra-mobile-competitive-brief` |
+| Có đống ghi chú phỏng vấn, khảo sát | `/astra-mobile-synthesize-research` |
+| Cần chân dung người dùng để thiết kế | `/astra-mobile-user-persona` |
+| Viết bet cho quý | `/astra-mobile-write-bet` |
+| Bet chạy xong, cuối quý | `/astra-mobile-write-bet retro` |
+| Viết PRD | `/astra-mobile-write-prd` |
+| Nhờ đọc lại PRD đã viết | `/astra-mobile-write-prd review` |
+| PRD xong, trước khi dev làm | `/astra-mobile-pre-mortem` |
+| Xếp việc cho sprint | `/astra-mobile-sprint-planning` |
+| Đổi ưu tiên roadmap | `/astra-mobile-roadmap-update` |
+| Sắp phát hành bản mới | `/astra-mobile-release-notes` |
+| Cần báo cáo cho sếp / team | `/astra-mobile-stakeholder-update` |
+| Muốn tra playbook của team | `/astra-mobile-knowledge-search` |
+| Chưa rõ muốn gì, cần nghĩ cùng | `/astra-mobile-brainstorm` |
 
 ---
 
@@ -54,17 +54,17 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Sáng thứ hai: số tuần trước
 
-**Gõ:** `/weekly-report`
+**Gõ:** `/astra-mobile-weekly-report`
 
 **Bạn nhận được:** một trang báo cáo gửi được cho team. Trong đó có số người dùng miễn phí, dùng thử và trả phí; funnel từ mở app tới mua; doanh thu thực nhận sau khi trừ hoàn tiền và phí store; và bảng thiết bị hay lỗi. Tuần được tính từ thứ hai tới chủ nhật.
 
-**Làm gì tiếp:** đọc ba dòng doanh thu, hoàn tiền, phí store cùng nhau. Doanh thu gộp tăng mà thực nhận giảm là chuyện thường gặp và báo cáo sẽ nói rõ. Số nào lạ thì chuyển sang `/metric-investigation`.
+**Làm gì tiếp:** đọc ba dòng doanh thu, hoàn tiền, phí store cùng nhau. Doanh thu gộp tăng mà thực nhận giảm là chuyện thường gặp và báo cáo sẽ nói rõ. Số nào lạ thì chuyển sang `/astra-mobile-metric-investigation`.
 
 **Dễ hiểu sai:** số của tuần chưa kết thúc luôn thấp hơn thật vì dữ liệu chưa về hết. Báo cáo chỉ dùng tuần đã trọn.
 
 ## Một con số vừa sụt
 
-**Gõ:** `/metric-investigation trial start giảm 20% so với tuần trước`
+**Gõ:** `/astra-mobile-metric-investigation trial start giảm 20% so với tuần trước`
 
 **Bạn nhận được:** nguyên nhân được khoanh dần. Trước hết trợ lý loại trừ khả năng chỉ là cách đo thay đổi (đổi phiên bản, đổi cách ghi nhận). Rồi tách theo iOS/Android, phiên bản, nguồn cài, quốc gia, tới khi thấy nhóm nào gây ra sụt.
 
@@ -74,7 +74,7 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Cần một bảng điểm tổng, không cần file
 
-**Gõ:** `/metrics-review tuần 17–23/08`
+**Gõ:** `/astra-mobile-metrics-review tuần 17–23/08`
 
 **Bạn nhận được:** bảng điểm các chỉ số chính so với baseline của app. Nếu team chưa đặt target, bảng sẽ nói rõ là đang so với baseline, không tự bịa target.
 
@@ -82,11 +82,11 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Sếp hỏi "doanh thu sao phẳng dù người dùng tăng"
 
-**Gõ:** `/diagnose-monetization`
+**Gõ:** `/astra-mobile-diagnose-monetization`
 
 **Bạn nhận được:** funnel doanh thu, từng bước một: bao nhiêu người thấy màn trả phí, bao nhiêu bắt đầu dùng thử, bao nhiêu chuyển sang trả tiền, bao nhiêu mất vì thẻ lỗi. Mỗi chỗ rò rỉ được quy ra tiền mỗi tháng.
 
-**Làm gì tiếp:** chỗ rò lớn nhất là việc nên làm trước. Nếu là màn trả phí, chạy thử nghiệm và đọc bằng `/experiment-analysis`.
+**Làm gì tiếp:** chỗ rò lớn nhất là việc nên làm trước. Nếu là màn trả phí, chạy thử nghiệm và đọc bằng `/astra-mobile-experiment-analysis`.
 
 **Dễ hiểu sai:** ở một app thật, 71% doanh thu từ người mua mới đến từ những người **không** dùng thử mà mua thẳng. Nếu chỉ nhìn funnel trial, bạn bỏ qua phần lớn tiền.
 
@@ -96,7 +96,7 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Người cài app nhưng không dùng được
 
-**Gõ:** `/activation-audit`
+**Gõ:** `/astra-mobile-activation-audit`
 
 **Bạn nhận được:** người dùng rơi ở màn nào trên đường từ mở app tới lần đầu thấy giá trị (kết nối được máy in, in được trang đầu). Có phân biệt "họ không tìm thấy" với "họ tìm thấy nhưng không làm".
 
@@ -104,7 +104,7 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Người dùng vài ngày rồi bỏ
 
-**Gõ:** `/retention-deep-dive`
+**Gõ:** `/astra-mobile-retention-deep-dive`
 
 **Bạn nhận được:** định nghĩa "còn dùng" đúng với app của bạn (dùng bao lâu một lần, làm việc gì, ai), và đường cong giữ chân theo nhóm người dùng.
 
@@ -112,13 +112,13 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Có nên giữ hay bỏ một tính năng
 
-**Gõ:** `/feature-health-check tính năng Fax`
+**Gõ:** `/astra-mobile-feature-health-check tính năng Fax`
 
 **Bạn nhận được:** tính năng được xếp vào một trong bốn ô: cốt lõi, gánh nặng, dự án đang lớn, hay vượt kỳ vọng. Căn cứ là bao nhiêu người thấy nó, dùng nó, dùng lại, và hài lòng.
 
 ## Review trên store
 
-**Gõ:** `/app-review-analysis`
+**Gõ:** `/astra-mobile-app-review-analysis`
 
 **Bạn nhận được:** review iOS 30 ngày gần nhất, lấy thẳng từ App Store (người kỹ thuật cắm key một lần là được), so với 30 ngày trước: người ta phàn nàn về gì, mỗi chủ đề chiếm bao nhiêu, review nào đã được trả lời. Android cần bạn tải file review từ Play Console rồi dán vào.
 
@@ -126,11 +126,11 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Có đống ghi chú phỏng vấn, khảo sát, ticket hỗ trợ
 
-**Gõ:** `/synthesize-research` rồi dán ghi chú, hoặc chỉ tới thư mục tài liệu.
+**Gõ:** `/astra-mobile-synthesize-research` rồi dán ghi chú, hoặc chỉ tới thư mục tài liệu.
 
 **Bạn nhận được:** các chủ đề lặp lại, xếp theo tần suất và mức ảnh hưởng, kèm trích dẫn làm bằng chứng.
 
-**Làm gì tiếp:** cần chân dung người dùng cho thiết kế thì gõ tiếp `/user-persona`. Cần đưa vào PRD thì `/write-prd`.
+**Làm gì tiếp:** cần chân dung người dùng cho thiết kế thì gõ tiếp `/astra-mobile-user-persona`. Cần đưa vào PRD thì `/astra-mobile-write-prd`.
 
 ---
 
@@ -138,7 +138,7 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Vừa chạy A/B test màn trả phí hoặc onboarding
 
-**Gõ:** `/experiment-analysis` rồi chọn thử nghiệm từ danh sách.
+**Gõ:** `/astra-mobile-experiment-analysis` rồi chọn thử nghiệm từ danh sách.
 
 **Bạn nhận được:** trước hết là phần "công bằng": có nhóm đối chứng thật không, chia người dùng có ngẫu nhiên không, hai nhóm có thấy màn thử nghiệm đều nhau không. Sau đó mới là kết quả: khác biệt có ý nghĩa thống kê không, ảnh hưởng doanh thu, và khuyến nghị ship / kéo dài / dừng.
 
@@ -148,13 +148,13 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Chỉ cần biết một phương án có thắng không
 
-**Gõ:** `/ab-test-analysis`
+**Gõ:** `/astra-mobile-ab-test-analysis`
 
 **Bạn nhận được:** có ý nghĩa thống kê hay không, và quan trọng hơn: thử nghiệm này **có đủ lớn để nhìn thấy** mức khác biệt bạn cần hay không. "Không thấy khác biệt" trên một mẫu quá nhỏ không phải là "không khác".
 
 ## Lượt cài chững, chi phí quảng cáo tăng
 
-**Gõ:** `/diagnose-acquisition`
+**Gõ:** `/astra-mobile-diagnose-acquisition`
 
 **Bạn nhận được:** kênh nào đang hiệu quả, chi phí mỗi người dùng theo kênh, tỷ lệ tự nhiên so với trả tiền, tỷ lệ xem trang store rồi cài.
 
@@ -162,13 +162,13 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Muốn app lên cao hơn khi tìm kiếm trên store
 
-**Gõ:** `/aso-keywords thị trường Mỹ, đối thủ HP Smart`
+**Gõ:** `/astra-mobile-aso-keywords thị trường Mỹ, đối thủ HP Smart`
 
 **Bạn nhận được:** từ khoá bạn đang có, đối thủ đang có mà bạn thiếu, và đề xuất tiêu đề, phụ đề, trường từ khoá.
 
 ## Push và email tự động có chạy không
 
-**Gõ:** `/campaign-audit P0` (P0 nghĩa là chỉ xem nhóm chiến dịch quan trọng nhất)
+**Gõ:** `/astra-mobile-campaign-audit P0` (P0 nghĩa là chỉ xem nhóm chiến dịch quan trọng nhất)
 
 **Bạn nhận được:** playbook nói chiến dịch nào phải chạy (nhắc thẻ lỗi, giữ người sắp huỷ…), bao nhiêu người đủ điều kiện mỗi tháng, và chiến dịch nào **thực sự** gửi được. Mỗi chỗ hổng được quy ra tiền.
 
@@ -176,11 +176,11 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Máy in, xe, drone loại nào hay lỗi
 
-**Gõ:** `/outcome-breakdown`
+**Gõ:** `/astra-mobile-outcome-breakdown`
 
 **Bạn nhận được:** bảng theo từng model: bao nhiêu người thử kết nối, bao nhiêu thất bại, mất bao nhiêu tiền. Xếp theo tiền mất, không theo tỷ lệ.
 
-**Dễ hiểu sai:** bảng này chỉ thấy các hãng app **đã** hỗ trợ. Muốn biết nên thêm hãng nào, nhìn ở màn chọn hãng (`/activation-audit`) và review, không nhìn bảng này.
+**Dễ hiểu sai:** bảng này chỉ thấy các hãng app **đã** hỗ trợ. Muốn biết nên thêm hãng nào, nhìn ở màn chọn hãng (`/astra-mobile-activation-audit`) và review, không nhìn bảng này.
 
 ---
 
@@ -188,33 +188,33 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Có ý tưởng app mới
 
-**Gõ:** `/triage-brief app tìm camera ẩn trong phòng khách sạn`
+**Gõ:** `/astra-mobile-triage-brief app tìm camera ẩn trong phòng khách sạn`
 
 **Bạn nhận được:** một trang: vấn đề là gì, ai gặp, kiếm tiền cách nào, và bằng chứng trên store và Google là có người đang tìm. Kết luận: đào tiếp hay để đó.
 
-**Làm gì tiếp:** nếu đáng đào, `/growth-strategy-canvas` để có chiến lược, rồi `/lean-business-case` để chứng minh ra tiền trước khi dev làm.
+**Làm gì tiếp:** nếu đáng đào, `/astra-mobile-growth-strategy-canvas` để có chiến lược, rồi `/astra-mobile-lean-business-case` để chứng minh ra tiền trước khi dev làm.
 
 ## Chứng minh app mới sẽ ra tiền
 
-**Gõ:** `/lean-business-case`
+**Gõ:** `/astra-mobile-lean-business-case`
 
 **Bạn nhận được:** bản đề xuất một trang: thị trường lớn bao nhiêu, dự kiến doanh thu tháng, ROI và thời gian hoàn vốn, làm hay không. Đây là cửa bắt buộc trước khi bắt đầu dev một app mới.
 
 ## Cần chiến lược sản phẩm
 
-**Gõ:** `/growth-strategy-canvas`
+**Gõ:** `/astra-mobile-growth-strategy-canvas`
 
 **Bạn nhận được:** bản đồ chiến lược theo mẫu của team: bán cho ai, họ cần gì, mình khác gì, đi kênh nào, kiếm tiền ra sao, và vòng lặp tăng trưởng.
 
 ## So với đối thủ
 
-**Gõ:** `/competitive-brief HP Smart, Canon PRINT`
+**Gõ:** `/astra-mobile-competitive-brief HP Smart, Canon PRINT`
 
 **Bạn nhận được:** đối thủ định vị thế nào, tính năng, giá, mạnh yếu, và bảng so sánh để làm battle card.
 
 ## Muốn đánh giá một ý tưởng tính năng
 
-**Gõ:** `/idea-evaluation`
+**Gõ:** `/astra-mobile-idea-evaluation`
 
 **Bạn nhận được:** điểm trên thang 10 theo giá trị cho người dùng, khác biệt, bằng chứng, và tối đa ba vòng xoay ý tưởng nếu điểm thấp. Dưới 7 sau ba vòng thì để lại.
 
@@ -224,7 +224,7 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Viết bet cho quý
 
-**Gõ:** `/write-bet leaderboard cho myDMV`
+**Gõ:** `/astra-mobile-write-bet leaderboard cho myDMV`
 
 **Bạn nhận được:** trước khi viết, trợ lý hỏi vài câu bắt buộc — chỉ số nào chạy, từ bao nhiêu lên bao nhiêu, tới khi nào, bạn tự tin tới đâu và vì sao, tốn bao nhiêu thời gian của PM / Designer / Developer, ai là owner. Sau đó là một bet đúng format trong *Bets and Roadmapping v2*: câu header SMART có điểm xuất phát, narrative gồm Expected Impact, Confidence kèm lý do, Effort, ICE = Impact × Confidence / Effort, và một owner. Phần trợ lý thêm ngoài tài liệu — điều gì phải đúng, guardrail, kill criteria — nằm tách riêng bên dưới và ghi rõ là của toolkit; bạn bỏ đi được. Cuối cùng trợ lý tự phản biện bản vừa viết, cũng ghi rõ phần đó là của toolkit.
 
@@ -232,7 +232,7 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Bet chạy xong, tổng kết cuối quý
 
-**Gõ:** `/write-bet retro leaderboard myDMV`
+**Gõ:** `/astra-mobile-write-bet retro leaderboard myDMV`
 
 **Bạn nhận được:** bản chuẩn bị cho buổi End-of-Quarter Bet Review (Leadership + PM, tuần 13): Hit / Partial / Miss so với đúng mục tiêu viết lúc đầu, số thực tế kèm link biểu đồ, vì sao ra kết quả đó, học được gì, và một **đề xuất**: dừng, làm lại bản tinh chỉnh, mở rộng sang app khác, hay chuyển xuống backlog thử nghiệm. Quyết định cuối cùng là của buổi họp.
 
@@ -240,41 +240,41 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Viết PRD
 
-**Gõ:** `/write-prd tính năng in từ email`
+**Gõ:** `/astra-mobile-write-prd tính năng in từ email`
 
-**Bạn nhận được:** PRD đúng template của team — Context, Scope đánh số REQ, Technical Scope, Non-goals, Experience, Launch plan, Instrumentation, Decision log. Trợ lý hỏi trước khi viết, tối đa sáu câu và chỉ những câu làm đổi nội dung; những gì manifest đã có (người dùng, đối thủ, số nền) thì không hỏi lại. Viết xong nó chấm lại chính bản nháp đó theo rubric PRD Quality Bar của CPO, từng tiêu chí ra Đạt / Blocking / Advisory — Blocking phải sửa hoặc bạn ghi lý do bỏ qua vào Decision log thì PRD mới được coi là sẵn sàng giao dev. Muốn nó chấm một PRD đã có sẵn thì gõ `/write-prd review` kèm link.
+**Bạn nhận được:** PRD đúng template của team — Context, Scope đánh số REQ, Technical Scope, Non-goals, Experience, Launch plan, Instrumentation, Decision log. Trợ lý hỏi trước khi viết, tối đa sáu câu và chỉ những câu làm đổi nội dung; những gì manifest đã có (người dùng, đối thủ, số nền) thì không hỏi lại. Viết xong nó chấm lại chính bản nháp đó theo rubric PRD Quality Bar của CPO, từng tiêu chí ra Đạt / Blocking / Advisory — Blocking phải sửa hoặc bạn ghi lý do bỏ qua vào Decision log thì PRD mới được coi là sẵn sàng giao dev. Muốn nó chấm một PRD đã có sẵn thì gõ `/astra-mobile-write-prd review` kèm link.
 
 **Dễ hiểu sai:** nếu team chưa đặt mục tiêu, PRD sẽ ghi số nền và nói "chưa có mục tiêu", không tự nâng số nền thành mục tiêu.
 
 ## PRD xong, trước khi dev bắt đầu
 
-**Gõ:** `/pre-mortem tính năng in từ email`
+**Gõ:** `/astra-mobile-pre-mortem tính năng in từ email`
 
 **Bạn nhận được:** trợ lý giả định tính năng đã thất bại sau ba tháng và liệt kê nguyên nhân. Với mỗi nguyên nhân: đo bằng chỉ số nào, tới ngưỡng nào thì báo động, ai chịu trách nhiệm. Nguyên nhân hay bị bỏ qua nhất là "không có cách nào biết nó có hiệu quả không".
 
-**Làm gì tiếp:** danh sách "cần đo" đưa cho team dữ liệu qua `/data-taxonomy`.
+**Làm gì tiếp:** danh sách "cần đo" đưa cho team dữ liệu qua `/astra-mobile-data-taxonomy`.
 
 ## Xếp việc cho sprint
 
-**Gõ:** `/sprint-planning`
+**Gõ:** `/astra-mobile-sprint-planning`
 
 **Bạn nhận được:** việc nào vào sprint, việc nào dự phòng, dựa trên năng lực thật của team sau khi trừ nghỉ phép và họp.
 
 ## Đổi ưu tiên roadmap
 
-**Gõ:** `/roadmap-update thêm tính năng X, dời Y sang quý sau`
+**Gõ:** `/astra-mobile-roadmap-update thêm tính năng X, dời Y sang quý sau`
 
 **Bạn nhận được:** roadmap Now / Next / Later mới và việc nào bị đẩy để nhường chỗ.
 
 ## Sắp phát hành bản mới
 
-**Gõ:** `/release-notes 4.2.0`
+**Gõ:** `/astra-mobile-release-notes 4.2.0`
 
 **Bạn nhận được:** ba bản: "What's New" cho store, changelog nội bộ, bài blog.
 
 ## Báo cáo cho sếp hoặc team
 
-**Gõ:** `/stakeholder-update tuần này, cho ban lãnh đạo`
+**Gõ:** `/astra-mobile-stakeholder-update tuần này, cho ban lãnh đạo`
 
 **Bạn nhận được:** bản cập nhật đúng giọng cho người nhận: lãnh đạo, kỹ thuật, hay khách hàng. Đính kèm báo cáo tuần nếu có.
 
@@ -284,19 +284,19 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Tra playbook của team
 
-**Gõ:** `/knowledge-search cách đặt tên event`
+**Gõ:** `/astra-mobile-knowledge-search cách đặt tên event`
 
 **Bạn nhận được:** đoạn liên quan trong 23 tài liệu của team, kèm tên tài liệu và mục.
 
 ## Chưa rõ mình muốn gì
 
-**Gõ:** `/brainstorm`
+**Gõ:** `/astra-mobile-brainstorm`
 
 **Bạn nhận được:** một người nghĩ cùng, hỏi ngược, không có mẫu kết quả cố định.
 
 ## App mới, chưa có gì
 
-Gõ `/project-init <tên-rút-gọn>` (ví dụ `smart-printer`) **cùng với một người kỹ thuật** trong 15 phút: trợ lý hỏi tên app, link Figma, id analytics, đội ngũ. Làm một lần, các lệnh khác từ đó tự biết app. Sau này thêm một thông tin thì `/project-init <tên-app> fill`, nó chỉ hỏi phần còn trống.
+Gõ `/astra-mobile-project-init <tên-rút-gọn>` (ví dụ `smart-printer`) **cùng với một người kỹ thuật** trong 15 phút: trợ lý hỏi tên app, link Figma, id analytics, đội ngũ. Làm một lần, các lệnh khác từ đó tự biết app. Sau này thêm một thông tin thì `/astra-mobile-project-init <tên-app> fill`, nó chỉ hỏi phần còn trống.
 
 ---
 

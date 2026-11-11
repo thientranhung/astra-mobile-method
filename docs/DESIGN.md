@@ -52,10 +52,10 @@ Skill đọc entry của mình, xử lý theo `status`:
 Ba entry đầu (`prd`, `bet`, `experiment`) chuyển từ file cũ sang, để `status: unverified`.
 Lý do: tài khoản Atlassian hiện tại không tìm thấy ba trang gốc của CPO trong space PM.
 
-## 3. Đưa chuẩn lên dần: skill `/sync-standards`
+## 3. Đưa chuẩn lên dần: skill `/astra-mobile-sync-standards`
 
 ```
-/astraler-mobile-pm:sync-standards <loại> <URL trang Confluence>
+/astraler-mobile-pm:astra-mobile-sync-standards <loại> <URL trang Confluence>
 ```
 
 1. Chỉ đọc **đúng trang ở URL được đưa**. Không tự tìm trong space, vì luật trong CLAUDE.md
@@ -85,19 +85,19 @@ Bảng ghép skill với thư mục Spark (dùng cho cả đọc lẫn ghi):
 
 | Thư mục Spark | Ghi | Đọc |
 |---|---|---|
-| 1.1 Roadmap | `roadmap-update` | `write-bet`, `sprint-planning` |
-| 1.2 Bets | `write-bet` | `write-prd`, `roadmap-update` |
-| 1.3 Weekly Check-ins | `weekly-report` | `stakeholder-update` |
-| 1.4 Plans & Reports | `stakeholder-update`, `lean-business-case` | |
-| 2.1 PRD → 3 thư mục con | `write-prd` | `sprint-planning`, `release-notes` |
-| 2.3 Releases | `release-notes` | `feature-health-check` |
-| 3.1 UA Campaigns | `campaign-audit`, `diagnose-acquisition` | |
-| 3.2 Monetization | `diagnose-monetization` | |
-| 3.4 ASO & Product Page | `aso-keywords`, `competitive-brief` | |
-| 3.5 Store Vitals | `app-review-analysis` | |
-| 4.1 / 4.2 Experiments | `write-experiment`, `experiment-analysis`, `ab-test-analysis` | `write-prd` |
-| 4.3 Research | `synthesize-research`, `user-persona`, `opportunity-map` | `write-bet` |
-| 4.5 Analytics Reports | `metrics-review`, `retention-deep-dive`, `activation-audit`, `metric-investigation` | |
+| 1.1 Roadmap | `astra-mobile-roadmap-update` | `astra-mobile-write-bet`, `astra-mobile-sprint-planning` |
+| 1.2 Bets | `astra-mobile-write-bet` | `astra-mobile-write-prd`, `astra-mobile-roadmap-update` |
+| 1.3 Weekly Check-ins | `astra-mobile-weekly-report` | `astra-mobile-stakeholder-update` |
+| 1.4 Plans & Reports | `astra-mobile-stakeholder-update`, `astra-mobile-lean-business-case` | |
+| 2.1 PRD → 3 thư mục con | `astra-mobile-write-prd` | `astra-mobile-sprint-planning`, `astra-mobile-release-notes` |
+| 2.3 Releases | `astra-mobile-release-notes` | `astra-mobile-feature-health-check` |
+| 3.1 UA Campaigns | `astra-mobile-campaign-audit`, `astra-mobile-diagnose-acquisition` | |
+| 3.2 Monetization | `astra-mobile-diagnose-monetization` | |
+| 3.4 ASO & Product Page | `astra-mobile-aso-keywords`, `astra-mobile-competitive-brief` | |
+| 3.5 Store Vitals | `astra-mobile-app-review-analysis` | |
+| 4.1 / 4.2 Experiments | `astra-mobile-write-experiment`, `astra-mobile-experiment-analysis`, `astra-mobile-ab-test-analysis` | `astra-mobile-write-prd` |
+| 4.3 Research | `astra-mobile-synthesize-research`, `astra-mobile-user-persona`, `astra-mobile-opportunity-map` | `astra-mobile-write-bet` |
+| 4.5 Analytics Reports | `astra-mobile-metrics-review`, `astra-mobile-retention-deep-dive`, `astra-mobile-activation-audit`, `astra-mobile-metric-investigation` | |
 
 Bảng này là đề xuất của em. Chỗ nào chưa đúng thì sửa registry, không phải sửa skill.
 Các thư mục 2.2 Dev Specs, 2.4 QA, 2.5 Submission, 3.3 Notification chưa có skill nào phụ
@@ -107,11 +107,11 @@ trách, để dành cho tài liệu sau này.
 
 | Bên Desktop | Bên Claude Code |
 |---|---|
-| `/project-init` bước 9 xuất prompt để dán vào Custom Instructions | Hook `SessionStart` (`hooks/hooks.json`) in system prompt kèm `active_app:` vào đầu mỗi phiên. `pm-assistant.md` nặng 21 KB, khoảng 5k token mỗi phiên, nên chỉ nạp khối MANDATORY RULES và dẫn link tới phần còn lại |
-| Mỗi Desktop Project ứng với một app | App đang dùng ghi ở `.claude/astraler-pm.json` trong thư mục làm việc, do `/project-init` tạo |
+| `/astra-mobile-project-init` bước 9 xuất prompt để dán vào Custom Instructions | Hook `SessionStart` (`hooks/hooks.json`) in system prompt kèm `active_app:` vào đầu mỗi phiên. `pm-assistant.md` nặng 21 KB, khoảng 5k token mỗi phiên, nên chỉ nạp khối MANDATORY RULES và dẫn link tới phần còn lại |
+| Mỗi Desktop Project ứng với một app | App đang dùng ghi ở `.claude/astraler-pm.json` trong thư mục làm việc, do `/astra-mobile-project-init` tạo |
 | Bật connector trong Settings | Atlassian, Slack, Linear… dùng plugin Claude Code hoặc `claude mcp add`. `CONNECTORS.md` viết lại theo hướng đó |
 | `.mcp.json` khai 14 server | Chỉ giữ `pm-assistant`, `apple-docs`, `android-docs`, `figma-astraler-mcp` |
-| Lệnh `/write-prd` | Lệnh `/astraler-mobile-pm:write-prd`. Cập nhật các chỗ skill gọi nhau và cho `validate-skills.py` chấp nhận tiền tố |
+| Lệnh `/astra-mobile-write-prd` | Lệnh `/astraler-mobile-pm:astra-mobile-write-prd`. Cập nhật các chỗ skill gọi nhau và cho `validate-skills.py` chấp nhận tiền tố |
 | `setup.sh` đóng zip, URL-encode `file://` | Bỏ. Cài bằng `/plugin marketplace add <git-url>` |
 
 ## 6. Repo
@@ -122,13 +122,13 @@ lại.
 
 ## 7. Làm theo từng giai đoạn
 
-1. **Khung:** manifest, hook `SessionStart`, `.mcp.json`, tầng standards + `/sync-standards`,
-   validator mới (kiểm tra cả registry). Ba skill `write-prd`, `write-bet`, `write-experiment`
+1. **Khung:** manifest, hook `SessionStart`, `.mcp.json`, tầng standards + `/astra-mobile-sync-standards`,
+   validator mới (kiểm tra cả registry). Ba skill `astra-mobile-write-prd`, `astra-mobile-write-bet`, `astra-mobile-write-experiment`
    nối vào registry và vào Spark. Không ghi thử lên SPARK (anh dặn 2026-11-10).
    Việc folder có làm parent được không thì kiểm bằng tài liệu hoặc schema của tool.
 2. **Chuyển 33 skill còn lại:** giữ nguyên nội dung, chỉ đổi tên lệnh, bỏ chữ Desktop và thêm
    `destination`.
-3. **Lúc có tài liệu:** mỗi tài liệu team đưa lên chỉ cần chạy `/sync-standards`.
+3. **Lúc có tài liệu:** mỗi tài liệu team đưa lên chỉ cần chạy `/astra-mobile-sync-standards`.
 
 ## 8. Rủi ro và việc cần anh xác nhận
 

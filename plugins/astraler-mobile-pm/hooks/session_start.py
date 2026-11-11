@@ -2,7 +2,7 @@
 """SessionStart hook: print the PM Assistant rules and the active app pointer.
 
 Claude Code adds a SessionStart hook's stdout to the session context. This replaces
-the Claude Desktop step where /project-init made the PM paste a system prompt into
+the Claude Desktop step where /astra-mobile-project-init made the PM paste a system prompt into
 Custom Instructions.
 
 Only the sections every session needs are injected, to keep the startup cost low;
@@ -48,22 +48,24 @@ def main() -> None:
         sys.stdin.read()  # hook input; unused
     except OSError:
         pass
+    slug, where = active_app()
+    if not slug:
+        # Not a mobile PM folder: stay out of the way. One line instead of ~8 KB of rules, so a
+        # plugin installed for the whole machine costs almost nothing in unrelated projects.
+        print("[astraler-mobile-pm] This folder is not a mobile PM project (no .claude/astraler-pm.json). "
+              "PM rules are not loaded. To make it one, run `/astra-mobile-project-init <slug>`.")
+        return
     try:
         body = sections(PROMPT.read_text(encoding="utf-8"))
     except OSError as e:
         print(f"[astraler-mobile-pm] Could not read {PROMPT}: {e}")
         return
-    slug, where = active_app()
     print("<astraler-mobile-pm>")
     print(body)
     print()
     print(f"Full PM Assistant prompt (tool list, quick commands, workflow): {PROMPT}")
     print(f"Team document standards: {ROOT / 'standards' / 'registry.yaml'}")
-    if slug:
-        print(f"\nactive_app: {slug}   (from {where})")
-    else:
-        print(f"\nactive_app: (none — {where}). If the PM asks about an app, call "
-              "`list_project_contexts` and ask which one, or suggest `/project-init <slug>`.")
+    print(f"\nactive_app: {slug}   (from {where})")
     print("</astraler-mobile-pm>")
 
 

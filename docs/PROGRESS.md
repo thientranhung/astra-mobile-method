@@ -115,6 +115,13 @@ Anh quyết: đưa nguyên server vào plugin (không viết CLI), dữ liệu m
 **Còn lại:** chuyển script `kb/` sang Python (chờ anh duyệt), cài thử trong folder `spark`, và đăng
 nhập `astraler-pm-kb` qua `/mcp` một lần.
 
+## Tiền tố và phạm vi (2026-11-11)
+
+- 37 skill và 1 command đổi thành `astra-mobile-*`: thư mục, frontmatter, mọi tham chiếu, kể cả câu
+  trả về của server. Validator 0 lỗi, `claude plugin details` liệt kê đủ 38 lệnh có tiền tố.
+- Cài theo folder: `claude plugin install astraler-mobile-pm@astraler-pm --scope local`. Folder không
+  có `.claude/astraler-pm.json` thì hook chỉ in một dòng, không nạp luật PM.
+
 ## Đang chặn
 
 - `figma-astraler-mcp` chưa cài (không bắt buộc).

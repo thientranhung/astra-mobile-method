@@ -1,7 +1,7 @@
 # Ask first. Then attack the draft.
 
-Two skills in this toolkit write the documents a team commits money to: `/write-bet` and
-`/write-prd`. Both are held to the discipline in this file. Any skill that produces a document
+Two skills in this toolkit write the documents a team commits money to: `/astra-mobile-write-bet` and
+`/astra-mobile-write-prd`. Both are held to the discipline in this file. Any skill that produces a document
 someone will act on can use it.
 
 ## The failure this prevents
@@ -15,7 +15,7 @@ This is the team's own stated reason for standardising the PRD, in the guideline
 paragraph: *"heavy LLM use is amplifying rather than smoothing over the resulting
 inconsistency."*
 
-The documented case in this toolkit is [EVIDENCE.md](EVIDENCE.md)'s: a `/campaign-audit` run
+The documented case in this toolkit is [EVIDENCE.md](EVIDENCE.md)'s: a `/astra-mobile-campaign-audit` run
 named a messaging vendor that appears nowhere in the knowledge base, the manifest, or the app,
 and the recommendation built on it got within one step of a stakeholder before anyone checked.
 
@@ -64,7 +64,7 @@ the finished text, not a checklist run while writing it. The model that just wro
 is the worst available judge of whether the paragraph is true.
 
 Each skill carries its own rubric for what to check — `references/prd-quality-bar.md` for
-`/write-prd`, `references/bet-quality-bar.md` for `/write-bet`. Independent of which rubric, the
+`/astra-mobile-write-prd`, `references/bet-quality-bar.md` for `/astra-mobile-write-bet`. Independent of which rubric, the
 attack asks these:
 
 | Question | What it catches |

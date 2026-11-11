@@ -232,7 +232,7 @@ class ProjectAppInfo(BaseModel):
 
 
 class ProjectFigmaFile(BaseModel):
-    label: str = Field(description="Role tag written by /project-init: 'all-in-one', 'onboarding', "
+    label: str = Field(description="Role tag written by /astra-mobile-project-init: 'all-in-one', 'onboarding', "
                                    "'paywall', 'feature', 'design-system', 'wireframes', or a PM-chosen "
                                    "custom tag. The first four are flow-bearing; downstream skills discover "
                                    "flows from those and skip the rest. There is no 'production' label.")
@@ -291,7 +291,7 @@ class ProjectOutcome(BaseModel):
     min_volume: Optional[int] = Field(default=None, description="Attempts below which an entity is excluded from ranking. Without a floor the worst-performers table fills with entities that had four attempts, and the team stops reading it. Example: 50")
     value_aliases: dict[str, str] = Field(default_factory=dict, description="Entity values VERIFIED to be the same thing under two labels, mapping variant to canonical. Example: {'DeskJet 2800 series': 'DeskJet 2800'}. Unmerged variants split one entity's volume across two rows and push each below the volume floor. But merging on resemblance alone is the opposite error: query each label's outcome rate before adding it here, because two labels can be two populations (different app version, SDK path or code branch writing the value) and merging then averages a total failure into an unremarkable row. Seen on a real app: one label had 836 attempts and zero successes, its lookalike 126 attempts at 34%; merged they read 4.47%. Only record a merge you checked.")
     notes: Optional[str] = Field(default=None, description="Anything a reader needs to interpret the rate — known-broken entities, a firmware cutoff, a region restriction.")
-    known_entities: dict[str, str] = Field(default_factory=dict, description="Every entity value seen so far, mapped to the date it first appeared. /outcome-breakdown needs it to tell a genuinely new entity from one that was always present and only now crossed the volume floor — identical in one week's table, opposite meanings. Example: {'DeskJet 4300': '2026-08-16'}")
+    known_entities: dict[str, str] = Field(default_factory=dict, description="Every entity value seen so far, mapped to the date it first appeared. /astra-mobile-outcome-breakdown needs it to tell a genuinely new entity from one that was always present and only now crossed the volume floor — identical in one week's table, opposite meanings. Example: {'DeskJet 4300': '2026-08-16'}")
     market_absent: list[str] = Field(default_factory=list, description="Entities known to exist in the market and verified absent from this app's demand. Only fill this from the earliest event that records the user's choice (a brand picker, a model selector) — never from the outcome event, which by construction carries only entities that reached the outcome. And only from a query filtered to that specific value: a grouped query caps at 12 values, so a missing row and a thirteenth-ranked row are indistinguishable. Record the window checked alongside each entry. Leave empty when there is no intent event to check; an empty list costs nothing, while a wrong absence claim is quoted as market context and reaches roadmap decisions unchallenged. See EVIDENCE.md, 'Absence from one event is not absence from the product'.")
 
 
@@ -300,7 +300,7 @@ class ProjectAmplitudeContext(BaseModel):
     api_key: Optional[str] = Field(default=None, description="Amplitude org/api key label (not the secret)")
     org_slug: Optional[str] = Field(default=None, description="Org slug from the Amplitude project URL, used to build chart links so a reader can verify a reported number. Example: 'kainsuite' from app.amplitude.com/analytics/kainsuite/... See EVIDENCE.md.")
     revenue: Optional[ProjectRevenueConfig] = None
-    outcomes: list[ProjectOutcome] = Field(default_factory=list, description="Success/failure events to break down by entity. See /outcome-breakdown.")
+    outcomes: list[ProjectOutcome] = Field(default_factory=list, description="Success/failure events to break down by entity. See /astra-mobile-outcome-breakdown.")
 
 
 class ProjectBigQueryContext(BaseModel):
@@ -398,7 +398,7 @@ class ProjectMonetization(BaseModel):
     # FALLBACK ONLY. These are static snapshots of numbers that move every month.
     # When `analytics.amplitude.revenue` is configured, skills measure ARPPU,
     # churn and trial-to-paid at read time and ignore these. They exist for apps
-    # with no data yet (/lean-business-case on a pre-launch idea) and for when a
+    # with no data yet (/astra-mobile-lean-business-case on a pre-launch idea) and for when a
     # query fails. Anything written here should carry the month it was measured.
     arppu_monthly: Optional[str] = Field(default=None, description="FALLBACK. Average revenue per PAYING user per month. Only used when revenue cannot be measured. Stamp the period. Example: '$19.81 (Jul 2026, gross)'")
     arpu_monthly: Optional[str] = Field(default=None, description="FALLBACK. Average revenue per user per month across all active users. Stamp the period. Example: '$0.41 (Jul 2026)'")
@@ -413,8 +413,8 @@ class ProjectTechStack(BaseModel):
     analytics: Optional[str] = Field(default=None, description="Amplitude | Mixpanel | GA4 + BigQuery")
     crash_reporting: Optional[str] = Field(default=None, description="Crashlytics | Sentry")
     aso_tool: Optional[str] = Field(default=None, description="AppTweak | Sensor Tower | AppFollow")
-    messaging_spec: Optional[str] = Field(default=None, description="Link to where campaigns are actually defined — a sheet, a Notion page, a ticket. This is the third source /campaign-audit needs: the playbook says what should exist and analytics says what fired, but only the spec says what was configured. Without it the audit infers intent from campaign names, which is how a trial-end reminder got audited as a billing-recovery campaign.")
-    messaging: Optional[str] = Field(default=None, description="Where lifecycle campaigns are actually built and sent — Braze | CleverTap | OneSignal | Iterable | Firebase Messaging | none. /campaign-audit needs this to say where to verify a campaign it cannot see in analytics; without it the tool gets guessed, and a guessed vendor sends the PM to a product they may not own.")
+    messaging_spec: Optional[str] = Field(default=None, description="Link to where campaigns are actually defined — a sheet, a Notion page, a ticket. This is the third source /astra-mobile-campaign-audit needs: the playbook says what should exist and analytics says what fired, but only the spec says what was configured. Without it the audit infers intent from campaign names, which is how a trial-end reminder got audited as a billing-recovery campaign.")
+    messaging: Optional[str] = Field(default=None, description="Where lifecycle campaigns are actually built and sent — Braze | CleverTap | OneSignal | Iterable | Firebase Messaging | none. /astra-mobile-campaign-audit needs this to say where to verify a campaign it cannot see in analytics; without it the tool gets guessed, and a guessed vendor sends the PM to a product they may not own.")
     ci_cd: Optional[str] = Field(default=None, description="GitHub Actions | Bitrise | Fastlane")
 
 
@@ -433,7 +433,7 @@ class FlowScreen(BaseModel):
     name: str = Field(description="Screen display name. Example: 'Welcome'")
     node_id: str = Field(description="Figma nodeId. Example: '42:157'")
     summary: str = Field(default="", description="1-2 sentence what this screen does / shows")
-    user_actions: list[str] = Field(default_factory=list, description="Tap/swipe/view actions on this screen. Used by /data-taxonomy to derive events.")
+    user_actions: list[str] = Field(default_factory=list, description="Tap/swipe/view actions on this screen. Used by /astra-mobile-data-taxonomy to derive events.")
 
 
 class KeyEventPart(BaseModel):
@@ -446,7 +446,7 @@ class KeyEventPart(BaseModel):
 class ProjectFlow(BaseModel):
     page: str = Field(description="Figma page/frame name. Example: 'Onboarding'")
     node_id: str = Field(description="Figma nodeId. Example: '42:156'")
-    # Same vocabulary as TaxonomyEvent.category, because /data-taxonomy Mode B reads
+    # Same vocabulary as TaxonomyEvent.category, because /astra-mobile-data-taxonomy Mode B reads
     # flows[] straight in as its checklist. Manifests written before 2026-08-27 hold
     # ALL-CAPS values; map them rather than rewriting, and note that MONETIZATION is
     # one-to-many — a paywall screen is 'Paywall', a manage-subscription screen is
@@ -456,7 +456,7 @@ class ProjectFlow(BaseModel):
     is_key_event: bool = Field(default=False, description="True if this flow contains the app's Key Event")
     key_event: list[KeyEventPart] = Field(default_factory=list, description="What to query for the Key Event, verified against get_events. A list because the behaviour is often reachable by more than one path: on one app a completed setup and an auto-discovered in-network connection are both 'connected a printer', and counting only the first undercounted it 4.4x. More than one entry means the union. Empty while the flag above is true means the Key Event is named but unqueryable — the render says so, loudly.")
     notes: str = Field(default="", description="Free-form notes from PM")
-    screens: list[FlowScreen] = Field(default_factory=list, description="Cached screen summaries — populated by /project-init to skip Figma fetches in downstream skills")
+    screens: list[FlowScreen] = Field(default_factory=list, description="Cached screen summaries — populated by /astra-mobile-project-init to skip Figma fetches in downstream skills")
     screens_cached_at: Optional[str] = Field(default=None, description="ISO date of last get_design_context fetch for this flow")
 
     @field_validator("status")

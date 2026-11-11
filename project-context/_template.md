@@ -132,7 +132,7 @@ comm_preferences:
 # Questions the current instrumentation cannot answer. Skills append here when
 # an analysis is blocked, instead of reporting the gap in prose where it dies
 # with the report. `hit_count` is the priority — a gap that stops one report is
-# a nuisance, one that stops six is a roadmap item. Read by /data-taxonomy.
+# a nuisance, one that stops six is a roadmap item. Read by /astra-mobile-data-taxonomy.
 blocked_analyses:
   - missing: "an event recording that a print job succeeded — Print Started is intent-only"
     question: "what share of print attempts work, and whether failures drive churn"
@@ -143,9 +143,9 @@ blocked_analyses:
     notes: "Needs a Print Completed / Print Failed pair with an error code."
 
 flows:
-  # Flows with nested `screens` cache — populated by /project-init Step 5b.
-  # Skills (/data-taxonomy, /user-persona, /feature-health-check) read this
-  # cache to skip get_design_context calls. Re-fetch via /project-init refresh.
+  # Flows with nested `screens` cache — populated by /astra-mobile-project-init Step 5b.
+  # Skills (/astra-mobile-data-taxonomy, /astra-mobile-user-persona, /astra-mobile-feature-health-check) read this
+  # cache to skip get_design_context calls. Re-fetch via /astra-mobile-project-init refresh.
   - page: Onboarding
     node_id: "42:156"
     category: ONBOARDING
@@ -192,7 +192,7 @@ flows:
 
 ## Notes
 
-Free-form PM notes go here. Preserved across `/project-init refresh` runs.
+Free-form PM notes go here. Preserved across `/astra-mobile-project-init refresh` runs.
 
 Examples of what belongs in Notes (not in frontmatter):
 - Aha moment definition and rationale

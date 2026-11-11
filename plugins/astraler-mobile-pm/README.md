@@ -11,10 +11,13 @@ Anthropic `product-management` plugin alongside this one**, because the duplicat
 
 ## Installation
 
+```bash
+claude plugin marketplace add thientranhung/astraler-mobile-pm-plugin   # once per machine
+cd ~/work/<app> && claude plugin install astraler-mobile-pm@astraler-pm --scope local
 ```
-/plugin marketplace add <git URL or local path of the repo>
-/plugin install astraler-mobile-pm@astraler-pm
-```
+
+Install it per mobile project folder (`--scope local` or `--scope project`), not for the whole
+machine. Every command is prefixed `/astra-mobile-` so it never collides with other plugins.
 
 The plugin brings its own MCP server (`astraler-pm-server/`, started with `uv`) for project context,
 calculations, App Store Connect and GA4, plus the `astraler-pm-kb` knowledge base. Only `uv` needs
@@ -26,54 +29,54 @@ to be installed. The repo root `README.md` has the full steps.
 
 | Command | What it does |
 |---|---|
-| `/opportunity-map` | Stage 1: market research → validated opportunity map, demand signals, competitor gaps, iOS vs Android delta |
-| `/triage-brief` | Stage 2: 10-minute assessment of a new idea — problem hypothesis, target user, monetization thought |
-| `/growth-strategy-canvas` | Stages 3–5: full Product Strategy Map — audience, jobs, value prop, differentiation, channel, monetization |
-| `/lean-business-case` | Stage 4 gate: 1-page investment memo proving ARR potential before development starts |
-| `/user-persona` | Stage 6: structured personas to feed UX flows and wireframes |
-| `/write-bet` | Quarterly bet candidate in the Bets and Roadmapping v2 format — SMART header, expected impact, confidence and why, effort for PM / Designer / Developer, ICE, one owner. Also reviews a bet, and prepares one for the End-of-Quarter Bet Review |
-| `/write-experiment` | Experiment page in the CPO's Experiments Template — hypothesis, targeting, allocation, duration, variants, expected impact — reviewed against the template's own prompts, then optionally set up in Amplitude Experiment, one experiment per platform, left disabled |
-| `/write-prd` | PRD in the team template — Context, Scope with REQ-IDs, Technical Scope, Non-goals, Experience, Launch plan, Instrumentation, Decision log. Also reviews a PRD against the quality bar |
+| `/astra-mobile-opportunity-map` | Stage 1: market research → validated opportunity map, demand signals, competitor gaps, iOS vs Android delta |
+| `/astra-mobile-triage-brief` | Stage 2: 10-minute assessment of a new idea — problem hypothesis, target user, monetization thought |
+| `/astra-mobile-growth-strategy-canvas` | Stages 3–5: full Product Strategy Map — audience, jobs, value prop, differentiation, channel, monetization |
+| `/astra-mobile-lean-business-case` | Stage 4 gate: 1-page investment memo proving ARR potential before development starts |
+| `/astra-mobile-user-persona` | Stage 6: structured personas to feed UX flows and wireframes |
+| `/astra-mobile-write-bet` | Quarterly bet candidate in the Bets and Roadmapping v2 format — SMART header, expected impact, confidence and why, effort for PM / Designer / Developer, ICE, one owner. Also reviews a bet, and prepares one for the End-of-Quarter Bet Review |
+| `/astra-mobile-write-experiment` | Experiment page in the CPO's Experiments Template — hypothesis, targeting, allocation, duration, variants, expected impact — reviewed against the template's own prompts, then optionally set up in Amplitude Experiment, one experiment per platform, left disabled |
+| `/astra-mobile-write-prd` | PRD in the team template — Context, Scope with REQ-IDs, Technical Scope, Non-goals, Experience, Launch plan, Instrumentation, Decision log. Also reviews a PRD against the quality bar |
 
 ### Core PM (5 + 1 command)
 
 | Command | What it does |
 |---|---|
-| `/roadmap-update` | Update, create or reprioritize the roadmap — RICE, ICE, MoSCoW, Now/Next/Later |
-| `/stakeholder-update` | Stakeholder update by audience and cadence |
-| `/synthesize-research` | Turn interviews, surveys and tickets into structured insights |
-| `/competitive-brief` | Competitive analysis brief for a competitor or feature area |
-| `/metrics-review` | Scorecard against baselines and targets |
-| `/brainstorm` | The one command, not a skill: a sharp thinking partner with no fixed output |
+| `/astra-mobile-roadmap-update` | Update, create or reprioritize the roadmap — RICE, ICE, MoSCoW, Now/Next/Later |
+| `/astra-mobile-stakeholder-update` | Stakeholder update by audience and cadence |
+| `/astra-mobile-synthesize-research` | Turn interviews, surveys and tickets into structured insights |
+| `/astra-mobile-competitive-brief` | Competitive analysis brief for a competitor or feature area |
+| `/astra-mobile-metrics-review` | Scorecard against baselines and targets |
+| `/astra-mobile-brainstorm` | The one command, not a skill: a sharp thinking partner with no fixed output |
 
 ### Mobile operations (5) — wrap MCP computation tools
 
-`/ab-test-analysis` · `/app-review-analysis` · `/aso-keywords` · `/sprint-planning` ·
-`/release-notes`
+`/astra-mobile-ab-test-analysis` · `/astra-mobile-app-review-analysis` · `/astra-mobile-aso-keywords` · `/astra-mobile-sprint-planning` ·
+`/astra-mobile-release-notes`
 
 ### Frameworks (4) — from the team knowledge base
 
-`/feature-health-check` (TARS) · `/retention-deep-dive` (XAY) · `/activation-audit`
-(Setup/Aha/Habit) · `/idea-evaluation` (8-step pipeline)
+`/astra-mobile-feature-health-check` (TARS) · `/astra-mobile-retention-deep-dive` (XAY) · `/astra-mobile-activation-audit`
+(Setup/Aha/Habit) · `/astra-mobile-idea-evaluation` (8-step pipeline)
 
 ### Growth diagnostics (4)
 
-`/diagnose-acquisition` · `/diagnose-monetization` · `/build-metric-tree` · `/campaign-audit`
+`/astra-mobile-diagnose-acquisition` · `/astra-mobile-diagnose-monetization` · `/astra-mobile-build-metric-tree` · `/astra-mobile-campaign-audit`
 
 ### Risk (1)
 
-`/pre-mortem` — assume it failed, convert each cause into a tripwire with a metric, threshold and
+`/astra-mobile-pre-mortem` — assume it failed, convert each cause into a tripwire with a metric, threshold and
 owner
 
 ### Playbooks (5) — operationalized team processes
 
-`/metric-investigation` · `/first-product-analysis` · `/experiment-analysis` · `/data-taxonomy` ·
-`/outcome-breakdown`
+`/astra-mobile-metric-investigation` · `/astra-mobile-first-product-analysis` · `/astra-mobile-experiment-analysis` · `/astra-mobile-data-taxonomy` ·
+`/astra-mobile-outcome-breakdown`
 
 ### Reporting & setup (5)
 
-`/weekly-report` · `/knowledge-search` · `/project-init` · `/audit-skills` ·
-`/sync-standards` (pull a team document from Confluence into `standards/`)
+`/astra-mobile-weekly-report` · `/astra-mobile-knowledge-search` · `/astra-mobile-project-init` · `/astra-mobile-audit-skills` ·
+`/astra-mobile-sync-standards` (pull a team document from Confluence into `standards/`)
 
 ## Shared rules every skill links to
 
@@ -83,21 +86,21 @@ owner
 | [EVIDENCE.md](EVIDENCE.md) | Every measured number carries a link to the query that produced it; every other number is labelled an assumption |
 | [MEASURING-REVENUE.md](MEASURING-REVENUE.md) | The one definition of ARPPU, ARPU, churn and trial-to-paid, so skills that price conclusions off them agree |
 | [standards/README.md](standards/README.md) | Which template or rubric a document follows, how its status is reported, and how it is filed into the app's Confluence space |
-| [CHALLENGE.md](CHALLENGE.md) | Ask before drafting, attack the draft afterwards, and never let the PM accept a first run unexamined — the discipline `/write-bet` and `/write-prd` run on |
+| [CHALLENGE.md](CHALLENGE.md) | Ask before drafting, attack the draft afterwards, and never let the PM accept a first run unexamined — the discipline `/astra-mobile-write-bet` and `/astra-mobile-write-prd` run on |
 
 ## App context comes from the manifest, not from re-asking
 
-`/project-init` writes one manifest per app (Figma files and flows, Amplitude / BigQuery / GA4
+`/astra-mobile-project-init` writes one manifest per app (Figma files and flows, Amplitude / BigQuery / GA4
 IDs, team, OKRs, metric targets, monetization), and `.claude/astraler-pm.json` in the working
 folder to mark it as the active app. A `SessionStart` hook loads the PM rules and that app at the
 start of each session. Every other skill reads the manifest with `get_project_context` instead
-of asking the PM again. Run `/project-init` once per app, and re-run it with `refresh` when Figma
+of asking the PM again. Run `/astra-mobile-project-init` once per app, and re-run it with `refresh` when Figma
 or the analytics setup changes.
 
 ## Example: writing a bet, then its PRD
 
 ```
-You: /write-bet leaderboard for myDMV
+You: /astra-mobile-write-bet leaderboard for myDMV
 
 Claude: [reads the manifest and the analytics, then asks the six questions that decide
          the bet — which metric, by how much, why you believe it, what it costs,
@@ -107,7 +110,7 @@ Claude: [drafts the bet: SMART header, impact model with its arithmetic shown,
 Claude: [then argues with its own draft: what has to be true, the cheaper test that
          would raise confidence first, what the retro would blame if it misses]
 
-You: /write-prd streak freeze          # once the bet is selected and close enough to build
+You: /astra-mobile-write-prd streak freeze          # once the bet is selected and close enough to build
 
 Claude: [interviews, grounds the baseline in Amplitude, checks the existing event
          taxonomy, drafts the PRD in the team skeleton]

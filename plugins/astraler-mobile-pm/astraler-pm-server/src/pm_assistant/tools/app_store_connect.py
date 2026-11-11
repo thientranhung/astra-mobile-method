@@ -514,7 +514,7 @@ def register_app_store_connect_tools(mcp: FastMCP) -> None:
     def fetch_app_store_review_summaries(app_id: str, platform: str = "IOS", territory: str = "") -> str:
         """Apple's own written summary of an app's customer reviews, from App Store Connect.
 
-        Apple generates these; they are a starting point for `/app-review-analysis`, not a substitute for
+        Apple generates these; they are a starting point for `/astra-mobile-app-review-analysis`, not a substitute for
         reading the reviews. Needs the same key as `fetch_app_store_reviews`.
         Returns JSON: {app_id, filters, count, summaries: [{created, locale, platform, territory, text}], note}.
 

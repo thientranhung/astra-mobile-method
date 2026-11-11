@@ -45,5 +45,5 @@ entry has `subfolders`, which key applies.
 
 ## Adding or updating a standard
 
-Run `/astraler-mobile-pm:sync-standards <type> <Confluence page URL>`. It reads that one page, shows
+Run `/astraler-mobile-pm:astra-mobile-sync-standards <type> <Confluence page URL>`. It reads that one page, shows
 the diff against the current snapshot, and writes only after the PM approves.

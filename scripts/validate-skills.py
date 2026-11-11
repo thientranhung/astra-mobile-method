@@ -102,9 +102,9 @@ EXTERNAL_COMMANDS = {
 }
 
 NEEDS_PROJECT_CONTEXT = {
-    "ab-test-analysis", "activation-audit", "experiment-analysis",
-    "feature-health-check", "first-product-analysis", "metric-investigation",
-    "metrics-review", "retention-deep-dive", "weekly-report",
+    "astra-mobile-ab-test-analysis", "astra-mobile-activation-audit", "astra-mobile-experiment-analysis",
+    "astra-mobile-feature-health-check", "astra-mobile-first-product-analysis", "astra-mobile-metric-investigation",
+    "astra-mobile-metrics-review", "astra-mobile-retention-deep-dive", "astra-mobile-weekly-report",
 }
 
 # ProjectContext manifest shape, mirrored from astraler-pm-server/src/pm_assistant/models/schemas.py. A skill that reads a field the manifest doesn't have gets
@@ -361,7 +361,7 @@ def main(quiet: bool = False) -> int:
             warnings.append(f"{rel}: pulls app analytics but never calls `get_project_context`")
 
         # 5b. the inverse: a mode implemented in the Workflow must be reachable
-        # from Usage. /data-taxonomy grew a fourth mode whose only trace above
+        # from Usage. /astra-mobile-data-taxonomy grew a fourth mode whose only trace above
         # the Workflow was the word "audit", which already meant a different
         # mode — so the new one existed and no PM could ask for it.
         #
@@ -390,7 +390,7 @@ def main(quiet: bool = False) -> int:
                         f"name {want} — a PM cannot ask for a mode they cannot see")
 
         # 5. a mode advertised in Usage must have a procedure behind it.
-        # /project-init documented a `fill` mode for four versions with no step
+        # /astra-mobile-project-init documented a `fill` mode for four versions with no step
         # implementing it: the model improvised each run, and one of those runs
         # asked the PM for values and then never called save_project_context.
         # Nothing errored — the manifest simply didn't change. A prose mention

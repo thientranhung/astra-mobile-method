@@ -17,7 +17,7 @@ cp ~/Downloads/ga4-sa.json ~/.config/gcloud/application_default_credentials.json
 chmod 600 ~/.config/gcloud/application_default_credentials.json
 ```
 
-### 3. Restart Claude Desktop → chạy `/weekly-report`. Xong.
+### 3. Restart Claude Desktop → chạy `/astra-mobile-weekly-report`. Xong.
 
 ---
 
