@@ -1,4 +1,4 @@
-// astraler-pm-kb: the team's PM knowledge base. Hybrid search (D1 FTS5 BM25 + Vectorize bge-m3, RRF)
+// astraler KB Worker (one codebase, one deployment per knowledge base; PM is the first). Serves the team's knowledge base. Hybrid search (D1 FTS5 BM25 + Vectorize bge-m3, RRF)
 // over document sections, served as REST and as an MCP server.
 // Structure follows the astraler-news Worker; bindings, key and data are separate.
 import { Hono } from 'hono';
@@ -11,11 +11,12 @@ export interface Env {
   VECTORS: VectorizeIndex;
   AI: Ai;
   API_KEY?: string;
+  /** Public origin of this KB instance, e.g. https://pm.kb.astraler.com. Set per instance in kb/instances/<kb>.jsonc. */
+  BASE_URL: string;
   OAUTH_KV: KVNamespace;
   OAUTH_PROVIDER: OAuthHelpers;
 }
 
-const BASE_URL = 'https://astraler-pm-kb.thien-tranhung.workers.dev';
 const MODEL = '@cf/baai/bge-m3';
 const EMBED_BATCH = 25;
 const app = new Hono<{ Bindings: Env }>();
@@ -191,7 +192,7 @@ async function signImage(env: Env, id: string, exp: number): Promise<string> {
 }
 async function imageLink(env: Env, id: string, ttlSec = 3600): Promise<string> {
   const exp = Math.floor(Date.now() / 1000) + ttlSec;
-  return `${BASE_URL}/img/${id}?exp=${exp}&sig=${await signImage(env, id, exp)}`;
+  return `${env.BASE_URL}/img/${id}?exp=${exp}&sig=${await signImage(env, id, exp)}`;
 }
 
 app.post('/ingest-image', async (c) => {
@@ -498,7 +499,8 @@ async function authorize(req: Request, env: Env): Promise<Response> {
   }
 }
 
-const provider = new OAuthProvider<Env>({
+// Built on first request because the public origin comes from the instance's env, not from code.
+const makeProvider = (baseUrl: string) => new OAuthProvider<Env>({
   apiRoute: '/mcp',
   apiHandler: { fetch: (req: Request, env: Env) => mcpRequest(env, req) },
   defaultHandler: {
@@ -511,8 +513,9 @@ const provider = new OAuthProvider<Env>({
   clientIdMetadataDocumentEnabled: true,
   scopesSupported: ['mcp:read'],
   requiredScopes: ['mcp:read'],
-  resourceMetadata: { resource: `${BASE_URL}/mcp`, authorization_servers: [BASE_URL] },
+  resourceMetadata: { resource: `${baseUrl}/mcp`, authorization_servers: [baseUrl] },
 });
+let provider: ReturnType<typeof makeProvider> | undefined;
 
 // Bearer API key works on /mcp directly (Claude Code, scripts); everything else goes through the OAuth provider.
 export default {
@@ -523,6 +526,7 @@ export default {
       const tok = h.startsWith('Bearer ') ? h.slice(7) : '';
       if (env.API_KEY && tok && (await safeEqual(tok, env.API_KEY))) return mcpRequest(env, req);
     }
+    provider ??= makeProvider(env.BASE_URL);
     return provider.fetch(req, env, ctx);
   },
 };

@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
-const BASE = process.env.KB_URL ?? 'https://astraler-pm-kb.thien-tranhung.workers.dev';
+const BASE = process.env.KB_URL ?? 'https://pm.kb.astraler.com';
 const here = dirname(fileURLToPath(import.meta.url));
 const modeArg = opt('--mode', 'all');
 const MODES = modeArg === 'all' ? ['hybrid', 'semantic', 'keyword'] : [modeArg];

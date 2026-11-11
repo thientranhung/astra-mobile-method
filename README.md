@@ -1,6 +1,6 @@
 # astraler-pm-kb: kho kiến thức PM trên Cloudflare
 
-Worker: `https://astraler-pm-kb.thien-tranhung.workers.dev` (account Thien.tranhung, `6c1e5df4…`).
+Worker: `https://pm.kb.astraler.com`, trên account công ty (`Minhuyendo@gmail.com's Account`, `0f7fa74a…`).
 MCP: `…/mcp`. Key nằm ở Keychain, service `astraler-pm-kb-api-key`.
 Thiết kế và quyết định: [docs/DESIGN.md § 9](../docs/DESIGN.md).
 
@@ -45,14 +45,39 @@ rồi chạy lại.
 
 `get_section` của một mục ảnh trả cả ảnh gốc (để model nhìn) lẫn một link xem ảnh có hạn 1 giờ.
 
+## Cấu trúc nhiều KB
+
+Một codebase (`worker/`), mỗi KB một file `instances/<kb>.jsonc` và một bộ tài nguyên riêng:
+Worker, D1, R2 và KV đặt tên `astraler-<kb>-kb`, Vectorize `astraler-<kb>-kb-bge-m3`, domain
+`<kb>.kb.astraler.com`. Địa chỉ công khai của instance lấy từ `vars.BASE_URL` trong file đó,
+không nằm trong code. Hiện có: `pm`.
+
 ## Sửa Worker
 
 ```bash
 cd kb/worker
 npx vitest run && npx tsc
-CLOUDFLARE_ACCOUNT_ID=6c1e5df447e1aad46009468a8f9a100c npx wrangler d1 migrations apply astraler-pm-kb --remote
-CLOUDFLARE_ACCOUNT_ID=6c1e5df447e1aad46009468a8f9a100c npx wrangler deploy
+npx wrangler d1 migrations apply astraler-pm-kb --remote -c ../instances/pm.jsonc
+npm run deploy:pm
 ```
 
-Luôn đặt `CLOUDFLARE_ACCOUNT_ID`, vì wrangler login trên máy này truy cập 12 account.
-`wrangler.jsonc` cũng đã ghim `account_id`.
+Luôn truyền `-c ../instances/<kb>.jsonc`. `account_id` ghim trong file đó **đè lên** biến môi trường
+`CLOUDFLARE_ACCOUNT_ID`, và wrangler login trên máy này truy cập nhiều account. Chạy wrangler từ
+thư mục có config sẽ lặng lẽ đi vào account trong config, đã từng liệt kê nhầm sang account cá nhân.
+
+Key: `API_KEY` là secret của Worker (`wrangler secret put API_KEY -c ../instances/pm.jsonc`).
+Bản sao nằm ở Keychain, service `astraler-pm-kb-api-key`; hai nơi phải cùng một giá trị. Đừng dùng
+`security … -U` khi đã có mục cũ khác tên tài khoản: nó tạo mục thứ hai và `find-generic-password`
+trả mục cũ.
+
+## Thêm một KB mới (ví dụ Spark)
+
+1. Copy `instances/pm.jsonc` thành `instances/spark.jsonc`, đổi mọi `pm` thành `spark`: `name`,
+   `database_name`, `bucket_name`, `index_name`, `routes`, `BASE_URL`. Bỏ trống `id` / `database_id`.
+2. Tạo tài nguyên trên account công ty: `wrangler d1 create`, `vectorize create --dimensions=1024
+   --metric=cosine`, `kv namespace create`, `r2 bucket create`; điền ID vào file instance.
+3. Thêm script `deploy:spark` vào `worker/package.json`, chạy migration rồi `npm run deploy:spark`.
+4. Đặt `API_KEY` riêng cho KB đó và lưu Keychain service `astraler-spark-kb-api-key`.
+5. Domain hai cấp (`spark.kb.astraler.com`) cần vài phút để cấp chứng chỉ; trong lúc đó TLS báo
+   `handshake failure` hoặc 500, chờ rồi thử lại.
+6. Nạp tài liệu bằng script sync riêng của KB đó (`sync.mjs` hiện chỉ dành cho KB PM).
