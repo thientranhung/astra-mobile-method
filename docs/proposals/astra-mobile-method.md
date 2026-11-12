@@ -144,9 +144,22 @@ flowchart TD
 
 ## Đã làm đêm 2026-11-13 (anh duyệt "e làm đi")
 
-Chỉ những việc làm lại được: repo mới, gộp, đổi tên trong code, lệnh dẫn đường, sửa theo audit,
-staging Lumo tạo lại. Không đụng: kho kiến thức PM đang chạy thật, Spark, ba repo cũ.
-Chưa làm được: bản đo gốc trên Lumo (cần anh đăng nhập `/mcp` bằng key).
+Repo mới `thientranhung/astra-mobile-method` (riêng tư), thư mục `~/Documents/5.GITHUB/astra-mobile-method`,
+đã thêm vào Orca. Bản 3.0.0-alpha.1, chưa gắn tag phát hành.
+
+| Bước | Trạng thái |
+|---|---|
+| 1. Gộp repo (clone + `git subtree add` hai repo kia, giữ lịch sử), đổi tên plugin, một marketplace `astra-mobile` | xong |
+| 2. kb → knowledge trong code; `kb/` cũ (Spark) vẫn đọc được; token Keychain tên cũ vẫn dùng được; validator chặn tên cũ | xong, 15 test |
+| 3. Staging Lumo tạo lại: `astra-lumo-knowledge-staging` (D1, KV, R2, Vectorize mới; key mới trong Keychain); đẩy thử 8 tài liệu, tìm được; staging cũ đã xoá (bucket R2 cũ tự rỗng sau 1 ngày, rồi xoá) | xong |
+| 3b. Kho kiến thức PM đang chạy thật | **chưa đụng**; tên MCP đã là `astra-mobile-knowledge`, vẫn trỏ `pm.kb.astraler.com` |
+| 4. `/astra-mobile-help`, `setup/help.md`, `stages.json` (tài liệu, cổng ra, câu hỏi mẫu đã thử, on-ramps, anytime), hook, cổng kho PM ở init, init kết thúc bằng guide; validator: mọi skill có chỗ trong bản đồ | xong; thử không tương tác: "tôi là PM mới…" gọi đúng guide |
+| 5. Tài liệu giai đoạn có `status` (7 skill), sửa route experiment, luật ngôn ngữ weekly-report | xong |
+| 6. Phỏng vấn chung (`CHALLENGE.md` § 1, 10 skill trỏ về), `/astra-mobile-retro`, tra cứu gộp hai kho | xong |
+| 7. Gọn skill: cắt ~650 dòng chép từ plugin Anthropic, khối analytics lặp 10 lần, tách `data-taxonomy` và `project-init` (~150 dòng), test trigger, mỗi skill một bước kế | **chưa**: để sau khi Lumo chạy qua phần A và B |
+
+Chưa làm được: bản đo trên Lumo (cần anh đăng nhập `/mcp` bằng key). Kịch bản mới:
+`~/Documents/2.DEV/kb-sandbox/lumo/KICH-BAN-TEST.md`.
 
 ## Cần anh quyết
 
