@@ -564,7 +564,9 @@ class Remote:
         req = urllib.request.Request(f"{self.base}{path}", method=method,
                                      data=json.dumps(body).encode() if body is not None else None,
                                      headers={"Authorization": f"Bearer {self.token}",
-                                              "Content-Type": "application/json"})
+                                              "Content-Type": "application/json",
+                                              # Cloudflare refuses urllib's default "Python-urllib/x" (error 1010).
+                                              "User-Agent": "astraler-kb.py/1"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read() or b"null")
