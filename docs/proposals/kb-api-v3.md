@@ -73,7 +73,7 @@ Migration project/members, route `/p/:slug/*`, `list_projects`, tham số `proje
 
 ## Kiểm thử: dự án giả Lumo
 
-Instance thử: staging hiện có (`astraler-pm-kb-staging`) dùng làm KB dự án Lumo (`KB_KIND = "project"`).
+Instance thử: `astraler-lumo-kb-staging` (`KB_KIND = "project"`), xem mục "Hiện thực và kiểm thử".
 
 1. Đẩy Lumo, đẩy lại: 0 tài liệu gửi đi.
 2. Hỏi "dùng thử mấy ngày?": thấy cả 7 và 3 ngày, có cảnh báo mâu thuẫn.
