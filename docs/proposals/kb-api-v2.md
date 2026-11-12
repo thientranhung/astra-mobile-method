@@ -110,3 +110,21 @@ Ví dụ: `{"error":"project_required","message":"You are in 2 projects; pass pr
 ## Ngoài phạm vi bước 2
 
 Slack, bộ đọc Confluence cho KB công ty, chuyển tài liệu Spark lên.
+
+## Ghi chú hiện thực (phiên KB, 2026-11-12)
+
+Chấp nhận các điểm sau từ bản hiện thực (repo KB, nhánh `step2-kb-api-v2`):
+
+1. `GET /p/:slug/docs` trả mảng trần `[{path, file_hash, kind, maturity, read?}]`; `read` là 0/1 ở đây, true/false trong kết quả search.
+2. Chỉ nhận `.md`; tệp khác bị 400. Frontmatter được cắt trước khi chia mục. `kind`, `maturity`, `file_hash` bắt buộc.
+3. Cùng hash mà đổi `kind`/`maturity`/`read`: `skipped` + `metadata_updated: true`, không embed lại.
+4. `search_knowledge` luôn trả JSON. Mỗi tầng tối đa `k` kết quả, dự án trước rồi công ty, không trộn điểm. Thêm `section_kind` (`text` | `image`).
+5. Không cần `COOKIE_ENCRYPTION_KEY`. Secret Access: 5 biến `ACCESS_*`; redirect `<BASE_URL>/callback`.
+6. Không có dự án và không nêu `project`: search trả KB công ty, không lỗi. `ask_pm`, `list_projects`, `scope=project` khi đó trả `not_member` (không kèm trường `project`) hoặc `not_signed_in`.
+7. `get_section`/`get_document` không nêu `project`: id hay đường dẫn ngoài quyền thì "not found". Nêu `project` mà không có quyền thì `not_member`.
+8. `ingest_log` có cột `project`.
+9. Warning: mọi tài liệu `kind = warning` đều là issue đang mở (kb.py chỉ gửi dòng `open`).
+
+Chưa kiểm được trên máy, chỉ kiểm được trên staging: Vectorize, Workers AI, luồng chuyển hướng của Access, và bất biến 4 ở quy mô thật (vector dự án không chiếm chỗ top-K của search công ty).
+
+Đã thử từ phía PM trên server cục bộ: đẩy Lumo 6 tài liệu, đẩy lại 0, `/docs` công ty không thấy `p/…`.
