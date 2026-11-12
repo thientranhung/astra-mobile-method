@@ -26,6 +26,10 @@ status_map:
   chốt: final
   superseded: superseded
   archived: superseded
+  identified: draft          # the CPO's PRD pipeline (PRD Guideline and Template, Readiness gate)
+  drafting: draft
+  ready for dev: final
+  handed off: final
 
 never_ingest:                # described in words; the keeper refuses these even if a source folder holds them
   - build output
