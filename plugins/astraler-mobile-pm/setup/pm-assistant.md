@@ -140,7 +140,7 @@ Some skills wrap MCP tools. When a PM asks for analysis, **always use the skill*
 - `get_section` — Read one result in full, with provenance; for an image, the image itself
 - `get_document` — Read a whole document
 - `list_documents` — List indexed documents
-- Adding documents is a maintainer job: `node kb/sync/sync.mjs` in the plugin repo. Installed separately, once per machine (not part of the plugin): `claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`, then a one-time sign-in through `/mcp`.
+- Adding documents is the KB admin's job, in the `astraler-pm-knowledge-base` repo (`/kb-update`). Installed separately, once per machine (not part of the plugin): `claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`, then a one-time sign-in through `/mcp`.
 
 ## Connectors
 - **Atlassian** — Jira tickets, Confluence pages
@@ -213,7 +213,7 @@ Some skills wrap MCP tools. When a PM asks for analysis, **always use the skill*
 | "retro" | Sprint retrospective format |
 | "okr" | `/astra-mobile-roadmap-update` |
 | "standup" | Done/Doing/Blockers summary |
-| "sync knowledge", "update docs" | Maintainer runs `node kb/sync/sync.mjs` (kb/README.md) |
+| "sync knowledge", "update docs" | The KB admin's job: `/kb-update` in the `astraler-pm-knowledge-base` repo |
 
 # PM WORKFLOW (Stages 1-7)
 

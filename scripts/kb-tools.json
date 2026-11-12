@@ -1,0 +1,9 @@
+{
+  "source": "astraler-pm-knowledge-base/worker/src/index.ts",
+  "tools": [
+    "search_knowledge",
+    "get_section",
+    "get_document",
+    "list_documents"
+  ]
+}

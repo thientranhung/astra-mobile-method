@@ -22,17 +22,18 @@ Everything ships from **this one repo** (decided 2026-11-11; there is no second 
   without its Chroma/Docling knowledge base. `.mcp.json` starts it with `uv run --project
   ${CLAUDE_PLUGIN_ROOT}/astraler-pm-server`; the venv lives in `~/.claude-astraler-pm/_runtime/venv`.
   The inner package keeps the name `pm_assistant` so upstream fixes can still be ported by hand.
-- **`kb/`:** the `astraler-pm-kb` knowledge base Worker on Cloudflare, with its sync, image and eval
-  scripts. See `kb/README.md`.
+- **The company KB is not here.** `astraler-pm-kb` (content, Worker, sync, eval) lives in its own
+  repo, `../astraler-pm-knowledge-base`, run by the KB admin. This repo only reads it over MCP, and
+  `scripts/kb-tools.json` is the contract the validator checks tool names against.
 - **Project KB (authoring half):** `plugins/astraler-mobile-pm/kb-template/` (the master `kb/`
   template, and `scripts/kb.py`, the one place section hashes are computed), the
   `/astra-mobile-project-kb` skill and the `agents/astra-mobile-kb-keeper.md` agent. A project's `kb/`
   lives in that project's git repo. Design: `docs/proposals/kb-3-tang.md`,
   `kb-master-template.md`, `actor-va-thu-muc.md`. Test the script:
   `uv run --with pytest --with pyyaml pytest -q plugins/astraler-mobile-pm/kb-template/tests`.
-- **`plugins/astraler-mobile-team/`:** the thin read-only plugin for developers, designers, backend
-  and QA (the KB's remote MCP plus `/astra-mobile-ask`). Not for rollout until the Worker has project
-  compartments and Google sign-in (build step 2).
+- **The team plugin is not here either.** `astraler-mobile-team` (read-only KB access for
+  developers, designers, backend and QA) lives in `../astraler-mobile-team`.
+- Three-repo split: `docs/proposals/refactor-3-repo.md` (2026-11-12).
 
 ## Upstream (Hùng Hoàng's repos): port updates by hand
 
@@ -40,11 +41,11 @@ This repo forked two GitLab repos. They are not dependencies; changes are ported
 
 | Upstream | Feeds | Baseline we forked from |
 |---|---|---|
-| `gitlab.com/hunghoang/pm-assistant-mcp` | `astraler-pm-server/` (tools); `kb/` (docs in `src/pm_assistant/bundled_data/raw`) | `76c074e` (v1.38.2) |
+| `gitlab.com/hunghoang/pm-assistant-mcp` | `astraler-pm-server/` (tools). Its knowledge docs feed the KB repo, not this one | `76c074e` (v1.38.2) |
 | `gitlab.com/hunghoang/mobile-pm-toolkit` | skills, `standards/`, `setup/pm-assistant.md`, `CONNECTORS.md` | `b447deb` (plugin v1.6.8) |
 
 To check for updates: pull the clone, `git log --oneline <baseline>..HEAD`, `git diff <baseline>..HEAD --stat`.
-- **Knowledge doc changed:** `node kb/sync/sync.mjs`. It pulls the upstream repo itself, then run the eval.
+- **Knowledge doc changed:** not this repo. Run `/kb-update` in `../astraler-pm-knowledge-base`.
 - **Server tool changed:** port the change into `astraler-pm-server` by hand, keeping the package name
   `pm_assistant`. Storage stays in `pm_assistant/storage.py`. Run the tests.
 - **Skill text changed:** port it by hand, keeping the `astra-mobile-` prefix, the per-project JSON
@@ -57,7 +58,7 @@ Then move the baseline in this table. Never push to the upstream repos.
 ```bash
 # Validate every skill and standard: tool names against the real MCP registries, /slash refs,
 # frontmatter, and manifest field paths against the ProjectContext schema.
-python3 scripts/validate-skills.py      # reads tool names from astraler-pm-server and kb/worker source
+python3 scripts/validate-skills.py      # tool names from astraler-pm-server source and scripts/kb-tools.json
 
 # Test the plugin locally, inside Claude Code:
 #   /plugin marketplace add /Users/tranthien/Documents/5.GITHUB/astraler-mobile-pm
@@ -171,7 +172,7 @@ session, with no re-run of `/astra-mobile-project-init`.
   `plugins/astraler-mobile-pm/lenses/registry.yaml`; `/astra-mobile-review-board` reads that list.
 - `/astra-mobile-project-kb push` is a dry run on purpose. The Worker has no project column yet, so a real
   push would put project content into the company KB. Do not wire it to `/ingest-doc` before step 2.
-- The validator also scans `agents/`, the team plugin's skills and `kb-template/template/README.md`.
+- The validator also scans `agents/` and `kb-template/template/README.md`.
   An unknown `/astra-mobile-…` reference is an error; other unknown `/slash` names are warnings,
   since they may come from a co-installed plugin. `--quiet` hides warnings.
 - The plugin is meant to be installed per mobile project folder (`--scope local` or `project`). The
@@ -185,7 +186,7 @@ session, with no re-run of `/astra-mobile-project-init`.
   `android-docs`, `figma-astraler-mcp`. Do not add Atlassian, Amplitude, Slack or other general connectors. Users add those themselves, and
   a second declaration gives a duplicate, frozen set of tools.
 - Do not re-add a local knowledge base (Chroma, Docling, `bundled_data/`) to `astraler-pm-server`. The KB is
-  `astraler-pm-kb`; documents go in with `node kb/sync/sync.mjs`.
+  `astraler-pm-kb`; documents go in through the `astraler-pm-knowledge-base` repo.
 - Test the server: `cd plugins/astraler-mobile-pm/astraler-pm-server && uv run --with pytest pytest -q`.
 - Do not install the Anthropic `product-management` plugin alongside this. This plugin is a fork
   of it, and both together cause duplicate-skill warnings.

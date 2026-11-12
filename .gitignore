@@ -59,10 +59,6 @@ ga4-sa.json
 application_default_credentials.json
 
 # KB worker
-kb/worker/node_modules/
-kb/worker/.wrangler/
-kb/instances/.wrangler/
-kb/eval/results/
 
 # bundled MCP server: never commit a venv
 plugins/*/astraler-pm-server/.venv/

@@ -133,3 +133,8 @@ nhập `astraler-pm-kb` qua `/mcp` một lần.
   thư mục này, mặc định là `SPARK`.
 - Các skill vẫn gọi nhau bằng `/write-prd`. Đã kiểm ngày 2026-11-10: gõ không có tiền tố vẫn chạy.
 - Không ghi gì lên SPARK khi thử nghiệm (anh dặn, 2026-11-10).
+
+
+## 2026-11-12: tách ba repo
+
+`kb/` chuyển sang `astraler-pm-knowledge-base` (giữ lịch sử), gói team sang `astraler-mobile-team`. Các mục KB ở trên nhắc `kb/...`: nay là gốc repo KB. Kế hoạch: `docs/proposals/refactor-3-repo.md`.

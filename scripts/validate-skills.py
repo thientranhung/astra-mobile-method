@@ -39,8 +39,10 @@ def _bundled_server_tools() -> set[str]:
 # Bundled in this plugin (astraler-pm-server/): read from source, so it cannot drift.
 PM_ASSISTANT = _bundled_server_tools()
 
-# astraler-pm-kb (kb/worker in this repo): the MCP_TOOLS list in kb/worker/src/index.ts.
-KB = set(re.findall(r"name: '(\w+)'", (ROOT / "kb" / "worker" / "src" / "index.ts").read_text(encoding="utf-8").split("const MCP_TOOLS", 1)[1].split("];", 1)[0]))
+# astraler-pm-kb lives in the astraler-pm-knowledge-base repo. scripts/kb-tools.json is the
+# contract, exported there by scripts/export-tools.mjs; refresh it when the Worker's tools change.
+import json as _json
+KB = set(_json.loads((ROOT / "scripts" / "kb-tools.json").read_text(encoding="utf-8"))["tools"])
 
 AMPLITUDE = {
     # The connector's unified surface, as listed in a live session on 2026-10-08.
@@ -229,15 +231,12 @@ def main(quiet: bool = False) -> int:
 
     skill_names = sorted(d.name for d in SKILLS_DIR.iterdir() if (d / "SKILL.md").is_file())
     command_names = sorted(f.stem for f in COMMANDS_DIR.glob("*.md")) if COMMANDS_DIR.is_dir() else []
-    # The thin team plugin and the plugin's agents ship from this repo too.
-    team_skills_dir = ROOT / "plugins" / "astraler-mobile-team" / "skills"
-    team_skills = sorted(d.name for d in team_skills_dir.iterdir() if (d / "SKILL.md").is_file()) if team_skills_dir.is_dir() else []
+    # The plugin's agents and the project-KB template ship in the plugin too.
     agents = sorted((PLUGIN / "agents").glob("*.md")) if (PLUGIN / "agents").is_dir() else []
-    known_slash = set(skill_names) | set(command_names) | set(team_skills)
+    known_slash = set(skill_names) | set(command_names)
 
     docs = [(n, SKILLS_DIR / n / "SKILL.md") for n in skill_names]
     docs += [(f"commands/{n}", COMMANDS_DIR / f"{n}.md") for n in command_names]
-    docs += [(n, team_skills_dir / n / "SKILL.md") for n in team_skills]
     docs += [(f"agents/{f.stem}", f) for f in agents]
     docs += [("shared/kb-template-README", PLUGIN / "kb-template" / "template" / "README.md")]
     # Shared docs sixteen skills link to and nothing was checking. A corrupted

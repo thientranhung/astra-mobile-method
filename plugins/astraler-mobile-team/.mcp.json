@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "astraler-pm-kb": {
-      "type": "http",
-      "url": "https://pm.kb.astraler.com/mcp"
-    }
-  }
-}
