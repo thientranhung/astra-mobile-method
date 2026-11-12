@@ -50,24 +50,27 @@ Apply `help.md` § Picking the one next step. First match wins. One step.
 
 ## 5. Answer
 
-In this shape, in the PM's language, nothing more:
+In this shape, nothing more. Labels too are in the PM's language:
 
 ```
-You are at: <stage>. <one line on what exists and its status>.
+Bạn đang ở: <stage>. <one line on what exists and its status>.
 
-Next: <the one step>.
-Why: <playbook section, or the stage exit from stages.json>.
-Type: <the command>
+Việc kế: <the one step>.
+Vì sao: <playbook section, or the stage exit from stages.json>.
+Gõ: <the command>
 
-After that: <one line>.
+Sau đó: <one line>.
 
-Ask more:
-- "<starter question 1, PM's language>"
+Hỏi thêm:
+- "<starter question 1>"
 - "<starter question 2>"
 ```
 
-Starter questions come from the stage's `ask` list (`vi` or `en` by the PM's language). When the PM
-sends one, translate it to English for `search_knowledge` and answer from the hit.
+In English: You are at / Next / Why / Type / After that / Ask more. Starter questions come only
+from the stage's `ask` list; before setup there is no stage, so leave that block out.
+
+Show each starter question's `vi` or `en` text by the PM's language. When the PM sends one,
+search with its `en` text and answer from the hit.
 
 ## When the PM asks something else
 
