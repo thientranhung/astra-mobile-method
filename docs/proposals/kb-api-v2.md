@@ -73,10 +73,16 @@ Ví dụ: `{"error":"project_required","message":"You are in 2 projects; pass pr
 
 ## Đăng nhập
 
-- **Người đọc:** Google, chỉ nhận `@astraler.com` (kiểm `hd` và email đã xác minh). Cần một OAuth client trên Google Workspace của Astraler: anh Thiện tạo, không ai khác làm được. Code đọc client id và secret từ secret của Worker; chưa có thì trang đăng nhập nói rõ là chưa cấu hình.
-- Trong lúc chờ, trang đăng nhập hiện tại (key chung) vẫn chạy và chỉ cho đọc KB công ty, như hôm nay.
-- **PM đẩy:** token dự án như trên, không qua OAuth.
-- **Quản trị sync KB công ty:** `API_KEY` như cũ.
+**Quyết định 2026-11-12 (anh Thiện): dùng key trước, SSO để sau.** Google OAuth client sẽ xin khi demo cho Tech lead; Cloudflare Access cũng là một lựa chọn lúc đó.
+
+- **Token dự án có hai loại:** `role = read` (cho đội) và `role = write` (cho PM). Bảng `project_tokens` thêm cột `role`. Quản trị cấp bằng `admin.mjs token issue <slug> <label> read|write`; `label` ghi người hoặc nhóm nhận (ví dụ `lumo-dev-team`).
+- **Trang đăng nhập MCP** (`/authorize`) nhận một trong hai:
+  - key chung `API_KEY`: chỉ đọc KB công ty, như hôm nay;
+  - token dự án: đọc dự án đó và KB công ty. Token `write` cũng chỉ đọc qua MCP; ghi chỉ qua route `/p/:slug/*`.
+- Danh tính của phiên MCP là `label` của token. `ask_pm` ghi `asked_by = label`. Lỗi `not_signed_in` dùng khi phiên đăng nhập bằng key chung mà gọi tới dự án.
+- Một người cần đọc nhiều dự án thì nhận nhiều token và đăng nhập lại; `project_required` chỉ xảy ra khi sau này có SSO và bảng `members`. Bảng `members` vẫn tạo sẵn cho lúc đó.
+- Token không bao giờ nằm trong git hay trong `.mcp.json`. Người nhận dán vào trang đăng nhập một lần.
+- **Sau này (SSO):** người đọc đăng nhập bằng email `@astraler.com`, Worker tra `members`. Token đọc khi đó thôi dùng.
 
 ## Script quản trị (repo KB)
 
