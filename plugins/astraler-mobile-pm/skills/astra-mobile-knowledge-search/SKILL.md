@@ -1,6 +1,6 @@
 ---
 name: astra-mobile-knowledge-search
-description: Search the team's internal knowledge base for frameworks, methodologies, and best practices from indexed documents (PDF, PPTX, DOCX). Use when answering questions about retention, activation, growth, feature strategy, or any topic covered in the team's documentation.
+description: Search the PM knowledge base (astraler-pm-kb) for how Astraler does product work, such as CPO standards, playbooks, frameworks and data methods. Use for how-to questions (how to write a bet, measure retention, run an experiment, what a stage needs). Not for facts about one app; those are in the project knowledge base (/astra-mobile-project-kb ask).
 argument-hint: "<topic or question>"
 ---
 

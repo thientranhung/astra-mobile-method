@@ -160,6 +160,15 @@ There are two knowledge bases, both read over MCP:
   taxonomy, answers to the team. The PM builds it from the project's documents with
   `/astra-mobile-project-kb`; the team, designers (Figma) and other AI tools read it over MCP.
 
+Which one to ask:
+- A question about **this app** (what was decided, the trial length, an event name, what is still open):
+  the project knowledge base. In the PM's folder, `kb/` is the freshest copy, drafts included, so read it
+  first (`/astra-mobile-project-kb ask`); no `kb/` yet, call `search_knowledge` on `astraler-<project>-kb`.
+- A question about **how to work** (how to write a bet, measure retention, run an experiment): the PM
+  knowledge base (`/astra-mobile-knowledge-search`).
+- Writing a document for this app needs both: the PM knowledge base for the method, the project
+  knowledge base for the facts. Never answer an app fact from the PM knowledge base.
+
 When you talk to people, name them in full, in their language: "kho kiến thức PM" and "kho kiến
 thức của dự án <tên app>" (English: "the PM knowledge base", "the <app> project knowledge base").
 "KB PM" and "KB Prj" are the team's shorthand in design notes; never use them in a reply.
