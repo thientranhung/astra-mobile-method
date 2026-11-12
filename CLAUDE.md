@@ -170,8 +170,10 @@ session, with no re-run of `/astra-mobile-project-init`.
 - **Review lenses are named by role, never by person** (`astra-mobile-ceo`, `-cpo`, `-da`). Skills cite
   sources by role and document title, not by name. A new lens is a skill plus an entry in
   `plugins/astraler-mobile-pm/lenses/registry.yaml`; `/astra-mobile-review-board` reads that list.
-- `/astra-mobile-project-kb push` is a dry run on purpose. The Worker has no project column yet, so a real
-  push would put project content into the company KB. Do not wire it to `/ingest-doc` before step 2.
+- `/astra-mobile-project-kb push` sends to `/p/<slug>/…` only (contract: `docs/proposals/kb-api-v2.md`),
+  with a per-project token from the Keychain, and only after the PM approves. Never send project
+  content to the company routes (`/ingest-doc`): the next company sync would delete it, and every
+  reader would see it as company knowledge.
 - The validator also scans `agents/` and `kb-template/template/README.md`.
   An unknown `/astra-mobile-…` reference is an error; other unknown `/slash` names are warnings,
   since they may come from a co-installed plugin. `--quiet` hides warnings.
