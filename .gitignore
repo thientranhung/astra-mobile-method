@@ -2,5 +2,5 @@
 node_modules/
 worker/.wrangler/
 instances/.wrangler/
-eval/results/*.tmp
+eval/results/
 __pycache__/
