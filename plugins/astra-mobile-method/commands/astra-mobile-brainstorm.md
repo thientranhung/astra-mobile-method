@@ -1,5 +1,5 @@
 ---
-description: Brainstorm a product idea, problem space, or strategic question with a sharp thinking partner
+description: Brainstorm a product idea, problem space, or strategic question with a sharp thinking partner. Use when the PM wants to think out loud before any document: "brainstorm", "nghĩ cùng tôi", "explore this idea", or an idea too early for a triage brief.
 argument-hint: "<topic, problem, or idea to explore>"
 ---
 

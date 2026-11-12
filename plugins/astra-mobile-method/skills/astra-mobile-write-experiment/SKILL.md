@@ -82,8 +82,7 @@ If a category you need is not connected, name the gap once and proceed from what
 
 ### 2. Ask the PM — the questions that change the page
 
-**Do not draft yet.** One message, numbered prose questions, six at most, each with a half-sentence
-on why it changes the page. Skip anything Steps 0 and 1 already answered.
+**Do not draft yet.** Ask by [CHALLENGE.md § 1](../../CHALLENGE.md#1-ask-before-drafting): one batch, a recommended answer for each question, at most two rounds, an **Assumptions** block if the PM says "just draft it". Skip anything Steps 0 and 1 already answered. The questions that change the page:
 
 1. **What insight is this built on, and how confident are you?** The template's hypothesis starts
    from *"Because <some insight/learnings/data/evidence we have>"* and ends by asking for
@@ -97,8 +96,6 @@ on why it changes the page. Skip anything Steps 0 and 1 already answered.
 6. **Even split from day one, or phased?** *Allocation* asks whether the allocation expands
    gradually.
 
-Then one short follow-up round. Then draft. If the PM says "just draft it", draft it and open with
-an **Assumptions** block — one line per gap you filled, and what changes if it's wrong.
 
 ### 3. Size it
 

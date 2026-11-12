@@ -1,6 +1,6 @@
 ---
 name: astra-mobile-lean-business-case
-description: Create a 1-page investment memo proving Annual Recurring Revenue potential for a new app idea. This is the Stage 4 gate in PM Workflow — every new app requires this before Dev starts. Covers market sizing (TAM/SAM/SOM), MRR projection, ROI lifecycle, and go/no-go recommendation.
+description: Create a 1-page investment memo proving Annual Recurring Revenue potential for a new app idea. This is the Stage 4 gate in PM Workflow — every new app requires this before Dev starts. Covers market sizing (TAM/SAM/SOM), MRR projection, ROI lifecycle, and go/no-go recommendation. Use when a new app idea passed triage and the PM asks "is it worth building", "business case", "ARR potential", or needs the GO before definition starts.
 argument-hint: "<app name or idea>"
 ---
 
@@ -25,6 +25,8 @@ argument-hint: "<app name or idea>"
 ## Workflow
 
 ### Step 1: Gather Inputs
+
+Ask by [CHALLENGE.md § 1](../../CHALLENGE.md#1-ask-before-drafting): first take what the manifest, the tools and earlier documents already say, then ask in one batch only the two to four things that would change this document, each with your recommended answer.
 
 Call `get_project_context` first and reuse what the manifest already holds — `app.category`, `app.platforms`, `app.target_markets`, `monetization.primary_model`, `competitors`, and `metrics_targets` — so you only ask the PM for what's genuinely missing. Don't re-ask for fields the manifest already answers.
 

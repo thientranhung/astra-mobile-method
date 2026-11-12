@@ -118,8 +118,7 @@ If a category you need is not connected, name the gap once and proceed from what
 
 ### 3. Ask the PM — the questions that change the bet
 
-**Do not draft yet.** One message, numbered prose questions, six at most, each with a half-sentence
-on why it changes the bet. Skip anything Steps 0 and 2 already answered.
+**Do not draft yet.** Ask by [CHALLENGE.md § 1](../../CHALLENGE.md#1-ask-before-drafting): one batch, a recommended answer for each question, at most two rounds, an **Assumptions** block if the PM says "just draft it". Skip anything Steps 0 and 2 already answered. The questions that change the bet:
 
 1. **Which metric moves, from what to what, by how much, by when — and is this a short-term win
    or a longer growth initiative?** The header has to be SMART and outcome-oriented and state the
@@ -131,11 +130,6 @@ on why it changes the bet. Skip anything Steps 0 and 2 already answered.
    rubric's Critical review asks for it.
 6. **What does this displace if selected?** With 1–3 bets per quarter, the alternative is part of
    the case, and the rubric's Critical review asks for it.
-
-Then one short follow-up round. Then draft.
-
-If the PM says "just draft it": draft it, and open with an **Assumptions** block — one line per
-gap you filled, and what changes if it's wrong.
 
 ### 4. Estimate the impact — and show the model
 

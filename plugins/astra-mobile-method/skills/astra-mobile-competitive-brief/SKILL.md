@@ -25,6 +25,8 @@ Create a competitive analysis brief for one or more competitors or a feature are
 
 ### 1. Scope the Analysis
 
+Ask by [CHALLENGE.md § 1](../../CHALLENGE.md#1-ask-before-drafting): first take what the manifest, the tools and earlier documents already say, then ask in one batch only the two to four things that would change this document, each with your recommended answer.
+
 If you're inside an existing app's Project, call `get_project_context` first — the manifest's `competitors[]` (name + differentiator), `main_differentiator`, `app.category`, `app.platforms`, and `app.target_markets` give you the competitor set and our positioning for free. Use them as the default scope and only ask the PM what's missing.
 
 Ask the user:

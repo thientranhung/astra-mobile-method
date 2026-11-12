@@ -25,6 +25,8 @@ argument-hint: "<idea or problem from Stage 1>"
 
 ### Step 1: Capture the Idea
 
+Ask by [CHALLENGE.md § 1](../../CHALLENGE.md#1-ask-before-drafting): first take what the manifest, the tools and earlier documents already say, then ask in one batch only the two to four things that would change this document, each with your recommended answer.
+
 If you're working inside an existing app's Project, call `get_project_context` first and reuse what it already knows — target markets, platform mix, monetization model, competitors — so you don't re-ask the PM for them below. (For a brand-new app idea with no manifest yet, skip this and gather from scratch.)
 
 Then ask the PM to provide (or pull from `/astra-mobile-opportunity-map` output):

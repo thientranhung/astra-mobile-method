@@ -23,6 +23,8 @@ Generate a stakeholder update tailored to the audience and cadence.
 
 ### 1. Determine Update Type
 
+Ask by [CHALLENGE.md § 1](../../CHALLENGE.md#1-ask-before-drafting): first take what the manifest, the tools and earlier documents already say, then ask in one batch only the two to four things that would change this document, each with your recommended answer.
+
 Ask the user what kind of update:
 - **Weekly**: Regular cadence update on progress, blockers, and next steps
 - **Monthly**: Higher-level summary with trends, milestones, and strategic alignment

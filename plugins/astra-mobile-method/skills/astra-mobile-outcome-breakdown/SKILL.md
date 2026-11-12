@@ -1,6 +1,6 @@
 ---
 name: astra-mobile-outcome-breakdown
-description: Break a success/failure event down by the thing being acted on — printer model, car make, drone model — and rank the worst performers by what they cost. Built to run every week and to work unchanged across apps, because the question is the same shape in all of them.
+description: Break a success/failure event down by the thing being acted on — printer model, car make, drone model — and rank the worst performers by what they cost. Built to run every week and to work unchanged across apps, because the question is the same shape in all of them. Use when the PM asks which device, model, country or other segment fails most, "what is breaking for whom", or wants the weekly worst-performers list.
 argument-hint: "<app slug, an outcome name, or 'weekly'>"
 ---
 

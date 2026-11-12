@@ -165,11 +165,7 @@ If a category you need is not connected, say so once — which category, and wha
 
 ### 3. Ask the PM — the questions that change the document
 
-**Do not draft yet.** Ask what you still need, in one message, as numbered prose questions. Six
-at most, each with a half-sentence on why it changes the PRD. Skip anything Steps 0 and 2 already
-answered.
-
-The questions that usually matter, in rough order of how often they change a PRD:
+**Do not draft yet.** Ask by [CHALLENGE.md § 1](../../CHALLENGE.md#1-ask-before-drafting): one batch, a recommended answer for each question, at most two rounds, an **Assumptions** block if the PM says "just draft it". Skip anything Steps 0 and 2 already answered. The questions that change the PRD, in rough order of how often they matter:
 
 1. **What is the evidence the problem is real?** A number, a support trend, a research quote.
    Context is the section most likely to be assumed rather than argued.
@@ -183,11 +179,6 @@ The questions that usually matter, in rough order of how often they change a PRD
    input" rather than inventing an answer.
 6. **Has design started?** If not, Experience gets `TBD — owner: [name], expected: [date]`, not
    placeholder prose.
-
-Then one short follow-up round on whatever the answers opened up. Then draft.
-
-If the PM says "just draft it": draft it, and open the document with an **Assumptions** block —
-one line per gap you filled yourself, and what changes if it's wrong.
 
 ### 4. Ground the numbers before writing them
 

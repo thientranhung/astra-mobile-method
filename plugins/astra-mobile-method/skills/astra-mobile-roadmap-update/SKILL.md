@@ -24,6 +24,8 @@ Update, create, or reprioritize a product roadmap.
 
 ### 1. Understand Current State
 
+Ask by [CHALLENGE.md § 1](../../CHALLENGE.md#1-ask-before-drafting): first take what the manifest, the tools and earlier documents already say, then ask in one batch only the two to four things that would change this document, each with your recommended answer.
+
 Call `get_project_context` first — anchor every roadmap decision to the manifest's current-quarter `okrs`, `team.north_star`, and `metrics_targets`, and use `team.jira_project` as the tracker project to pull from. A roadmap item that doesn't ladder up to an OKR or the North Star is a candidate to cut.
 
 If **~~project tracker** is connected:

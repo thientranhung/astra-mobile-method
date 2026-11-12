@@ -21,6 +21,8 @@ argument-hint: "<product name or user segment>"
 
 ### Step 1: Gather Inputs
 
+Ask by [CHALLENGE.md § 1](../../CHALLENGE.md#1-ask-before-drafting): first take what the manifest, the tools and earlier documents already say, then ask in one batch only the two to four things that would change this document, each with your recommended answer.
+
 Call `get_project_context` first — the manifest is the richest seed for personas. Reuse its `flows[].screens[]` (screen summaries + `user_actions` show how real users move through the app), `app.target_markets`, `competitors`, and `monetization.primary_model` so personas are grounded in the actual product, not invented. Don't re-ask the PM for anything the manifest already captures.
 
 Then layer on any other data the PM has (the more sources, the better):

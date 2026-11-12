@@ -25,6 +25,8 @@ Synthesize user research from multiple sources into structured insights and reco
 
 ### 1. Gather Research Inputs
 
+Ask by [CHALLENGE.md § 1](../../CHALLENGE.md#1-ask-before-drafting): first take what the manifest, the tools and earlier documents already say, then ask in one batch only the two to four things that would change this document, each with your recommended answer.
+
 If you're inside an app's Project, call `get_project_context` to frame the synthesis — map findings to the manifest's personas / `flows`, `app.target_markets`, `competitors`, and the current-quarter `okrs` so recommendations connect to live goals instead of floating free. (Optional if the research is for a brand-new area with no manifest.)
 
 Accept research from any combination of:

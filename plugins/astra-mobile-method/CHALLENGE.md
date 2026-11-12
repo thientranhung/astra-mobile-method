@@ -49,6 +49,12 @@ Rules:
   one that reads like a form field.
 - **Name what you'd assume** if they don't answer. This is what turns a question into a real
   choice: "if you'd rather not dig this up, I'll assume X and flag it."
+- **Lead with your recommended answer, worded so "yes" accepts it.** "Trial length: 7 days, as
+  in the overview PRD. Yes?" A PM working in a second language answers that in one word; an open
+  question costs them a paragraph.
+- **Keep a list of what is still open.** Each round closes some items and may open new ones that
+  depend on the answers. Ask only the items whose prerequisites are settled; the interview is done
+  when the list is empty or you hit the two-round limit below.
 - **Ask at most twice.** One round of questions, one short follow-up on what the answers opened
   up. Then draft. Interviewing forever is its own failure mode.
 
