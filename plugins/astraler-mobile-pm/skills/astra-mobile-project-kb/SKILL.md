@@ -1,7 +1,7 @@
 ---
 name: astra-mobile-project-kb
-description: Build and keep the project's second brain, its own knowledge base (the `kb/` folder in the project repo) from the master template. `init` creates kb/ for a project, `update` has the KB keeper agent read the sources and draft cards with section-level citations, `status` lists what changed in the sources and what is not read yet, `ask` answers from the project KB first and the company KB second, `push` shows what would be published to the team KB. Use when a PM starts a project KB, after editing PRDs or other project documents, or before telling the team the KB is ready.
-argument-hint: "init [--source <folder>] | update | status | ask <question> | push"
+description: Build and keep the project's second brain, its own knowledge base (the `kb/` folder in the project repo) from the master template. `init` creates kb/ for a project, `update` has the KB keeper agent read the sources and draft cards with section-level citations, `status` lists what changed in the sources and what is not read yet, `ask` answers from KB Prj first and KB PM second, `push` publishes the approved changes to the project's KB Worker for the team, designers and other MCP clients. Use when a PM starts a project KB, after editing PRDs or other project documents, or before telling the team the KB is ready.
+argument-hint: "init [--source <folder>] | update | status | ask <question> | push | questions"
 ---
 
 
@@ -12,7 +12,7 @@ argument-hint: "init [--source <folder>] | update | status | ask <question> | pu
 > ids out of the PM's view unless they ask, or a decision needs one (an open point's id, a file to
 > review in the diff).
 
-> **Source.** The three-tier design (company KB, project KB, read-only team access), the master
+> **Source.** The design (KB PM for how to work, one KB Prj per app, read over MCP by the team), the master
 > template and the maturity codes are **(toolkit)**, approved by the KB admin on 2026-11-12. The
 > design notes are in the plugin repo under `docs/proposals/`.
 >
@@ -20,8 +20,8 @@ argument-hint: "init [--source <folder>] | update | status | ask <question> | pu
 
 The project KB has two halves. The **authoring half** is `kb/` in the project's git repo: cards,
 decisions, open points, answers, questions, issues. The keeper agent drafts, the PM approves.
-The **published half** lives on the shared team KB Worker, one compartment per project, and is
-built from `kb/`. Developers, designers and backend read the published half.
+The **published half** is the project's own KB Worker (`https://<slug>.kb.astraler.com`, separate
+from the company PM KB), built from `kb/`. Developers, designers and backend read the published half.
 
 ## Usage
 
@@ -30,8 +30,9 @@ built from `kb/`. Developers, designers and backend read the published half.
 /astra-mobile-project-kb init --source docs/v3      # same, naming the source folder
 /astra-mobile-project-kb update                     # keeper reads new and changed sources, drafts cards
 /astra-mobile-project-kb status                     # what changed, what is not read, ledger errors
-/astra-mobile-project-kb ask <question>             # answer from kb/, then the company KB
-/astra-mobile-project-kb push                       # dry run: what would be published (nothing is sent yet)
+/astra-mobile-project-kb ask <question>             # answer from kb/, then KB PM
+/astra-mobile-project-kb push                       # publish the changed parts for the team, after the PM approves
+/astra-mobile-project-kb questions                  # bring the team's unanswered questions into kb/questions.md
 ```
 
 ## Paths
@@ -48,8 +49,13 @@ Resolve the script path once and reuse it. Every hash in `kb/` comes from this s
 
 ### init
 
-`/astra-mobile-project-init` offers this at the end of first-time setup. Run it directly for an app
-that was set up before, or when the PM said no then.
+`/astra-mobile-project-init` runs this at the end of setup. Run it directly for an app set up
+before, or after connecting KB Prj and restarting.
+
+0. **KB Prj first.** Call `list_documents` on `astraler-<slug>-kb`. Not configured or not reachable:
+   stop, and follow `/astra-mobile-project-init` Step 9b (the Tech lead creates it). The markdown
+   is built only for a project that has somewhere to publish. Use the server's address as
+   `publish.url` in `kb/kb.yaml`.
 
 1. Work in the project root, the folder Claude Code runs from. Read the active app from
    `.claude/astraler-pm.json` and call `get_project_context` for it. Use its slug as the project
@@ -60,7 +66,7 @@ that was set up before, or when the PM said no then.
    the PM's call, made file by file.
 3. Find the source folder: the `--source` argument, otherwise ask the PM, suggesting the folder
    with the most `.md` files that carry a `status:` frontmatter. Then run
-   `kb.py init . --project <slug> --source <folder> --lang <vi|en>`.
+   `kb.py init . --project <slug> --source <folder> --lang <vi|en> --publish-url <KB Prj address>`.
 4. `kb.py init` prints suggested `exclude` and `translations` entries: folders with no document
    that carries a status (images, diagrams), archived files grouped by prefix, and language
    folders such as `en/`. Show them to the PM by name and, once the PM agrees, write them into
@@ -94,8 +100,8 @@ of `open` rows in `questions.md` and of open points past their due date in `open
 2. If the cited section changed since the card was written (`kb.py check`), say the answer may be
    out of date.
 3. Name open points and open issues that touch the answer. Two sources that disagree: show both.
-4. If the project KB has nothing, call `search_knowledge` on the company KB and label the result
-   "from the company KB", not as a project fact. If the tool is not available, the company KB is
+4. If KB Prj has nothing, call `search_knowledge` on KB PM (`astraler-pm-kb`) and label the result
+   "from KB PM", not as a project fact. If the tool is not available, KB PM is
    not connected in this session: say so in the answer, and give the install command once,
    `claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`.
 5. Nothing in either: say the KB does not have it, and add a row to `kb/questions.md` with today's
@@ -103,13 +109,24 @@ of `open` rows in `questions.md` and of open points past their due date in `open
 
 ### push
 
-Run `kb.py plan kb` and show what would be published: cards with maturity, the three ledgers, the
-canonical source documents, and open issues as warnings. Name the sources no card cites yet: they
-go out marked as not read. Suggest `update` first if the PM wants them checked.
+1. Run `kb.py check kb`. Errors: show them and stop; publishing a KB that fails its own check
+   hands the team broken citations.
+2. Run `kb.py plan kb` and show what goes out: cards with maturity, the three ledgers, the
+   canonical source documents, and open issues as warnings. Name the sources no card cites yet:
+   they go out marked as not read. Suggest `update` first if the PM wants them checked.
+3. Run `kb.py push kb` (no `--yes`). It compares with the project's KB Worker and
+   lists what would be sent, deleted, and which team questions would be closed. It needs
+   `publish.url` in `kb/kb.yaml` and the project token from the KB admin, stored in the Keychain
+   as `astraler-kb-<slug>-token`. Missing either: say which, and that the KB admin provides it.
+4. **Ask the PM to approve.** Publishing is outward-facing: the whole team reads it. Only after a
+   clear yes, run `kb.py push kb --yes` and report what was sent.
 
-**Then stop. Do not call any ingest endpoint.** The shared Worker does not separate projects yet,
-so anything pushed today would land in the company KB and every reader would see it as company
-knowledge. Publishing arrives with the multi-project Worker (build step 2). Say this to the PM.
+### questions
+
+Run `kb.py pull-questions kb`. It appends the team's open questions (asked through `ask_pm`) to
+`kb/questions.md`, once each, with channel `MCP #<id>`. Show them to the PM. When the PM answers
+one, add the answer to `answers.md` and set the question to `answered → A-…`; the next `push`
+closes it on the Worker, and the asker can find the answer by asking again.
 
 ## Rules
 

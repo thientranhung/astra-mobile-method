@@ -88,7 +88,7 @@ point. 4. No card: say "the KB does not have this yet" and add a row to `questio
 
 ## Publishing
 
-Pushed: cards, `decisions.md`, `open.md`, `answers.md`, every canonical source document, and open
+The project has its own KB Worker (`publish.url` in `kb.yaml`). Pushed: cards, `decisions.md`, `open.md`, `answers.md`, `CHANGELOG.md` (entries `## <kb_version> · <date>`; the team's "what changed lately" reads them), every canonical source document, and open
 issues as warnings. A source no card cites yet goes out marked as not read, so an answer drawn
 from it says its contradictions were not checked. Kept here: translations, `CHANGELOG.md`, anything in `never_ingest`, and the
 "asked by" column of `questions.md`.

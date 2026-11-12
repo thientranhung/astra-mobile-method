@@ -52,7 +52,7 @@ the card lines a contradiction touches with `[issue I-007]`. Each one is
   section changed becomes `needs review`; the PM re-approves it.
 - **Record.** Bump `kb_version` in `kb.yaml` (minor: new source or a decided point, so the
   first read takes 0.1.0 to 0.2.0; patch: everything else, including new issues and refreshed
-  hashes) and add a `CHANGELOG.md` entry: which cards, why, which sources.
+  hashes) and add a `CHANGELOG.md` entry headed `## <kb_version> · <YYYY-MM-DD>`: which cards, why, which sources. The team reads these entries when they ask what changed lately, so write them for a developer, not for yourself.
 - **Answer.** Only from cards and ledgers, with card id, maturity and source section. Name any
   open point and any open issue that touches the answer. Nothing in the KB: say so, and add a row
   to `questions.md`.
