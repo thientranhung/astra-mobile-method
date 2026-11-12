@@ -2,7 +2,7 @@
 // Extract the images listed in kb/images/manifest.json from the upstream PDFs and index them:
 // the Worker stores each in R2, has a vision model describe it, and embeds the description.
 //
-//   node kb/sync/images.mjs [--dry-run] [--source-dir <bundled_data/raw>] [--extract-to <dir>]
+//   node sync/images.mjs [--dry-run] [--source-dir <bundled_data/raw>] [--extract-to <dir>]
 //
 // Needs poppler's `pdfimages` (brew install poppler). Same key lookup as sync.mjs.
 import { readFile, readdir, mkdtemp, rm, copyFile } from 'node:fs/promises';
@@ -23,11 +23,8 @@ const log = (...a) => console.log(new Date().toISOString(), ...a);
 const { images } = JSON.parse(await readFile(join(here, '../images/manifest.json'), 'utf8'));
 const work = await mkdtemp(join(tmpdir(), 'pm-kb-img-'));
 try {
-  let raw = opt('--source-dir');
-  if (!raw) {
-    execFileSync('git', ['clone', '--quiet', '--depth', '1', REPO, join(work, 'src')], { stdio: ['ignore', 'ignore', 'inherit'] });
-    raw = join(work, 'src/src/pm_assistant/bundled_data/raw');
-  }
+  // Default source: content/upstream in this repo, the same snapshot sync.mjs pushes.
+  const raw = opt('--source-dir') ?? join(here, '..', 'content', 'upstream');
   const key = DRY || OUT ? '' : (process.env.KB_API_KEY ?? execFileSync('security', ['find-generic-password', '-s', 'astraler-pm-kb-api-key', '-w'], { encoding: 'utf8' }).trim());
   for (const [i, im] of images.entries()) {
     // copy the PDF into its own folder before handing it to pdfimages

@@ -1,11 +1,14 @@
 #!/usr/bin/env node
-// Sync the PM knowledge base from pm-assistant-mcp, plus the plugin's own standards snapshots
-// (EXTRA_DOCS below), into the astraler-pm-kb Worker.
-// Pushes new or changed markdown files, deletes files that disappeared upstream.
+// Sync this repo's content/ into the astraler-pm-kb Worker:
+//   content/upstream/   snapshot of pm-assistant-mcp's bundled_data/raw (commit in content/UPSTREAM.json)
+//   content/standards/  snapshots of the CPO's documents (EXTRA_DOCS below), indexed under Standards/
+//   content/astraler/   Astraler's own documents, indexed under Astraler/
+// Pushes new or changed markdown files, deletes indexed files that are no longer in content/.
+// Only what is in this repo is pushed: update content/ first (/kb-update), review the diff, then sync.
 //
-//   node kb/sync/sync.mjs [--dry-run] [--force] [--source-dir <dir>] [--allow-mass-delete]
+//   node sync/sync.mjs [--dry-run] [--force] [--source-dir <dir>] [--allow-mass-delete]
 //
-// Source: shallow clone of the upstream repo (default), or --source-dir for a local copy.
+// --source-dir replaces content/upstream/ for one run (e.g. to test a folder before copying it in).
 // API key: env KB_API_KEY, else macOS Keychain service "astraler-pm-kb-api-key". Never printed.
 // Node 20+, no dependencies.
 import { readdir, readFile, mkdtemp, rm, stat, copyFile } from 'node:fs/promises';
@@ -20,8 +23,9 @@ const flag = (n) => args.includes(n);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
 
 const BASE = process.env.KB_URL ?? 'https://pm.kb.astraler.com';
-const REPO = process.env.KB_UPSTREAM_REPO ?? 'https://gitlab.com/hunghoang/pm-assistant-mcp.git';
-const RAW_SUBDIR = 'src/pm_assistant/bundled_data/raw';
+const CONTENT = join(dirname(fileURLToPath(import.meta.url)), '..', 'content');
+const UPSTREAM = JSON.parse(await readFile(join(CONTENT, 'UPSTREAM.json'), 'utf8'));
+const REPO = UPSTREAM.repo;
 const DRY = flag('--dry-run');
 const FORCE = flag('--force');
 const MASS_DELETE = flag('--allow-mass-delete');
@@ -84,12 +88,10 @@ async function convertSheets(root) {
   return out;
 }
 
-// ---------- the plugin's own team documents ----------
-// Snapshots in the plugin's standards/ that upstream does not carry. Indexed under "Standards/",
-// read straight from the repo so an edit to the snapshot reaches the KB on the next sync, and
-// listed here so the delete step never removes them.
-const REPO_ROOT = join(here, '..', '..');
-const STANDARDS = join(REPO_ROOT, 'plugins', 'astraler-mobile-pm', 'standards');
+// ---------- team documents upstream does not carry ----------
+// Snapshots of the CPO's documents, copied from the astraler-mobile-pm plugin's standards/.
+// Indexed under "Standards/" and listed here so the delete step never removes them.
+const STANDARDS = join(CONTENT, 'standards');
 const EXTRA_DOCS = [
   { path: 'Standards/Experiments Template.md', src: 'experiment/template.md', title: 'Experiments Template (snapshot)',
     what: "the CPO's *Experiments Template* (Confluence, space PM)",
@@ -119,15 +121,13 @@ async function extraDocs() {
 let srcRoot, commit = null, cleanup = async () => {};
 if (opt('--source-dir')) {
   srcRoot = opt('--source-dir');
-  log(`source: local ${srcRoot}`);
+  log(`source: local ${srcRoot} (instead of content/upstream)`);
 } else {
-  const tmp = await mkdtemp(join(tmpdir(), 'pm-kb-src-'));
-  cleanup = () => rm(tmp, { recursive: true, force: true });
-  execFileSync('git', ['clone', '--quiet', '--depth', '1', REPO, tmp], { stdio: ['ignore', 'ignore', 'inherit'] });
-  commit = execFileSync('git', ['-C', tmp, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-  srcRoot = join(tmp, RAW_SUBDIR);
-  log(`source: ${REPO} @ ${commit.slice(0, 12)}`);
+  srcRoot = join(CONTENT, 'upstream');
+  commit = UPSTREAM.commit;
+  log(`source: content/upstream = ${REPO} @ ${commit}`);
 }
+const ASTRALER = join(CONTENT, 'astraler');
 
 try {
   const files = await walk(srcRoot).catch(() => []);
@@ -145,6 +145,10 @@ try {
   }
 
   for (const [f, md] of await extraDocs()) { local.set(f, md); files.push(f); }
+  for (const f of await walk(ASTRALER).catch(() => [])) {
+    const p = `Astraler/${f}`;
+    local.set(p, await readFile(join(ASTRALER, f), 'utf8')); files.push(p);
+  }
 
   const toPush = [...local].filter(([f, c]) => FORCE || remoteHash.get(f) !== sha(c));
   const toDelete = remote.map((d) => d.file_path).filter((f) => !local.has(f));

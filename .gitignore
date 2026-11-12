@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+worker/.wrangler/
+instances/.wrangler/
+eval/results/*.tmp
+__pycache__/

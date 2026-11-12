@@ -1,25 +1,33 @@
-# astraler-pm-kb: kho kiến thức PM trên Cloudflare
+# astraler-pm-knowledge-base
+
+Kho kiến thức PM của Astraler (`astraler-pm-kb`): nội dung, Worker trên Cloudflare, sync và bộ đo. Anh Thiện vận hành với vai quản trị KB. Tách khỏi repo plugin `astraler-mobile-pm` ngày 2026-11-12.
 
 Worker: `https://pm.kb.astraler.com`, trên account công ty (`Minhuyendo@gmail.com's Account`, `0f7fa74a…`).
 MCP: `…/mcp`. Key nằm ở Keychain, service `astraler-pm-kb-api-key`.
-Thiết kế và quyết định: [docs/DESIGN.md § 9](../docs/DESIGN.md).
+Thiết kế và quyết định: [docs/DESIGN.md](docs/DESIGN.md). Cập nhật nội dung: lệnh `/kb-update` (xem `CLAUDE.md`).
 
 ```
-kb/
-├── worker/          Worker: D1 (FTS5) + Vectorize (bge-m3) + R2, REST và MCP
-├── sync/sync.mjs    đồng bộ tài liệu markdown từ pm-assistant-mcp
-├── sync/images.mjs  đồng bộ ảnh theo images/manifest.json
-├── images/          manifest.json và captions/ (mô tả ảnh do Claude viết)
-└── eval/            bộ câu hỏi đã đóng băng + script đo
+content/
+  upstream/          bản chụp bundled_data/raw của pm-assistant-mcp (commit trong UPSTREAM.json)
+  standards/         bản chụp tài liệu CPO (Experiments Template, Bet Quality Bar)
+  astraler/          tài liệu Astraler tự viết, nạp dưới Astraler/
+worker/              Worker: D1 (FTS5) + Vectorize (bge-m3) + R2, REST và MCP
+instances/           cấu hình từng instance (pm.jsonc)
+sync/sync.mjs        đẩy content/ lên Worker: chỉ phần đã đổi, xoá phần đã mất
+sync/images.mjs      đồng bộ ảnh theo images/manifest.json
+images/              manifest.json và captions/ (mô tả ảnh do Claude viết)
+eval/                bộ câu hỏi đã đóng băng + script đo
 ```
 
 ## Khi bên pm-assistant-mcp cập nhật tài liệu
 
+Dùng `/kb-update`. Nó làm các bước dưới đây theo thứ tự và dừng chờ duyệt trước khi đẩy.
+
 ```bash
-node kb/sync/sync.mjs --dry-run   # xem trước file mới / đổi / bị xoá
-node kb/sync/sync.mjs             # đẩy thật; chỉ embed lại mục có nội dung đổi
-node kb/sync/images.mjs           # ảnh: chỉ nạp lại ảnh có ảnh hoặc mô tả đổi
-node kb/eval/run-eval.mjs         # đo lại; so với kết quả lần trước trong docs/PROGRESS.md
+node sync/sync.mjs --dry-run   # xem trước file mới / đổi / bị xoá
+node sync/sync.mjs             # đẩy thật; chỉ embed lại mục có nội dung đổi
+node sync/images.mjs           # ảnh: chỉ nạp lại ảnh có ảnh hoặc mô tả đổi
+node eval/run-eval.mjs         # đo lại; so với kết quả lần trước trong docs/PROGRESS.md
 ```
 
 Vectorize nạp bất đồng bộ. `run-eval.mjs` tự dừng nếu vector chưa nạp xong. Khi đó chờ một lúc
@@ -33,7 +41,7 @@ rồi chạy lại.
    - `name`.
 2. **Mô tả ảnh.** Có hai cách:
    - **Ảnh quan trọng** (sơ đồ, quy trình, bảng số): nhờ Claude trong một phiên Claude Code.
-     - Chạy `node kb/sync/images.mjs --extract-to /tmp/img` để lấy ảnh ra.
+     - Chạy `node sync/images.mjs --extract-to /tmp/img` để lấy ảnh ra.
      - Nhờ Claude xem ảnh và viết `images/captions/<tên>.md` theo 4 phần: TITLE, DESCRIPTION,
        TEXT IN IMAGE (chép đúng từng chữ), VIETNAMESE.
      - Khai `caption_file` và `caption_by` trong manifest.
@@ -41,7 +49,7 @@ rồi chạy lại.
    - **Ảnh hàng loạt:** bỏ trống `caption_file`. Worker tự nhờ model vision của Workers AI
      (`VISION_MODEL` trong `worker/src/index.ts`) mô tả. Model này rẻ nhưng chép chữ trong ảnh hay
      sai, nên câu trả lời phải dựa trên ảnh gốc.
-3. **Đẩy lên:** `node kb/sync/images.mjs`.
+3. **Đẩy lên:** `node sync/images.mjs`.
 
 `get_section` của một mục ảnh trả cả ảnh gốc (để model nhìn) lẫn một link xem ảnh có hạn 1 giờ.
 
@@ -63,7 +71,7 @@ sau tự cập nhật; bước xoá không đụng tới chúng. Muốn thêm t�
 ## Sửa Worker
 
 ```bash
-cd kb/worker
+cd worker
 npx vitest run && npx tsc
 npx wrangler d1 migrations apply astraler-pm-kb --remote -c ../instances/pm.jsonc
 npm run deploy:pm
