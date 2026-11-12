@@ -1,7 +1,7 @@
 {
   "name": "astraler-mobile-team",
   "version": "0.2.0",
-  "description": "Read-only access to Astraler's mobile knowledge bases for developers, designers, backend and QA: ask the project KB and the PM KB, and hand unanswered questions to the PM.",
+  "description": "Read-only access to Astraler's mobile knowledge bases for developers, designers, backend and QA: ask the KB Prj and the KB PM, and hand unanswered questions to the PM.",
   "author": {
     "name": "Astraler Technology"
   }

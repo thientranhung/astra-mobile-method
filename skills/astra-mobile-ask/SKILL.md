@@ -1,6 +1,6 @@
 ---
 name: astra-mobile-ask
-description: Ask Astraler's mobile knowledge bases a question about the app you are building (a rule, a price, a screen, a data field, a decision, what changed recently) or about how the team works (playbooks, standards, how to read a metric). Answers say which KB they came from, where, and how settled they are (draft, in review, final). When the project KB has no answer, queues the question for the PM. Use when a developer, designer, backend engineer or QA needs a product fact and would otherwise ask the PM in Slack.
+description: Ask Astraler's mobile knowledge bases a question about the app you are building (a rule, a price, a screen, a data field, a decision, what changed recently) or about how the team works (playbooks, standards, how to read a metric). Answers say which KB they came from, where, and how settled they are (draft, in review, final). When the KB Prj has no answer, queues the question for the PM. Use when a developer, designer, backend engineer or QA needs a product fact and would otherwise ask the PM in Slack.
 argument-hint: "<question>"
 ---
 
@@ -8,9 +8,9 @@ argument-hint: "<question>"
 
 Answers questions from knowledge bases, read-only. There are two kinds, each its own MCP server:
 
-- **PM KB** (`astraler-pm-kb`): how Astraler works. Philosophy, playbooks, CPO guidance, how to
+- **KB PM** (`astraler-pm-kb`): how Astraler works. Philosophy, playbooks, CPO guidance, how to
   read data. Everyone loads it.
-- **Project KB** (`astraler-<slug>-kb`, one per app): what is true for one app. PRDs, decisions,
+- **KB Prj** (`astraler-<slug>-kb`, one per app): what is true for one app. PRDs, decisions,
   open points, taxonomy, the PM's answers. Only people on that project load it.
 
 Both have `search_knowledge`, `get_section`, `get_document` and `list_documents`. Only the project
@@ -21,28 +21,29 @@ Reply in the asker's language. Keep the team's terms (retention, paywall, PRD, s
 ## Workflow
 
 1. **Choose the KB.**
-   - About the app (a rule, a price, a screen, a field, a decision, an open point): the project KB.
-   - About how to work (a playbook, a standard, how to read a metric): the PM KB.
-   - Unclear, or the app question needs a method too: ask the project KB first, then the PM KB.
-   - **Project KB not loaded.** If the question is about the app and no `astraler-*-kb` server
+   - About the app (a rule, a price, a screen, a field, a decision, an open point): the KB Prj.
+   - About how to work (a playbook, a standard, how to read a metric): the KB PM.
+   - Unclear, or the app question needs a method too: ask the KB Prj first, then the KB PM.
+   - **KB Prj not loaded.** If the question is about the app and no `astraler-*-kb` server
      other than `astraler-pm-kb` is available, say so, answer nothing from memory, and tell the
      asker how to add it (the KB admin gives the slug):
      `claude mcp add --transport http astraler-<slug>-kb https://<slug>.kb.astraler.com/mcp`
-     then sign in through `/mcp`. If several project KBs are loaded and the asker did not say
-     which app, ask which one. Never pick for them.
+     then sign in through `/mcp` with the read key from the KB admin (or pass it as an
+     `Authorization: Bearer` header; never ask the asker to paste the key into the chat). If more than one KB Prj is
+     loaded and the asker did not say which app, ask which one. Never pick for them.
 2. **Search.** Call `search_knowledge` on the chosen KB. Read the top results with `get_section`
    on the same KB when a snippet is cut off. For "what changed lately" questions (an upgrade, a
-   revision, what is new) call the project KB's `recent_changes` (`since` as an ISO date, `limit`
+   revision, what is new) call the KB Prj's `recent_changes` (`since` as an ISO date, `limit`
    if the list is long) and quote the `changelog` entries: they are the PM's own explanation.
    Do not answer from memory or from general knowledge: if the KB does not say it, it is not a
    fact.
 3. **Say which KB each fact came from**, plus what the result itself carries, never a guess:
-   - **KB**: the PM KB or the project KB (name the project);
+   - **KB**: the KB PM or the KB Prj (name the project);
    - **maturity**: final, review, draft, superseded or unknown. Lead with final content. Draft
      and review content is shown with its label, never presented as settled. Superseded content
-     is named as superseded and not used as the answer. The PM KB returns null here: say "not
+     is named as superseded and not used as the answer. The KB PM returns null here: say "not
      stated", not "unknown";
-   - **kind** (project KB): card, ledger, source, warning or changelog, when it helps the reader
+   - **kind** (KB Prj): card, ledger, source, warning or changelog, when it helps the reader
      weigh the item;
    - **source**: the document and heading path, plus the Jira ticket when the text names one.
 4. **Unchecked sources.** A project result with `kind: source` and `read: false` is a document
@@ -53,16 +54,16 @@ Reply in the asker's language. Keep the team's terms (retention, paywall, PRD, s
    to the answer. Two sources that disagree: show both, say they disagree, and do not choose. An
    open point (`O-…`) is shown with who decides it.
 6. **No answer.** Say plainly that the KB does not have it. For an app question, call `ask_pm` on
-   the project KB with `question` and a short `context`: why it matters for the asker's work and
+   the KB Prj with `question` and a short `context`: why it matters for the asker's work and
    what was found nearby. Tell the asker the question went to the PM, and give the id it returned.
    Do not promise an answer time. If `ask_pm` fails, say why, and fall back to a short draft the
-   asker can post in the project's Slack channel. The PM KB has no `ask_pm`: for a how-to question
+   asker can post in the project's Slack channel. The KB PM has no `ask_pm`: for a how-to question
    it cannot answer, say so and point the asker to the PM.
 
 ## Errors
 
 Say what the KB said and never present an error as "no results". A sign-in or access error means
-the asker should sign in through `/mcp` as the KB admin instructed, or ask the KB admin for
+the asker should sign in through `/mcp` with the read key the KB admin issued, or ask the KB admin for
 access to that KB. Do not try another KB to get around it.
 
 ## Rules
