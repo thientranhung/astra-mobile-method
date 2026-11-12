@@ -87,3 +87,28 @@ Instance thử: staging hiện có (`astraler-pm-kb-staging`) dùng làm KB dự
 2. Deploy lên staging (Lumo), chạy 5 điểm.
 3. Anh Thiện duyệt: tạo instance thật cho dự án đầu tiên, deploy code mới lên `pm.kb.astraler.com` (chỉ khi code đổi phần dùng chung).
 4. Skill hai plugin dùng tool mới; phát hành plugin.
+
+## Hiện thực và kiểm thử (2026-11-12)
+
+Code KB Prj: `kb-prj/` của repo này (phiên KB port, 19 test). KB PM giữ Worker riêng trong repo `astraler-pm-knowledge-base`; hai bên **không** chung code. Bước 3 của thứ tự phát hành chỉ còn "tạo instance cho dự án đầu tiên".
+
+Khác bản hợp đồng ở trên, đã chấp nhận:
+
+1. Bốn tool chung không trả cùng dạng: KB PM trả text có `file_path`; KB Prj trả JSON `{results: [{kind, maturity, read?, source: {path, heading_path, section_id}, doc_title, snippet, score}], warnings, took_ms}`. Tham số tìm kiếm là `q`. Skill phải đọc được cả hai.
+2. `recent_changes` trả `{since, changes: [{at, path, heading_path, kind, maturity, change}], changelog: [{version, date, path, heading_path, body}]}`. Thời gian theo UTC. Worker dùng bảng `changes` (có cả mục bị xoá) thay cho cột `changed_at`; so mục theo tiêu đề, nên chèn một mục mới không làm các mục sau bị báo "added".
+3. Đăng nhập đọc: khoá trước, email sau (anh Thiện chốt). `API_KEY` của instance cũng đăng nhập đọc được, với tên `admin`.
+4. Biến `KB_NAME`; không có ảnh (`/ingest-image`); chỉ nhận `.md`; `maturity` mặc định `unknown`; cùng hash mà đổi `kind`/`maturity`/`read` thì `skipped` + `metadata_updated: true`.
+
+**Staging Lumo** (`astraler-lumo-kb-staging`, workers.dev, tài nguyên riêng, Vectorize và Workers AI thật). Đạt cả 5 điểm:
+
+| # | Kiểm | Kết quả |
+|---|---|---|
+| 1 | Đẩy, đẩy lại | 10 tài liệu, rồi 0 |
+| 2 | Hỏi qua MCP (header khoá đọc) "dùng thử miễn phí mấy ngày" | Ra cả 3 ngày (`prd-mobile`, draft) và 7 ngày (`prd-tong`, review), card `goi-tra-phi`, và cảnh báo I-001 |
+| 3 | Sửa §2 `prd-tong`, thêm bản 0.1.1 vào CHANGELOG, đẩy | `recent_changes` trả đúng "2. Gói trả phí" `changed` và bản 0.1.1 |
+| 4 | `ask_pm` → `kb.py pull-questions` → PM trả lời A-001 → đẩy | Q-001 với `asked_by = lumo-dev-team`; câu hỏi được đóng |
+| 5 | KB PM | Không đụng tới |
+
+Lỗi chỉ thấy khi chạy thật, đã sửa: Cloudflare chặn User-Agent mặc định `Python-urllib` (lỗi 1010); `kb.py` giờ gửi `astraler-kb.py/1`.
+
+Chưa kiểm: luồng dán khoá qua trang `/authorize` (OAuth), Figma và Claude Design có nhận header cố định không.
