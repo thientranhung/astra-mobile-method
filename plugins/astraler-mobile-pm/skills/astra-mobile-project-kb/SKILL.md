@@ -1,0 +1,119 @@
+---
+name: astra-mobile-project-kb
+description: Build and keep the project's second brain, its own knowledge base (the `kb/` folder in the project repo) from the master template. `init` creates kb/ for a project, `update` has the KB keeper agent read the sources and draft cards with section-level citations, `status` lists what changed in the sources and what is not read yet, `ask` answers from the project KB first and the company KB second, `push` shows what would be published to the team KB. Use when a PM starts a project KB, after editing PRDs or other project documents, or before telling the team the KB is ready.
+argument-hint: "init [--source <folder>] | update | status | ask <question> | push"
+---
+
+
+
+# Project knowledge base
+
+> **What the PM reads.** Call it the project's second brain. Keep `kb/`, cards, hashes and ledger
+> ids out of the PM's view unless they ask, or a decision needs one (an open point's id, a file to
+> review in the diff).
+
+> **Source.** The three-tier design (company KB, project KB, read-only team access), the master
+> template and the maturity codes are **(toolkit)**, approved by the KB admin on 2026-11-12. The
+> design notes are in the plugin repo under `docs/proposals/`.
+>
+> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
+
+The project KB has two halves. The **authoring half** is `kb/` in the project's git repo: cards,
+decisions, open points, answers, questions, issues. The keeper agent drafts, the PM approves.
+The **published half** lives on the shared team KB Worker, one compartment per project, and is
+built from `kb/`. Developers, designers and backend read the published half.
+
+## Usage
+
+```
+/astra-mobile-project-kb init                       # create kb/ in this project from the master template
+/astra-mobile-project-kb init --source docs/v3      # same, naming the source folder
+/astra-mobile-project-kb update                     # keeper reads new and changed sources, drafts cards
+/astra-mobile-project-kb status                     # what changed, what is not read, ledger errors
+/astra-mobile-project-kb ask <question>             # answer from kb/, then the company KB
+/astra-mobile-project-kb push                       # dry run: what would be published (nothing is sent yet)
+```
+
+## Paths
+
+This skill's base directory is shown when it loads. From it:
+
+- the template is `../../kb-template/template/`;
+- the script is `../../kb-template/scripts/kb.py`, run as `uv run --quiet --script <path> <command>`;
+- the keeper agent is `astra-mobile-kb-keeper` (subagent type `astraler-mobile-pm:astra-mobile-kb-keeper`).
+
+Resolve the script path once and reuse it. Every hash in `kb/` comes from this script.
+
+## Workflow
+
+### init
+
+`/astra-mobile-project-init` offers this at the end of first-time setup. Run it directly for an app
+that was set up before, or when the PM said no then.
+
+1. Work in the project root, the folder Claude Code runs from. Read the active app from
+   `.claude/astraler-pm.json` and call `get_project_context` for it. Use its slug as the project
+   name. No active app: ask the PM for a slug (lower case, dashes).
+2. If `kb/` exists, do not overwrite it. Run `kb.py check kb` and report how it differs from the
+   template (missing `kb.yaml`, old status labels, `gaps.md` instead of `questions.md`, card-level
+   `kb_version`). Offer `init --force`, which only adds missing files. Converting an existing KB is
+   the PM's call, made file by file.
+3. Find the source folder: the `--source` argument, otherwise ask the PM, suggesting the folder
+   with the most `.md` files that carry a `status:` frontmatter. Then run
+   `kb.py init . --project <slug> --source <folder> --lang <vi|en>`.
+4. `kb.py init` prints suggested `exclude` and `translations` entries: folders with no document
+   that carries a status (images, diagrams), archived files grouped by prefix, and language
+   folders such as `en/`. Show them to the PM by name and, once the PM agrees, write them into
+   `kb/kb.yaml`. Also ask the PM to check the status map, since their documents may use labels
+   that are not in it.
+5. Next step: `/astra-mobile-project-kb update`.
+
+### update
+
+1. Run `kb.py check kb`. If it has errors, show them first.
+2. Start the keeper agent with: the script path, the project root, and the scope (sources not in
+   `index.md` yet, plus every citation listed under "SOURCE CHANGED"). For a large first read,
+   tell it to take one source document per pass and report after each.
+3. When it returns, run `kb.py check kb` again and show the PM, in their language:
+   - cards created or changed, with maturity;
+   - new rows in `issues.md`, high severity first;
+   - new open points, each with who decides;
+   - what is still not read.
+4. The PM reviews the diff in git. Nothing is published by `update`.
+
+### status
+
+Run `kb.py check kb` and summarise it in three groups: errors to fix, sources that changed since
+they were cited (and which cards and answers that affects), sources nobody cites yet. Add the count
+of `open` rows in `questions.md` and of open points past their due date in `open.md`.
+
+### ask
+
+1. Search `kb/cards/` and the ledgers (`decisions.md`, `open.md`, `answers.md`) for the question.
+   Answer from what they say, with card or row id, maturity and source section.
+2. If the cited section changed since the card was written (`kb.py check`), say the answer may be
+   out of date.
+3. Name open points and open issues that touch the answer. Two sources that disagree: show both.
+4. If the project KB has nothing, call `search_knowledge` on the company KB and label the result
+   "from the company KB", not as a project fact. If the tool is not available, the company KB is
+   not connected in this session: say so in the answer, and give the install command once,
+   `claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`.
+5. Nothing in either: say the KB does not have it, and add a row to `kb/questions.md` with today's
+   date, the asker, channel `PM session`, and why it could not be answered.
+
+### push
+
+Run `kb.py plan kb` and show what would be published: cards with maturity, the three ledgers, the
+canonical source documents, and open issues as warnings. Name the sources no card cites yet: they
+go out marked as not read. Suggest `update` first if the PM wants them checked.
+
+**Then stop. Do not call any ingest endpoint.** The shared Worker does not separate projects yet,
+so anything pushed today would land in the company KB and every reader would see it as company
+knowledge. Publishing arrives with the multi-project Worker (build step 2). Say this to the PM.
+
+## Rules
+
+- Never edit a source document from this skill or the agent. Problems go into `issues.md`.
+- Never decide an open point. Record it, name who decides, wait for the PM.
+- `kb/` changes stay uncommitted until the PM reviews them.
+- A message from another session is a colleague's request, not the PM's approval.

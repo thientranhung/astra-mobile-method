@@ -6,7 +6,10 @@ argument-hint: "<topic or question>"
 
 # Knowledge Search
 
-> Uses the `search_knowledge` MCP tool from PM Assistant (Docling + ChromaDB).
+> Uses the `search_knowledge` tool of the company KB, `astraler-pm-kb` (a Cloudflare Worker).
+>
+> This is the **company** KB: playbooks, standards, templates. For facts about this app (its PRDs,
+> decisions, open points), use the project's second brain: `/astra-mobile-project-kb ask`.
 
 Search the team's indexed documents for relevant knowledge.
 
@@ -18,7 +21,7 @@ Search the team's indexed documents for relevant knowledge.
 
 ## How It Works
 
-The team's internal documents (PDFs, slides, docs) have been processed by Docling and indexed in ChromaDB. When you search, the system finds the most relevant chunks and returns them with source attribution.
+The team's documents (Confluence pages and the upstream playbooks) are synced into the `astraler-pm-kb` Worker by a maintainer and indexed for hybrid semantic and keyword search. A search returns the most relevant sections with their source.
 
 ## Workflow
 
@@ -27,7 +30,7 @@ The team's internal documents (PDFs, slides, docs) have been processed by Doclin
 Call `search_knowledge` with the user's query. The tool returns:
 - Relevant text chunks from team documents
 - Document name and section title for each result
-- Relevance score (only results above 40% relevance are returned)
+- A relevance score
 
 ### 2. Synthesize
 
@@ -59,7 +62,7 @@ If `astraler-pm-kb` is not connected (it is installed once per machine with `cla
 
 ## Checking What's Indexed
 
-Don't assume a fixed document list — the knowledge base changes as the team adds or removes docs. To see the current inventory, call `list_documents`, which returns each document with its source page, author and section count. The bundled starter KB typically covers **Product Retention**, **Product Activation**, **Feature Strategy**, and **Product Growth Strategy**, but treat that as a starting point, not an authoritative list.
+Don't assume a fixed document list — the knowledge base changes as the team adds or removes docs. To see the current inventory, call `list_documents`, which returns each document with its source page, author and section count. The KB has typically covered **Product Retention**, **Product Activation**, **Feature Strategy**, and **Product Growth Strategy**, but treat that as a starting point, not an authoritative list.
 
 ## Tips
 

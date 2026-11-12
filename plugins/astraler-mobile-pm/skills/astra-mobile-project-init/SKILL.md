@@ -457,6 +457,27 @@ tell the PM:
    One folder = one app. For a second app, use another folder.
 ```
 
+### Step 9b: Offer the project's second brain
+
+First-time setup only, and only when the working folder has no `kb/` yet. In `refresh` and `fill`
+mode, skip this step.
+
+Look for the project's documents: the folder with the most `.md` files that carry a `status:`
+frontmatter (often `docs/` or `docs/<version>/`). None found: skip the offer and mention
+`/astra-mobile-project-kb init` in the summary for later.
+
+Ask in plain words, in the PM's language, without `kb/`, cards or hashes. For example:
+
+> Create a second brain for this project? I'll read the documents in `<folder>`, sum them up with a
+> source for every line, and list what is still open and where documents disagree. Developers,
+> designers and backend will then be able to ask it through MCP instead of asking you. Team access
+> opens when the shared KB is ready; until then it stays on this machine and I keep it up to date.
+
+- **Yes:** follow `/astra-mobile-project-kb` `init` with that folder as the source, then its first
+  `update`. Report what was read and what needs the PM's decision.
+- **No:** nothing changes. The documents stay plain markdown and every other skill works as before.
+  Say that `/astra-mobile-project-kb init` builds it any time later, from the documents as they are then.
+
 ### Step 10: Output summary
 
 End with:
@@ -486,7 +507,7 @@ candidate flows and note that `/astra-mobile-weekly-report` will skip its Key Ev
 
 Next steps:
   1. Start a new session in this folder (Step 9 wrote the active_app pointer)
-  2. Sync team KB: chat "sync knowledge base"
+  2. Project second brain: <built from <folder> | not built — /astra-mobile-project-kb init when wanted>
   3. Start using skills — they read the manifest automatically:
      - /astra-mobile-data-taxonomy <feature> → defines events, uses saved flows
      - /astra-mobile-user-persona → grounds personas in the app's flows

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KB ba tầng · xem nhanh</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; color: #2d3142; background: #f5f5f5; margin: 0; padding: 2.5rem 1.5rem; }
+  main { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 2rem; font-weight: 600; margin: 0 0 0.25rem; }
+  h2 { font-size: 1.35rem; font-weight: 600; margin: 2.5rem 0 0.5rem; }
+  p { margin: 0.5rem 0; max-width: 75ch; }
+  .sub { color: #4f5d75; }
+  .box { background: #fff; border: 1px solid rgba(45,49,66,0.12); border-radius: 6px; padding: 1.25rem; margin: 1rem 0; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 15px; }
+  th, td { text-align: left; padding: 0.55rem 0.75rem; border: 1px solid rgba(45,49,66,0.12); vertical-align: top; }
+  th { background: #ececec; font-weight: 600; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 0.9em; }
+  .ok { color: #1a7f37; font-weight: 600; } .warn { color: #bf4520; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kho kiến thức ba tầng: xem nhanh</h1>
+  <p class="sub">Bản nháp ngày 2026-11-12. Chi tiết: <code>kb-3-tang.md</code> và <code>kb-master-template.md</code>. Chưa có gì được thay đổi trong repo, ở Spark hay trên Cloudflare.</p>
+
+  <h2>1. Ai ghi, ai đọc</h2>
+  <div class="box"><pre class="mermaid">
+flowchart TB
+  subgraph T1["Tầng 1 · KB mobile công ty"]
+    HUNG["Chủ KB<br/>(đề xuất: anh Hùng)"] -->|sync| CKB[("Playbook, chuẩn,<br/>template")]
+  end
+  subgraph PRJ["Thư mục dự án (git) · ví dụ Spark"]
+    DOCS["Tài liệu gốc<br/>docs/"] --> KEEP["Agent giữ KB<br/>PM duyệt"] --> KB["kb/<br/>card · quyết định · điểm mở<br/>câu trả lời · mâu thuẫn"]
+  end
+  subgraph CF["Một Worker chung · mỗi dự án một ngăn"]
+    PKB[("KB dự án")]
+    Q[("Hàng câu hỏi")]
+  end
+  KB -->|"PM đẩy lên<br/>(chỉ phần đã đổi)"| PKB
+  TEAM["Dev · Designer · Backend<br/>hỏi qua Slack hoặc MCP"] -->|hỏi| PKB
+  PKB -.->|tìm tiếp| CKB
+  TEAM -->|chưa có đáp án| Q
+  Q -.->|"báo PM qua Slack"| KEEP
+  KB -.->|đề xuất bài học| HUNG
+  </pre></div>
+
+  <h2>2. Một câu hỏi của dev đi thế nào</h2>
+  <div class="box"><pre class="mermaid">
+sequenceDiagram
+  participant D as Dev (Slack)
+  participant K as KB dự án
+  participant C as KB công ty
+  participant P as PM
+  D->>K: Giá coin từng loại là bao nhiêu?
+  K->>K: Tìm trong ngăn Spark
+  alt Có đáp án
+    K-->>D: Trả lời + nguồn + độ chín (ví dụ: gửi duyệt)
+  else Dự án chưa có
+    K->>C: Tìm tiếp ở KB công ty
+    C-->>D: Trả lời, ghi rõ "từ KB công ty"
+  else Cả hai chưa có
+    K-->>D: "KB chưa có, đã chuyển cho PM"
+    K->>P: Tin nhắn Slack: có câu hỏi mới
+    P->>K: Trả lời, duyệt, đẩy vào KB
+    K-->>D: Báo lại trong thread gốc
+  end
+  </pre></div>
+
+  <h2>3. Độ chín của một nội dung</h2>
+  <div class="box"><pre class="mermaid">
+stateDiagram-v2
+  direction LR
+  [*] --> Nháp
+  Nháp --> GửiDuyệt: PM gửi review
+  GửiDuyệt --> Nháp: bị trả lại
+  GửiDuyệt --> Chốt: được duyệt
+  Chốt --> ĐãThayThế: có bản mới
+  KhôngRõ --> Nháp: PM xác nhận
+  KhôngRõ --> Chốt: PM xác nhận
+  note right of KhôngRõ: Nguồn không ghi trạng thái
+  </pre></div>
+  <p>Độ chín gắn được tới từng mục hoặc từng dòng. Đội luôn thấy độ chín kèm câu trả lời; mặc định ưu tiên nội dung đã chốt.</p>
+
+  <h2>4. Trong thư mục <code>kb/</code> có gì</h2>
+  <table>
+    <tr><th>File</th><th>Giữ gì</th><th>Ai ghi</th></tr>
+    <tr><td><code>cards/</code></td><td>Tóm lược theo chủ đề, mỗi ý dẫn nguồn tới từng mục</td><td>Agent soạn, PM duyệt</td></tr>
+    <tr><td><code>decisions.md</code></td><td>Đã chốt gì, ai chốt, lý do, phương án bị bỏ</td><td>PM</td></tr>
+    <tr><td><code>open.md</code></td><td>Điểm chưa chốt: ai chốt, hạn, số tạm, mã Jira</td><td>PM</td></tr>
+    <tr><td><code>answers.md</code></td><td>Câu trả lời của PM cho đội</td><td>PM</td></tr>
+    <tr><td><code>questions.md</code></td><td>Câu hỏi KB chưa trả lời được, ai hỏi, kênh nào</td><td>Tự động từ hàng câu hỏi</td></tr>
+    <tr><td><code>issues.md</code></td><td>Mâu thuẫn giữa các tài liệu gốc</td><td>Agent phát hiện</td></tr>
+  </table>
+
+  <h2>5. Cloudflare có đủ sức làm KB không</h2>
+  <table>
+    <tr><th>Hạng mục</th><th>Thực tế (tài liệu Cloudflare, xem ngày 2026-11-12)</th><th>Đánh giá</th></tr>
+    <tr><td>Sức chứa</td><td>Mỗi index tối đa 20 triệu vector và 50.000 ngăn (namespace). 10 app, mỗi app vài nghìn mục, dùng chưa tới 1%.</td><td class="ok">Thừa</td></tr>
+    <tr><td>Tách dự án</td><td>Mỗi dự án một namespace; lọc trước khi tìm, nên kết quả của app này không lẫn sang app khác.</td><td class="ok">Đủ</td></tr>
+    <tr><td>Embedding đang dùng</td><td><code>bge-m3</code>, đa ngôn ngữ, có tiếng Việt. Đo trên KB công ty: tài liệu đúng nằm trong 5 kết quả đầu 100%, đứng đầu 90%.</td><td class="ok">Đủ</td></tr>
+    <tr><td>Tiếng Việt ở mức mục</td><td>Mục đúng đứng đầu chỉ 61%.</td><td class="warn">Điểm yếu</td></tr>
+    <tr><td>Model thay thế có sẵn</td><td><code>embeddinggemma-300m</code> (Google, hơn 100 ngôn ngữ, đang beta) và <code>qwen3-embedding-0.6b</code>. Chưa đo trên dữ liệu của mình.</td><td>Thử được</td></tr>
+    <tr><td>Xếp hạng lại</td><td>Có <code>bge-reranker-base</code>. Model này chủ yếu cho tiếng Anh và tiếng Trung, nên với tiếng Việt phải đo mới biết.</td><td>Thử được</td></tr>
+    <tr><td>Đăng nhập bằng email công ty</td><td>Cloudflare Access làm được việc này. Chưa kiểm tra trên tài khoản công ty và chưa thử với MCP.</td><td class="warn">Chưa kiểm chứng</td></tr>
+  </table>
+  <p>Kết luận: hạ tầng đủ. Chỗ cần đầu tư là chất lượng lớp card và việc đo, không phải đổi nền tảng. Bộ câu hỏi đo đã có sẵn, nên thử model khác hay thêm bước xếp hạng lại đều so được bằng số.</p>
+</main>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'neutral', themeVariables: { fontSize: '15px' } });
+</script>
+</body>
+</html>

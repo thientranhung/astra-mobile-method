@@ -5,8 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repo is
 
 This is **not** a typical application codebase. It is the distribution repo for the
-**`astraler-mobile-pm` Claude Code plugin**, an AI toolkit for mobile Product Managers: 41 skills
-and 1 command, a plugin/marketplace manifest, the team document standards, and a validator. There
+**`astraler-mobile-pm` Claude Code plugin**, an AI toolkit for mobile Product Managers: 42 skills
+and 1 command, one agent, a plugin/marketplace manifest, the team document standards, and a validator. There
 is no application to build or run, and no test suite.
 
 It was ported from the Claude Desktop plugin `mobile-pm` (v1.x). The original lives untouched at
@@ -24,6 +24,15 @@ Everything ships from **this one repo** (decided 2026-11-11; there is no second 
   The inner package keeps the name `pm_assistant` so upstream fixes can still be ported by hand.
 - **`kb/`:** the `astraler-pm-kb` knowledge base Worker on Cloudflare, with its sync, image and eval
   scripts. See `kb/README.md`.
+- **Project KB (authoring half):** `plugins/astraler-mobile-pm/kb-template/` (the master `kb/`
+  template, and `scripts/kb.py`, the one place section hashes are computed), the
+  `/astra-mobile-project-kb` skill and the `agents/astra-mobile-kb-keeper.md` agent. A project's `kb/`
+  lives in that project's git repo. Design: `docs/proposals/kb-3-tang.md`,
+  `kb-master-template.md`, `actor-va-thu-muc.md`. Test the script:
+  `uv run --with pytest --with pyyaml pytest -q plugins/astraler-mobile-pm/kb-template/tests`.
+- **`plugins/astraler-mobile-team/`:** the thin read-only plugin for developers, designers, backend
+  and QA (the KB's remote MCP plus `/astra-mobile-ask`). Not for rollout until the Worker has project
+  compartments and Google sign-in (build step 2).
 
 ## Upstream (Hùng Hoàng's repos): port updates by hand
 
@@ -160,6 +169,11 @@ session, with no re-run of `/astra-mobile-project-init`.
 - **Review lenses are named by role, never by person** (`astra-mobile-ceo`, `-cpo`, `-da`). Skills cite
   sources by role and document title, not by name. A new lens is a skill plus an entry in
   `plugins/astraler-mobile-pm/lenses/registry.yaml`; `/astra-mobile-review-board` reads that list.
+- `/astra-mobile-project-kb push` is a dry run on purpose. The Worker has no project column yet, so a real
+  push would put project content into the company KB. Do not wire it to `/ingest-doc` before step 2.
+- The validator also scans `agents/`, the team plugin's skills and `kb-template/template/README.md`.
+  An unknown `/astra-mobile-…` reference is an error; other unknown `/slash` names are warnings,
+  since they may come from a co-installed plugin. `--quiet` hides warnings.
 - The plugin is meant to be installed per mobile project folder (`--scope local` or `project`). The
   session hook loads the PM rules only where `.claude/astraler-pm.json` exists.
 

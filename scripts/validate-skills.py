@@ -229,10 +229,17 @@ def main(quiet: bool = False) -> int:
 
     skill_names = sorted(d.name for d in SKILLS_DIR.iterdir() if (d / "SKILL.md").is_file())
     command_names = sorted(f.stem for f in COMMANDS_DIR.glob("*.md")) if COMMANDS_DIR.is_dir() else []
-    known_slash = set(skill_names) | set(command_names)
+    # The thin team plugin and the plugin's agents ship from this repo too.
+    team_skills_dir = ROOT / "plugins" / "astraler-mobile-team" / "skills"
+    team_skills = sorted(d.name for d in team_skills_dir.iterdir() if (d / "SKILL.md").is_file()) if team_skills_dir.is_dir() else []
+    agents = sorted((PLUGIN / "agents").glob("*.md")) if (PLUGIN / "agents").is_dir() else []
+    known_slash = set(skill_names) | set(command_names) | set(team_skills)
 
     docs = [(n, SKILLS_DIR / n / "SKILL.md") for n in skill_names]
     docs += [(f"commands/{n}", COMMANDS_DIR / f"{n}.md") for n in command_names]
+    docs += [(n, team_skills_dir / n / "SKILL.md") for n in team_skills]
+    docs += [(f"agents/{f.stem}", f) for f in agents]
+    docs += [("shared/kb-template-README", PLUGIN / "kb-template" / "template" / "README.md")]
     # Shared docs sixteen skills link to and nothing was checking. A corrupted
     # MEASURING-REVENUE.md shipped at 98,000 lines precisely because the sweep
     # stopped at the skill files.
@@ -287,7 +294,7 @@ def main(quiet: bool = False) -> int:
         else:
             fm = text.split("---", 2)[1]
             m = FM_NAME_RE.search(fm)
-            if name.startswith("commands/"):
+            if name.startswith(("commands/", "agents/")):
                 # Commands take their name from the filename; `name:` is optional.
                 if m and m.group(1) != name.split("/")[-1]:
                     errors.append(f"{rel}: frontmatter name '{m.group(1)}' != filename '{name.split('/')[-1]}'")
@@ -350,6 +357,12 @@ def main(quiet: bool = False) -> int:
 
             for ref in SLASH_RE.findall(line):
                 if ref in known_slash or ref in EXTERNAL_COMMANDS:
+                    continue
+                if ref.startswith("astra-mobile-"):
+                    # Our own prefix: no other plugin can supply it, so it is a typo or a rename.
+                    near = difflib.get_close_matches(ref, known_slash, n=1, cutoff=0.6)
+                    errors.append(f"{rel}:{i}: `/{ref}` does not exist"
+                                  + (f"; did you mean `/{near[0]}`?" if near else ""))
                     continue
                 warnings.append(
                     f"{rel}:{i}: `/{ref}` is not a mobile-pm command — confirm it "

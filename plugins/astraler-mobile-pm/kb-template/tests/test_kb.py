@@ -1,0 +1,182 @@
+"""Run: uv run --with pytest --with pyyaml pytest -q plugins/astraler-mobile-pm/kb-template/tests"""
+import sys
+import unicodedata
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import kb  # noqa: E402
+
+DOC = """---
+status: gửi duyệt
+---
+
+Lời mở đầu.
+
+# Spark · PRD
+
+## 1. Spark là gì
+
+Một app.
+
+### Ai dùng
+
+Người trẻ.
+
+## 2. Mobile app
+
+```md
+# not a heading
+```
+
+### Mua coin
+
+Gói 100 coin.
+
+## 7. Bản đầu không làm
+
+Không có web.
+
+## Admin {#admin}
+
+### Mua coin
+
+Admin xem giao dịch.
+"""
+
+
+def write(tmp, name, text, newline="\n"):
+    p = tmp / name
+    p.write_bytes(text.replace("\n", newline).encode("utf-8"))
+    return p
+
+
+def test_ids_and_fences(tmp_path):
+    d = kb.parse_doc(write(tmp_path, "a.md", DOC))
+    ids = list(d.sections)
+    assert ids[:5] == ["_preamble", "Spark · PRD", "Spark · PRD (lead)", "§1", "§1 (lead)"]
+    assert "not a heading" not in ids
+    assert "§2 › Mua coin" in ids and "Admin › Mua coin" in ids
+    assert "Admin" in ids
+
+
+def test_editing_one_section_leaves_siblings(tmp_path):
+    a = kb.parse_doc(write(tmp_path, "a.md", DOC))
+    b = kb.parse_doc(write(tmp_path, "b.md", DOC.replace("Không có web.", "Không có web, không có iPad.")))
+    assert a.sections["§7"].hash != b.sections["§7"].hash
+    assert a.sections["§2"].hash == b.sections["§2"].hash
+    assert a.sections["§1"].hash == b.sections["§1"].hash
+    assert a.sections["Spark · PRD"].hash != b.sections["Spark · PRD"].hash  # parent includes §7
+
+
+def test_subsection_change_moves_parent(tmp_path):
+    a = kb.parse_doc(write(tmp_path, "a.md", DOC))
+    b = kb.parse_doc(write(tmp_path, "b.md", DOC.replace("Gói 100 coin.", "Gói 200 coin.")))
+    assert a.sections["§2"].hash != b.sections["§2"].hash
+    assert a.sections["§7"].hash == b.sections["§7"].hash
+
+
+def test_frontmatter_only_moves_file_hash(tmp_path):
+    a = kb.parse_doc(write(tmp_path, "a.md", DOC))
+    b = kb.parse_doc(write(tmp_path, "b.md", DOC.replace("gửi duyệt", "chốt")))
+    assert a.file_hash != b.file_hash
+    assert all(a.sections[k].hash == b.sections[k].hash for k in a.sections)
+
+
+def test_crlf_nfd_trailing_space_same_hash(tmp_path):
+    a = kb.parse_doc(write(tmp_path, "a.md", DOC))
+    nfd = unicodedata.normalize("NFD", DOC).replace("Một app.", "Một app.   ")
+    b = kb.parse_doc(write(tmp_path, "b.md", nfd, newline="\r\n"))
+    assert a.file_hash != "" and {k: s.hash for k, s in a.sections.items()} == {k: s.hash for k, s in b.sections.items()}
+
+
+def test_init_and_check(tmp_path):
+    root = tmp_path / "proj"
+    (root / "docs").mkdir(parents=True)
+    src = write(root / "docs", "prd.md", DOC)
+    kbdir = kb.init(root, "demo", ["docs"], "vi", False)
+    cfg = kb.load_config(kbdir)
+    r = kb.check(cfg)
+    assert r.errors == [] and r.stale == []
+    assert any("not cited" in w for w in r.warnings)
+
+    h2 = kb.section_hash(kb.parse_doc(src), "§2")
+    (kbdir / "cards" / "coin.md").write_text(
+        f"---\nid: coin\ntopic: coin\nstatus: final\nupdated: 2026-11-12\nsources:\n"
+        f"  - file: docs/prd.md\n    section: \"§2\"\n    hash: {h2}\n---\n\n- Gói 100 coin [open O-001]\n",
+        encoding="utf-8")
+    r = kb.check(cfg)
+    assert any("O-001" in e for e in r.errors)  # open point not in open.md
+    assert any("above its least mature" in w for w in r.warnings)  # final > review
+
+    with (kbdir / "open.md").open("a", encoding="utf-8") as f:
+        f.write(f"| O-001 | Giá gói? | 100 | | PM | | | docs/prd.md#§2@{h2} | open |\n")
+    assert kb.check(cfg).errors == []
+
+    src.write_text(DOC.replace("Gói 100 coin.", "Gói 200 coin."), encoding="utf-8")
+    stale = kb.check(cfg).stale
+    assert len(stale) == 2 and all("§2" in s for s in stale)  # the card and the open point
+
+
+def test_bad_ledger_status(tmp_path):
+    root = tmp_path / "p"
+    root.mkdir()
+    kbdir = kb.init(root, "demo", ["docs"], "vi", False)
+    with (kbdir / "questions.md").open("a", encoding="utf-8") as f:
+        f.write("| Q-001 | 2026-11-12 | dev | Slack | ? | | maybe |\n| Q-001 | 2026-11-12 | dev | Slack | ? | | answered → A-001 |\n")
+    errs = kb.check(kb.load_config(kbdir)).errors
+    assert any("status `maybe`" in e for e in errs)
+    assert any("used twice" in e for e in errs)
+    assert any("A-001" in e for e in errs)
+
+
+def test_init_refuses_existing(tmp_path):
+    (tmp_path / "kb").mkdir()
+    try:
+        kb.init(tmp_path, "demo", ["docs"], "vi", False)
+    except SystemExit as e:
+        assert "already exists" in str(e)
+    else:
+        raise AssertionError("init overwrote an existing kb/")
+
+
+def test_legacy_kb_and_label_markers(tmp_path):
+    root = tmp_path / "old"
+    (root / "kb" / "cards").mkdir(parents=True)
+    (root / "kb" / "gaps.md").write_text("| ID |\n|---|\n", encoding="utf-8")
+    (root / "kb" / "cards" / "c.md").write_text(
+        "---\nid: c\ntopic: t\nstatus: tạm\nupdated: 2026-11-12\nsources: []\n---\n- Giá 100 [tạm] và [chốt 05/11]; [link](x.md); [final 2026-11-05 · a.md §1]\n",
+        encoding="utf-8")
+    r = kb.check(kb.load_config(root / "kb", required=False))
+    assert any("kb.yaml: missing" in e for e in r.errors)
+    assert any("gaps.md" in w for w in r.warnings)
+    assert any("status `tạm`" in e for e in r.errors)
+    marks = [e for e in r.errors if "line marker" in e]
+    assert len(marks) == 2  # [tạm] and [chốt …]; the link and the [final …] marker pass
+    kb.init(root, "old", ["docs"], "vi", force=True)
+    assert (root / "kb" / "kb.yaml").is_file() and (root / "kb" / "gaps.md").is_file()
+
+
+def test_lead_is_narrow(tmp_path):
+    a = kb.parse_doc(write(tmp_path, "a.md", DOC))
+    b = kb.parse_doc(write(tmp_path, "b.md", DOC.replace("Gói 100 coin.", "Gói 200 coin.")))
+    assert a.sections["Spark · PRD"].hash != b.sections["Spark · PRD"].hash
+    assert a.sections["Spark · PRD (lead)"].hash == b.sections["Spark · PRD (lead)"].hash
+    assert "Admin (lead)" in a.sections and "§7 (lead)" not in a.sections
+
+
+def test_bad_yaml_card_and_suggest(tmp_path):
+    root = tmp_path / "p"
+    (root / "docs" / "en").mkdir(parents=True)
+    (root / "docs" / "img").mkdir()
+    (root / "docs" / "diagrams").mkdir()
+    (root / "docs" / "diagrams" / "style.md").write_text("# no status\n", encoding="utf-8")
+    for n in ("ban-giao-a.md", "ban-giao-b.md"):
+        (root / "docs" / n).write_text("---\nstatus: archived\n---\n# x\n", encoding="utf-8")
+    write(root / "docs", "prd.md", DOC)
+    kbdir = kb.init(root, "demo", ["docs"], "vi", False)
+    cfg = kb.load_config(kbdir)
+    s = kb.suggest(cfg)
+    assert set(s["exclude"]["docs"]) == {"img", "diagrams", "ban-giao-*"}
+    assert s["translations"] == [{"lang": "en", "path": "docs/en"}]
+    (kbdir / "cards" / "c.md").write_text("---\nid: c\ntopic: coin: gói\n---\n", encoding="utf-8")
+    assert any("not valid YAML" in e for e in kb.check(cfg).errors)

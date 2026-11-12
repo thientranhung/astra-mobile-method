@@ -1,7 +1,7 @@
 # astraler-mobile-pm
 
 A toolkit for Astraler's mobile Product Managers in [Claude Code](https://docs.claude.com/en/docs/claude-code).
-It has 41 skills and 1 command covering the PM workflow: discovery, triage, strategy, business case,
+It has 42 skills and 1 command covering the PM workflow: discovery, triage, strategy, business case,
 personas, quarterly bets, PRDs, sprint planning, experiments, ASO, reviews, release notes and weekly
 reporting.
 
@@ -84,10 +84,12 @@ More lenses (engineering lead, design, marketing…) are added through `lenses/r
 `/astra-mobile-metric-investigation` · `/astra-mobile-first-product-analysis` · `/astra-mobile-experiment-analysis` · `/astra-mobile-data-taxonomy` ·
 `/astra-mobile-outcome-breakdown`
 
-### Reporting & setup (5)
+### Reporting & setup (6)
 
 `/astra-mobile-weekly-report` · `/astra-mobile-knowledge-search` · `/astra-mobile-project-init` · `/astra-mobile-audit-skills` ·
-`/astra-mobile-sync-standards` (pull a team document from Confluence into `standards/`)
+`/astra-mobile-sync-standards` (pull a team document from Confluence into `standards/`) ·
+`/astra-mobile-project-kb` (the project's second brain: init, update, status, ask, push. A background
+agent, `astra-mobile-kb-keeper`, does the reading; PMs never call it themselves)
 
 ## Shared rules every skill links to
 
