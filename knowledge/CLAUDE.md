@@ -1,8 +1,8 @@
 # CLAUDE.md
 
-This repo is **astraler-pm-knowledge-base**: the content and the infrastructure of `astraler-pm-kb`,
+This folder (`knowledge/` in the **astra-mobile-method** repo, imported from `astraler-pm-knowledge-base` on 2026-11-13) holds the content and the infrastructure of the PM knowledge base (MCP name `astra-mobile-knowledge`; the Worker and its Cloudflare resources are still named `astraler-pm-kb`, at `pm.kb.astraler.com`, until the planned cut-over),
 Astraler's PM knowledge base on Cloudflare (`https://pm.kb.astraler.com`). The PM plugin
-(`../astraler-mobile-pm`) and the team plugin (`../astraler-mobile-team`) read it over MCP.
+(`../plugins/astra-mobile-method`) and the team plugin (`../plugins/astra-mobile-team`) read it over MCP.
 
 The KB admin (anh Thiện) runs this repo. Reply in Vietnamese.
 
@@ -20,7 +20,7 @@ The KB admin (anh Thiện) runs this repo. Reply in Vietnamese.
   never mixed into this KB.
 - `sync/`, `images/`, `eval/`: see `README.md`.
 
-## Updating content: `/kb-update`
+## Updating content: `/knowledge-update`
 
 Pull upstream → diff since the synced commit → copy into `content/upstream/` → dry run → **stop for
 the admin's approval** → push → eval → commit. Never push to the Worker without that approval.
@@ -33,7 +33,7 @@ the admin's approval** → push → eval → commit. Never push to the Worker wi
 - Deploying the Worker, migrations and real syncs change the live KB: ask first.
 - Do not upload to `/ingest-doc` by hand; anything not in `content/` is deleted by the next sync.
 - When an MCP tool is added or renamed in `worker/src/index.ts`, refresh the plugin repo's contract:
-  `node scripts/export-tools.mjs > ../astraler-mobile-pm/scripts/kb-tools.json`, then run the plugin's validator.
+  `node scripts/export-tools.mjs > ../scripts/knowledge-tools.json`, then run the plugin's validator.
 
 ## Commands
 

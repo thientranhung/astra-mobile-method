@@ -8,9 +8,9 @@ argument-hint: "<question>"
 
 Answers questions from knowledge bases, read-only. There are two kinds, each its own MCP server:
 
-- **The PM knowledge base** (`astraler-pm-kb`): how Astraler works. Philosophy, playbooks, CPO guidance, how to
+- **The PM knowledge base** (`astra-mobile-knowledge`): how Astraler works. Philosophy, playbooks, CPO guidance, how to
   read data. Everyone loads it.
-- **The project knowledge base** (`astraler-<slug>-kb`, one per app): what is true for one app. PRDs, decisions,
+- **The project knowledge base** (`astra-<slug>-knowledge`, one per app): what is true for one app. PRDs, decisions,
   open points, taxonomy, the PM's answers. Only people on that project load it.
 
 Both have `search_knowledge`, `get_section`, `get_document` and `list_documents`. Only the project
@@ -25,9 +25,9 @@ Reply in the asker's language. Name the two knowledge bases in full: "kho kiến
    - About how to work (a playbook, a standard, how to read a metric): the PM knowledge base.
    - Unclear, or the app question needs a method too: ask the project knowledge base first, then the PM knowledge base.
    - **The project knowledge base is not loaded.** If the question is about the app and no `astraler-*-kb` server
-     other than `astraler-pm-kb` is available, say so, answer nothing from memory, and tell the
+     other than `astra-mobile-knowledge` is available, say so, answer nothing from memory, and tell the
      asker how to add it (the KB admin gives the slug):
-     `claude mcp add --transport http astraler-<slug>-kb https://<slug>.kb.astraler.com/mcp`
+     `claude mcp add --transport http astra-<slug>-knowledge https://<slug>.knowledge.astraler.com/mcp`
      then sign in through `/mcp` with the read key from the KB admin (or pass it as an
      `Authorization: Bearer` header; never ask the asker to paste the key into the chat). If more than one project knowledge base is
      loaded and the asker did not say which app, ask which one. Never pick for them.

@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN = ROOT / "plugins" / "astraler-mobile-pm"
+PLUGIN = ROOT / "plugins" / "astra-mobile-method"
 SKILLS_DIR = PLUGIN / "skills"
 COMMANDS_DIR = PLUGIN / "commands"
 
@@ -39,10 +39,10 @@ def _bundled_server_tools() -> set[str]:
 # Bundled in this plugin (astraler-pm-server/): read from source, so it cannot drift.
 PM_ASSISTANT = _bundled_server_tools()
 
-# astraler-pm-kb lives in the astraler-pm-knowledge-base repo. scripts/kb-tools.json is the
+# astra-mobile-knowledge lives in the knowledge/ folder. scripts/knowledge-tools.json is the
 # contract, exported there by scripts/export-tools.mjs; refresh it when the Worker's tools change.
 import json as _json
-KB = set(_json.loads((ROOT / "scripts" / "kb-tools.json").read_text(encoding="utf-8"))["tools"])
+KB = set(_json.loads((ROOT / "scripts" / "knowledge-tools.json").read_text(encoding="utf-8"))["tools"])
 
 AMPLITUDE = {
     # The connector's unified surface, as listed in a live session on 2026-10-08.
@@ -238,7 +238,7 @@ def main(quiet: bool = False) -> int:
     docs = [(n, SKILLS_DIR / n / "SKILL.md") for n in skill_names]
     docs += [(f"commands/{n}", COMMANDS_DIR / f"{n}.md") for n in command_names]
     docs += [(f"agents/{f.stem}", f) for f in agents]
-    docs += [("shared/kb-template-README", PLUGIN / "kb-template" / "template" / "README.md")]
+    docs += [("shared/project-knowledge-README", PLUGIN / "project-knowledge" / "template" / "README.md")]
     # Shared docs sixteen skills link to and nothing was checking. A corrupted
     # MEASURING-REVENUE.md shipped at 98,000 lines precisely because the sweep
     # stopped at the skill files.
@@ -424,6 +424,26 @@ def main(quiet: bool = False) -> int:
                         f"{rel}: Usage advertises `{mode}` but no Workflow step or "
                         f"mode-branch implements it — a run in that mode has no "
                         f"defined path to its save/output step")
+
+    # 6. retired names (2026-11-13 rename, kb -> knowledge). A name people type or read must not
+    # come back in the plugins. Technical names that stay (server `astraler-pm`, `.claude/astraler-pm.json`,
+    # the old workers.dev host in the hook) are not on this list.
+    retired = {
+        "astra-mobile-project-kb": "astra-mobile-project-knowledge",
+        "astra-mobile-kb-keeper": "astra-mobile-knowledge-keeper",
+        "astraler-mobile-pm": "astra-mobile-method",
+        "astraler-mobile-team": "astra-mobile-team",
+        "kb-template": "project-knowledge",
+        "kb-tools.json": "knowledge-tools.json",
+        "/kb-update": "/knowledge-update",
+    }
+    for f in sorted((ROOT / "plugins").rglob("*")):
+        if not f.is_file() or f.suffix not in (".md", ".py", ".json", ".yaml") or "node_modules" in f.parts:
+            continue
+        for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            for old, new in retired.items():
+                if re.search(rf"(?<![\w-]){re.escape(old)}(?![\w-])", line):
+                    errors.append(f"{f.relative_to(ROOT)}:{i}: retired name `{old}`, now `{new}`")
 
     # --quiet drops INFO/WARN noise but never errors: a failing run must always
     # say which file and line failed.

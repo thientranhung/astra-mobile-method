@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "astraler-pm": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--frozen",
+        "--quiet",
+        "--project",
+        "${CLAUDE_PLUGIN_ROOT}/astraler-pm-server",
+        "astraler-pm-server"
+      ],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": "${HOME}/.claude-astraler-pm/_runtime/venv"
+      }
+    },
+    "apple-docs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@kimsungwhee/apple-docs-mcp@latest"
+      ]
+    },
+    "android-docs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "android-docs-mcp@latest"
+      ]
+    },
+    "figma-astraler-mcp": {
+      "command": "figma-astraler-mcp"
+    },
+    "astra-mobile-knowledge": {
+      "type": "http",
+      "url": "https://pm.kb.astraler.com/mcp"
+    }
+  }
+}

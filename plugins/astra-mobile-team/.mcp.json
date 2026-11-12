@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "astraler-pm-kb": {
+    "astra-mobile-knowledge": {
       "type": "http",
       "url": "https://pm.kb.astraler.com/mcp"
     }

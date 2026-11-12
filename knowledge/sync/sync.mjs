@@ -4,7 +4,7 @@
 //   content/standards/  snapshots of the CPO's documents (EXTRA_DOCS below), indexed under Standards/
 //   content/astraler/   Astraler's own documents, indexed under Astraler/
 // Pushes new or changed markdown files, deletes indexed files that are no longer in content/.
-// Only what is in this repo is pushed: update content/ first (/kb-update), review the diff, then sync.
+// Only what is in this repo is pushed: update content/ first (/knowledge-update), review the diff, then sync.
 //
 //   node sync/sync.mjs [--dry-run] [--force] [--source-dir <dir>] [--allow-mass-delete]
 //

@@ -1,12 +1,11 @@
-# astraler-pm-knowledge-base
+# knowledge/: kho kiến thức PM
 
-Kho kiến thức PM của Astraler (`astraler-pm-kb`): nội dung, Worker trên Cloudflare, sync và bộ đo. Anh Thiện vận hành với vai quản trị KB. Tách khỏi repo plugin `astraler-mobile-pm` ngày 2026-11-12.
+Kho kiến thức PM của Astraler (`astraler-pm-kb`): nội dung, Worker trên Cloudflare, sync và bộ đo. Anh Thiện vận hành với vai quản trị KB. Nằm trong repo `astra-mobile-method` từ 2026-11-13 (trước đó là repo riêng `astraler-pm-knowledge-base`, tách khỏi `astraler-mobile-pm` ngày 2026-11-12.
 
 Worker: `https://pm.kb.astraler.com`, trên account công ty (`Minhuyendo@gmail.com's Account`, `0f7fa74a…`).
 MCP: `…/mcp`. Key nằm ở Keychain, service `astraler-pm-kb-api-key`.
-Kết nối MCP (một lần mỗi máy): `claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`,
-rồi đăng nhập trong `/mcp` bằng key của team.
-Thiết kế và quyết định: [docs/DESIGN.md](docs/DESIGN.md). Cập nhật nội dung: lệnh `/kb-update` (xem `CLAUDE.md`).
+Kết nối: plugin `astra-mobile-method` và `astra-mobile-team` đã khai sẵn MCP `astra-mobile-knowledge`; người dùng chỉ đăng nhập qua `/mcp` bằng key của team.
+Thiết kế và quyết định: [docs/DESIGN.md](docs/DESIGN.md). Cập nhật nội dung: lệnh `/knowledge-update` (xem `CLAUDE.md`).
 
 ```
 content/
@@ -23,7 +22,7 @@ eval/                bộ câu hỏi đã đóng băng + script đo
 
 ## Khi bên pm-assistant-mcp cập nhật tài liệu
 
-Dùng `/kb-update`. Nó làm các bước dưới đây theo thứ tự và dừng chờ duyệt trước khi đẩy.
+Dùng `/knowledge-update`. Nó làm các bước dưới đây theo thứ tự và dừng chờ duyệt trước khi đẩy.
 
 ```bash
 node sync/sync.mjs --dry-run   # xem trước file mới / đổi / bị xoá
@@ -65,7 +64,7 @@ không nằm trong code. Hiện có: `pm`.
 ## Tài liệu ngoài upstream (`Standards/`)
 
 `sync.mjs` nạp thêm các snapshot chuẩn của team mà upstream không có, đọc thẳng từ
-`plugins/astraler-mobile-pm/standards/` (danh sách `EXTRA_DOCS` trong script):
+`plugins/astra-mobile-method/standards/` (danh sách `EXTRA_DOCS` trong script):
 `Standards/Experiments Template.md` và `Standards/Bet Quality Bar.md`. Sửa snapshot thì lần sync
 sau tự cập nhật; bước xoá không đụng tới chúng. Muốn thêm tài liệu nữa thì thêm một dòng vào
 `EXTRA_DOCS`, không nạp tay qua `/ingest-doc` (lần sync sau sẽ xoá).

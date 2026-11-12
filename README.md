@@ -1,4 +1,4 @@
-# astraler-mobile-pm
+# astra-mobile-method
 
 A toolkit for Astraler's mobile Product Managers, packaged as a **Claude Code plugin**. It has
 41 skills and 1 command covering the PM workflow from market discovery to PRD, plus experiments,
@@ -13,15 +13,15 @@ is how they are installed, how the app is selected, and where documents go. See
 
 ```
 Claude Code
-└── astraler-mobile-pm plugin (this repo)
+└── astra-mobile-method plugin (this repo)
     ├── skills/ + commands/        prompts the model runs
     ├── standards/                 team templates and rubrics, plus registry.yaml
     ├── hooks/session_start.py     loads the PM rules and the active app
     ├── astraler-pm-server/        bundled Python MCP server (27 tools): project context,
     │                              A/B test, sprint, ASO, release notes, taxonomy xlsx, GA4, App Store
     └── .mcp.json                  astraler-pm (above), apple-docs, android-docs, figma-astraler-mcp
-astraler-pm-kb (MCP, Cloudflare)   PM knowledge base: comes with the plugin, sign in once
-kb/                                the astraler-pm-kb Worker + sync/eval scripts (maintainers)
+astra-mobile-knowledge (MCP, Cloudflare)   PM knowledge base: comes with the plugin, sign in once
+knowledge/                                the astra-mobile-knowledge Worker + sync/eval scripts (maintainers)
 ```
 
 - **Data** lives in `~/.claude-astraler-pm/`, one folder per project (`<slug>/project.json`), never in
@@ -64,9 +64,9 @@ Add the marketplace once per machine, then **install the plugin only in your mob
 folders**, so it never loads in unrelated projects:
 
 ```bash
-claude plugin marketplace add thientranhung/astraler-mobile-pm   # once per machine
+claude plugin marketplace add thientranhung/astra-mobile-method   # once per machine
 cd ~/work/<app>                                                        # each mobile project folder
-claude plugin install astraler-mobile-pm@astraler-pm --scope local     # only this folder, only you
+claude plugin install astra-mobile-method@astraler-pm --scope local     # only this folder, only you
 ```
 
 `--scope local` writes `.claude/settings.local.json` (personal, not committed). Use `--scope project`
@@ -80,16 +80,16 @@ Every command starts with `/astra-mobile-`: type that and press Tab to see them 
 Restart Claude Code. The first start of the bundled server takes a few seconds while `uv` builds
 its environment in `~/.claude-astraler-pm/_runtime/venv`.
 
-### 5. The PM knowledge base (`astraler-pm-kb`)
+### 5. The PM knowledge base (`astra-mobile-knowledge`)
 
-It comes with the plugin. In Claude Code run `/mcp`, pick `astraler-pm-kb`, Authenticate, and paste
+It comes with the plugin. In Claude Code run `/mcp`, pick `astra-mobile-knowledge`, Authenticate, and paste
 the team key. Once is enough.
 
 ### 6. Connectors
 
 Atlassian (Jira and Confluence), Amplitude, Slack, Linear and the rest are **not** declared by this
 plugin. Add them as Claude Code plugins or with `claude mcp add`. See
-[CONNECTORS.md](plugins/astraler-mobile-pm/CONNECTORS.md) for what each `~~category` needs.
+[CONNECTORS.md](plugins/astra-mobile-method/CONNECTORS.md) for what each `~~category` needs.
 Confluence matters most: without it, documents are saved locally under `./pm-docs/`.
 
 ## First use, per app
@@ -106,7 +106,7 @@ Re-run `/astra-mobile-project-init <slug> refresh` when Figma or the analytics s
 ## Team document standards
 
 Templates and rubrics live in
-[`plugins/astraler-mobile-pm/standards/`](plugins/astraler-mobile-pm/standards/), not in the
+[`plugins/astra-mobile-method/standards/`](plugins/astra-mobile-method/standards/), not in the
 skills. `registry.yaml` lists every document type with its status, its Confluence source, and the
 folder it is filed in (the Spark folder tree). When a team document is published, run:
 
@@ -122,7 +122,7 @@ not the installed copy, which is overwritten on every update.
 | | Command |
 |---|---|
 | Update | `/plugin marketplace update astraler-pm`, then restart Claude Code |
-| Remove | `/plugin uninstall astraler-mobile-pm@astraler-pm` (your data in `~/.claude-astraler-pm/` stays) |
+| Remove | `/plugin uninstall astra-mobile-method@astraler-pm` (your data in `~/.claude-astraler-pm/` stays) |
 
 ## For maintainers
 
@@ -142,7 +142,7 @@ of it, and the duplicate skills collide.
 | Problem | Fix |
 |---|---|
 | `astraler-pm` tools missing | `which uv` (step 1); `/mcp` shows server status. Delete `~/.claude-astraler-pm/_runtime/venv` to force a rebuild |
-| Knowledge search fails | `/mcp` → `astraler-pm-kb` → sign in with the team key |
+| Knowledge search fails | `/mcp` → `astra-mobile-knowledge` → sign in with the team key |
 | Skills ask for the app every time | No `.claude/astraler-pm.json` in this folder: run `/astra-mobile-project-init <slug>` here |
 | A document was saved to `pm-docs/` instead of Confluence | The Atlassian connector isn't connected, or the target folder wasn't found. The skill names which |
 

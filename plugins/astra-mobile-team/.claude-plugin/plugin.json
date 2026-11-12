@@ -1,6 +1,6 @@
 {
-  "name": "astraler-mobile-team",
-  "version": "0.2.1",
+  "name": "astra-mobile-team",
+  "version": "0.3.0-alpha.1",
   "description": "Read-only access to Astraler's mobile knowledge bases for developers, designers, backend and QA: ask the project knowledge base and the PM knowledge base, and hand unanswered questions to the PM.",
   "author": {
     "name": "Astraler Technology"
