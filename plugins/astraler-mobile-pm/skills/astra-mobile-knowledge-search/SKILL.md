@@ -6,10 +6,10 @@ argument-hint: "<topic or question>"
 
 # Knowledge Search
 
-> Uses the `search_knowledge` tool of the company KB, `astraler-pm-kb` (a Cloudflare Worker).
+> Uses the `search_knowledge` tool of **KB PM**, `astraler-pm-kb` (a Cloudflare Worker).
 >
-> This is the **company** KB: playbooks, standards, templates. For facts about this app (its PRDs,
-> decisions, open points), use the project's second brain: `/astra-mobile-project-kb ask`.
+> KB PM holds how Astraler works: playbooks, CPO standards, templates. For facts about this app (its
+> PRDs, decisions, open points), use KB Prj: `/astra-mobile-project-kb ask`.
 
 Search the team's indexed documents for relevant knowledge.
 

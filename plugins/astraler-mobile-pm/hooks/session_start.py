@@ -58,7 +58,21 @@ def browser_skill_installed() -> bool:
     return bool(shutil.which("bsk")) and (home / "skills" / "browser-skill" / "SKILL.md").is_file()
 
 
-def kb_installed(project: Path) -> bool | None:
+def project_kb(project: Path) -> tuple[str, str] | None:
+    """(MCP name, URL) of this folder's KB Prj when kb/kb.yaml publishes one, else None.
+    Read with regexes: the hook has no YAML parser, and kb.yaml keeps `project:` and `url:` simple."""
+    try:
+        text = (project / "kb" / "kb.yaml").read_text(encoding="utf-8")
+    except OSError:
+        return None
+    slug = re.search(r"(?m)^project:\s*([a-z0-9][a-z0-9-]*)\s*(?:#.*)?$", text)
+    url = re.search(r"(?m)^\s+url:\s*(https://\S+)", text)
+    if not slug or not url:
+        return None
+    return f"astraler-{slug.group(1)}-kb", url.group(1).rstrip("/")
+
+
+def kb_installed(project: Path, name: str = KB_NAME, hosts: tuple[str, ...] = KB_HOSTS) -> bool | None:
     """Is the knowledge-base MCP configured for this folder? None when it can't be told.
 
     The KB is not declared by the plugin; the PM adds it with `claude mcp add`. That lands in
@@ -69,8 +83,8 @@ def kb_installed(project: Path) -> bool | None:
     def has(servers) -> bool:
         if not isinstance(servers, dict):
             return False
-        return any(name == KB_NAME or any(h in str((cfg or {}).get("url", "")) for h in KB_HOSTS)
-                   for name, cfg in servers.items())
+        return any(n == name or any(h in str((cfg or {}).get("url", "")) for h in hosts)
+                   for n, cfg in servers.items())
 
     found_config = False
     cfg_dir = os.environ.get("CLAUDE_CONFIG_DIR")
@@ -171,6 +185,16 @@ def main() -> None:
               f"suggest installing it in a terminal (once per machine):\n    {KB_INSTALL}\n"
               f"then `/mcp` -> {KB_NAME} -> Authenticate with the team key, and restart Claude Code. "
               "Do not repeat this later in the session.")
+    prj = project_kb(Path(where).parent.parent)
+    if prj and not os.environ.get("ASTRALER_PM_NO_KB_HINT"):
+        name, url = prj
+        host = url.split("://", 1)[1]
+        if kb_installed(Path(where).parent.parent, name, (host,)) is False:
+            print(f"\nPROJECT KB (KB Prj) NOT CONNECTED: this project publishes its KB to {url}, but the "
+                  f"`{name}` MCP server is not configured here, so you cannot read what the team reads. "
+                  "Tell the PM once, in their language, and suggest:\n"
+                  f"    claude mcp add --scope local --transport http {name} {url}/mcp\n"
+                  "Do not repeat this later in the session.")
     if not os.environ.get("ASTRALER_PM_NO_BROWSER_HINT") and not browser_skill_installed():
         print("\nBROWSER AUTOMATION NOT INSTALLED: BrowserSkill (the `bsk` CLI, its `browser-skill` skill and "
               "the Chrome or Edge extension) is the team's tool for working in the PM's own logged-in browser: "

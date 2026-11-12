@@ -42,6 +42,11 @@ entry has `subfolders`, which key applies.
    with the page link.
 5. **Nothing connected, or the PM declines.** Save `./pm-docs/<type>/<YYYY-MM-DD>-<slug>.md` in the
    working directory and give the path.
+6. **Into KB Prj.** If the working folder has `kb/kb.yaml`, also save the markdown, with a `status:`
+   frontmatter (`draft`, `review` or `final`, as the PM says), under the first folder in its
+   `sources` (`<source>/<type>/<slug>.md`), and offer `/astra-mobile-project-kb update`. That is how
+   the team, designers and other tools reading the project's MCP get the same document. Publishing
+   (`push`) still waits for the PM's approval.
 
 ## Adding or updating a standard
 
