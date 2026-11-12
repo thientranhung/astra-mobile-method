@@ -12,7 +12,7 @@ Anthropic `product-management` plugin alongside this one**, because the duplicat
 ## Installation
 
 ```bash
-claude plugin marketplace add thientranhung/astraler-mobile-pm-plugin   # once per machine
+claude plugin marketplace add thientranhung/astraler-mobile-pm   # once per machine
 cd ~/work/<app> && claude plugin install astraler-mobile-pm@astraler-pm --scope local
 ```
 

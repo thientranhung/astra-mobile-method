@@ -64,7 +64,7 @@ Add the marketplace once per machine, then **install the plugin only in your mob
 folders**, so it never loads in unrelated projects:
 
 ```bash
-claude plugin marketplace add thientranhung/astraler-mobile-pm-plugin   # once per machine
+claude plugin marketplace add thientranhung/astraler-mobile-pm   # once per machine
 cd ~/work/<app>                                                        # each mobile project folder
 claude plugin install astraler-mobile-pm@astraler-pm --scope local     # only this folder, only you
 ```
