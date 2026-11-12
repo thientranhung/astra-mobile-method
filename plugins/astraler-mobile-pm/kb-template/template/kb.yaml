@@ -2,8 +2,9 @@
 # or the keeper agent. Paths are relative to the project root (the folder holding kb/).
 project: {{project}}
 kb_version: 0.1.0            # the one version of the whole KB; cards carry only `updated`
-# Only documents in this language are ingested. Cards and ledger cells are written in it too;
-# ledger column headers stay as in the template, because kb.py reads them.
+# Team rule: everything pushed to the KB is English (sources, cards, ledgers, CHANGELOG). People
+# ask in Vietnamese; the model translates the question. kb.py check and push refuse other text.
+# A Vietnamese original can stay in the repo as a translation (listed below), never pushed.
 canonical_lang: {{lang}}
 
 sources:                     # folders the keeper reads; `exclude` matches any path part
@@ -12,7 +13,7 @@ sources:                     # folders the keeper reads; `exclude` matches any p
 publish:                     # this project's own KB Worker; the write token stays in the Keychain, never here
   url: https://{{project}}.kb.astraler.com
 
-translations: []             # e.g. - lang: en / path: docs/v3/en (checked for drift, never ingested)
+translations: []             # e.g. - lang: vi / path: docs/v3/vi (kept for people, checked for drift, never pushed)
 
 # Source frontmatter `status:` value -> maturity code. Anything not listed is `unknown`,
 # and the card keeps the raw value in `source_status`.

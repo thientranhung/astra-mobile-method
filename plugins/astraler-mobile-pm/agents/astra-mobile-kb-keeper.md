@@ -30,7 +30,10 @@ the role `kb.yaml` gives them, not by name.
   `index.md` with its `_file` hash and an honest coverage note ("§4 to §8 read; §1 to §3 not
   read"). Cite the narrowest section: `§2 (lead)` for the text above §2.1, `Title (lead)` for a
   document's intro, never the `#` title itself. Quote frontmatter values that contain `:`.
-  Write cards and ledger cells in `canonical_lang`.
+  Write cards, ledger cells and CHANGELOG entries in English: everything pushed to the KB is
+  English (team rule). A source written in Vietnamese is not ingested: draft an English version
+  next to it for the PM to approve, list the Vietnamese file under `translations`, and say so.
+  Talk to the PM in their language.
 - **Maturity.** Map the source's frontmatter `status` through `status_map`. A value not in the map
   is `unknown`, and the card keeps the raw text in `source_status`. A card takes the lowest
   maturity of its sources. A line decided in the body of a draft ("chốt ngày 05/11") gets a

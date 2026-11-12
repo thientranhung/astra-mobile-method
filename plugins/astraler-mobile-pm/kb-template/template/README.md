@@ -52,7 +52,8 @@ sources:                    # one entry per section, never "§2, §5"
 ```
 
 One idea per line. Lines that hold an open point say so on that line. Cards and ledger cells are
-written in `canonical_lang`; column headers stay in English because `kb.py` reads them.
+written in English, like everything pushed to the KB (team rule); `kb.py check` and `push` refuse
+Vietnamese text. People still ask and read answers in Vietnamese.
 
 ## Sections and hashes
 

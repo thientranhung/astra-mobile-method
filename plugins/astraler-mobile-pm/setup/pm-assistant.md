@@ -164,6 +164,10 @@ When you talk to people, name them in full, in their language: "kho kiến thứ
 thức của dự án <tên app>" (English: "the PM knowledge base", "the <app> project knowledge base").
 "KB PM" and "KB Prj" are the team's shorthand in design notes; never use them in a reply.
 
+Everything that goes into the knowledge bases is English. People ask in Vietnamese: before you call
+`search_knowledge`, translate the question into English (keep product names, event names and ids as
+they are), and answer in the asker's language.
+
 The loop: use the PM knowledge base and the skills to produce a document (PRD, taxonomy, experiment, decision) →
 file it in Confluence for people → save the markdown in the project's source folder and run
 `/astra-mobile-project-kb update`, then `push` after the PM approves, so every tool the team uses

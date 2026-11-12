@@ -252,3 +252,22 @@ def test_pull_questions_once_and_close_on_push(tmp_path):
     res = kb.push(cfg, r, send=True)
     assert res["close_questions"] == [7] and r.questions[0]["status"] == "answered"
     assert r.questions[0]["answer_ref"] == "A-001"
+
+
+def test_english_only_rule(tmp_path):
+    root = tmp_path / "en"
+    (root / "docs").mkdir(parents=True)
+    write(root / "docs", "prd.md", "---\nstatus: review\n---\n\n# Lumo PRD\n\n## 1. Trial\n\nThe free trial lasts seven days for every new account on iOS and Android.\n")
+    kbdir = kb.init(root, "lumo", ["docs"], "en", False)
+    cfg = kb.load_config(kbdir)
+    assert not any("not in English" in e for e in kb.check(cfg).errors)
+    write(root / "docs", "vi.md", DOC)
+    errs = kb.check(cfg).errors
+    assert any("docs/vi.md: not in English" in e for e in errs)
+    try:
+        kb.push(cfg, FakeRemote(), send=True)
+    except SystemExit as e:
+        assert "docs/vi.md" in str(e)
+    else:
+        raise AssertionError("push sent Vietnamese text")
+    assert kb.looks_vietnamese(DOC) and not kb.looks_vietnamese("event `paywall_shown` fires on Lumo Plus")

@@ -84,6 +84,27 @@ DEC_REF_RE = re.compile(r"\bD-\d{3,}\b")
 ANS_REF_RE = re.compile(r"\bA-\d{3,}\b")
 
 
+# ------------------------------------------------------------------ language
+# Team rule (2026-11-12): everything chunked and pushed to Cloudflare is English. People still ask
+# and get answers in Vietnamese; the model translates the question before searching.
+VI_RE = re.compile(r"[ăâđêôơưĂÂĐÊÔƠƯ\u1ea0-\u1ef9]")
+LETTER_RE = re.compile(r"[^\W\d_]")
+
+
+def looks_vietnamese(text: str) -> bool:
+    """True when Vietnamese-only letters are more than 2% of the letters (code, ids and names don't count)."""
+    text = unicodedata.normalize("NFC", text)
+    letters = len(LETTER_RE.findall(text))
+    return letters > 40 and len(VI_RE.findall(text)) / letters > 0.02
+
+
+def not_english(cfg: "Config") -> list[str]:
+    """Paths a push would send that are not in English, when kb.yaml says canonical_lang: en."""
+    if str(cfg.data.get("canonical_lang", "en")).lower() != "en":
+        return []
+    return [d["path"] for d in documents(cfg) if looks_vietnamese(d["content"])]
+
+
 # ------------------------------------------------------------------ hashing
 def normalise(text: str) -> str:
     text = unicodedata.normalize("NFC", text).replace("\r\n", "\n").replace("\r", "\n")
@@ -472,6 +493,10 @@ def check(cfg: Config) -> Report:
                 elif d.file_hash != h:
                     r.stale.append(f"kb/index.md: `{rel}` changed since it was read ({h} -> {d.file_hash})")
 
+    if not cfg.data.get("_missing"):
+        for path in not_english(cfg):
+            r.errors.append(f"{path}: not in English. Everything pushed to the KB is English; write an "
+                            "English version (the Vietnamese one can stay as a translation, never pushed)")
     for f in cfg.source_files():
         rel = f.relative_to(cfg.root).as_posix()
         if rel not in cited:
@@ -596,6 +621,9 @@ def remote_for(cfg: Config, token: str | None = None) -> Remote:
 
 
 def push(cfg: Config, remote: Remote, send: bool) -> dict:
+    bad = not_english(cfg)
+    if bad:
+        sys.exit("kb: not pushing, these are not in English:\n  " + "\n  ".join(bad))
     local = {d["path"]: d for d in documents(cfg)}
     indexed = {d["path"]: d.get("file_hash") for d in remote.call("GET", "/docs") or []}
     to_push = [d for p, d in local.items() if indexed.get(p) != d["file_hash"]]
@@ -724,7 +752,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("root", help="project root (the folder that will hold kb/)")
     p.add_argument("--project", required=True)
     p.add_argument("--source", action="append", default=[], help="source folder, relative to root (repeatable)")
-    p.add_argument("--lang", default="vi")
+    p.add_argument("--lang", default="en", help="canonical language; the team rule is en (default)")
     p.add_argument("--force", action="store_true", help="kb/ exists: add only missing files, change nothing else")
     p.add_argument("--publish-url", help="the project knowledge base address (default https://<project>.kb.astraler.com)")
     p = sub.add_parser("check", help="lint kb/ and list citations whose source changed")
