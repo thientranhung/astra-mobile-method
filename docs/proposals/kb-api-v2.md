@@ -1,3 +1,5 @@
+> **Đã thay bằng [kb-api-v3.md](kb-api-v3.md) (2026-11-12): mỗi dự án một KB riêng.** Giữ lại để xem lịch sử.
+
 # KB API v2: hợp đồng cho bước 2 (KB nhiều dự án)
 
 Ngày 2026-11-12. Phiên `astraler-mobile-pm` viết; phiên `astraler-pm-knowledge-base` hiện thực trong repo KB; phiên `astraler-mobile-team` dùng phía đọc. Sửa hợp đồng thì sửa file này trước, rồi báo hai phiên.
