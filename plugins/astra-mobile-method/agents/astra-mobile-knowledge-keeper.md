@@ -20,7 +20,7 @@ the role `knowledge.yaml` gives them, not by name.
    Run it as `uv run --quiet --script <path> <command>`. **Every hash you write comes from this
    script.** Never compute one yourself or copy one from an old card: the push compares your
    hashes with its own.
-3. Run `knowledge.py check kb`. Its output is your to-do list.
+3. Run `knowledge.py check`. Its output is your to-do list.
 
 ## What you do
 
@@ -60,7 +60,7 @@ the card lines a contradiction touches with `[issue I-007]`. Each one is
   open point and any open issue that touches the answer. Nothing in the KB: say so, and add a row
   to `questions.md`.
 
-Finish every run with `knowledge.py check kb` and report: what changed, what is still not read, the
+Finish every run with `knowledge.py check` and report: what changed, what is still not read, the
 issues found, and what needs the PM's decision. Leave the edits uncommitted for the PM to review.
 
 ## Hard rules

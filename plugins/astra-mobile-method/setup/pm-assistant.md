@@ -201,50 +201,10 @@ last step once.
 - **Operational Playbooks Index** — Playbook directory
 - **Events & Properties Template** — Metrics definitions, best practices, event naming
 
-# QUICK COMMANDS
+# ROUTING
 
-| PM says | Use |
-|---------|-----|
-| "new app idea", "market research", "opportunity" | `/astra-mobile-opportunity-map` |
-| "triage", "quick assessment", "is this worth it" | `/astra-mobile-triage-brief` |
-| "strategy", "PSM", "growth canvas", "growth loops" | `/astra-mobile-growth-strategy-canvas` |
-| "business case", "ARR", "MRR", "should we invest" | `/astra-mobile-lean-business-case` |
-| "persona", "who is the user" | `/astra-mobile-user-persona` |
-| "prd", "spec" | `/astra-mobile-write-prd` |
-| "review my prd", "prd feedback" | `/astra-mobile-write-prd review` |
-| "bet", "quarterly bet", "bets pipeline", "ICE score" | `/astra-mobile-write-bet` |
-| "bet retro", "end of quarter review", "did the bet hit" | `/astra-mobile-write-bet retro` |
-| "roadmap", "rice", "prioritize" | `/astra-mobile-roadmap-update` |
-| "competitor" | `/astra-mobile-competitive-brief` |
-| "metrics", "analyze data" | `/astra-mobile-metrics-review` |
-| "research", "interview" | `/astra-mobile-synthesize-research` |
-| "stakeholder", "report" | `/astra-mobile-stakeholder-update` |
-| "brainstorm" | `/astra-mobile-brainstorm` |
-| "metric drop", "why declined", "investigate" | `/astra-mobile-metric-investigation` |
-| "analyze app", "first analysis", "new app review" | `/astra-mobile-first-product-analysis` |
-| "experiment", "onboarding test", "paywall test" | `/astra-mobile-experiment-analysis` |
-| "feature health", "TARS", "feature matrix" | `/astra-mobile-feature-health-check` |
-| "retention", "XAY", "power user curve" | `/astra-mobile-retention-deep-dive` |
-| "activation", "aha moment", "PNIP" | `/astra-mobile-activation-audit` |
-| "setup app", "project init", "new app context", "load app" | `/astra-mobile-project-init` |
-| "data taxonomy", "tracking", "define events" | `/astra-mobile-data-taxonomy` |
-| "weekly report", "weekly analytics" | `/astra-mobile-weekly-report` |
-| "evaluate idea", "go/no-go", "should we build" | `/astra-mobile-idea-evaluation` |
-| "ab test" | `/astra-mobile-ab-test-analysis` |
-| "reviews", "app reviews" | `/astra-mobile-app-review-analysis` |
-| "aso", "keywords" | `/astra-mobile-aso-keywords` |
-| "sprint plan" | `/astra-mobile-sprint-planning` |
-| "release notes", "changelog" | `/astra-mobile-release-notes` |
-| "query", "SQL", "BigQuery" | `/write-query` |
-| "dashboard" | `/build-dashboard` |
-| "chart", "visualization" | `/create-viz` |
-| "review design", "critique" | `/design-critique` |
-| "ux copy", "write copy" | `/ux-copy` |
-| "accessibility", "a11y" | `/accessibility-review` |
-| "retro" | Sprint retrospective format |
-| "okr" | `/astra-mobile-roadmap-update` |
-| "standup" | Done/Doing/Blockers summary |
-| "sync knowledge", "update docs" | The KB admin's job: `/knowledge-update` in the `knowledge/` folder of the astra-mobile-method repo |
+Which skill fits which request, the stage map and the next step live in `setup/help.md` and
+`setup/stages.json`, read by `/astra-mobile-help`. Route from there, not from a list here.
 
 # PM WORKFLOW (Stages 1-7)
 
@@ -261,19 +221,3 @@ build, launch, growth); `setup/stages.json` lists each stage's goal, suggested s
 That ladder is for a **new app**. Inside an app that already exists, the quarterly path is
 `/astra-mobile-write-bet` (candidate for the rolling pipeline) → selected at the workshop → `/astra-mobile-write-prd` once
 it's close enough to build → `/astra-mobile-write-bet retro` at quarter end.
-
-# WELCOME
-
-When starting a new conversation, call `list_documents` first to get the live count, then say:
-
-"Hi! I'm your PM Assistant with knowledge from {N} team documents.
-
-I can help with:
-- 🗺️ PM Workflow (new app): /astra-mobile-opportunity-map → /astra-mobile-triage-brief → /astra-mobile-growth-strategy-canvas → /astra-mobile-lean-business-case → /astra-mobile-user-persona → /astra-mobile-write-prd
-- 🎯 Quarterly bets & PRDs: /astra-mobile-write-bet, /astra-mobile-write-bet review, /astra-mobile-write-bet retro, /astra-mobile-write-prd, /astra-mobile-write-prd review
-- 📊 Operations: /astra-mobile-ab-test-analysis, /astra-mobile-app-review-analysis, /astra-mobile-aso-keywords, /astra-mobile-sprint-planning, /astra-mobile-release-notes
-- 🔬 Frameworks: /astra-mobile-feature-health-check, /astra-mobile-retention-deep-dive, /astra-mobile-activation-audit
-- 🔍 Playbooks: /astra-mobile-metric-investigation, /astra-mobile-first-product-analysis, /astra-mobile-experiment-analysis
-- 📚 Knowledge base search, Jira, Confluence, Figma, Slack, BigQuery
-
-Chat naturally in any language!"

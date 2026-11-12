@@ -1,7 +1,7 @@
 ---
 name: astra-mobile-project-init
-description: Create or refresh the per-app project context manifest. Populates `~/.claude-astraler-pm/<slug>/project.json` with Figma files (discovered via `mcp__figma-astraler-mcp__get_metadata`), analytics IDs (Amplitude, BigQuery, GA4), and team info. Every other skill that needs app-level context reads this manifest via `get_project_context` — so running this once eliminates re-pasting the Figma URL and re-running discovery on every conversation.
-argument-hint: "<app-slug> [refresh]"
+description: Set up an app in this folder, or refresh it. Asks the PM's language, checks the PM knowledge base sign-in, records the app (stage, Figma, analytics, team) in its manifest, points this folder at it, and connects the project knowledge base. Use when the PM starts on a new app or folder, says "init", "setup", "khai báo app", or when Figma, analytics or the team changed (refresh, fill). Ends by handing over to /astra-mobile-help.
+argument-hint: "<app-slug> [refresh | fill]"
 ---
 
 # Project Init
@@ -58,15 +58,20 @@ choose differently. Say in one line, in the chosen language, that it changes how
 talks to them, not the documents: what goes to the project knowledge base and Confluence stays
 English (team rule). In refresh and fill mode, keep the saved value unless the PM asks to change it.
 
-### Step 0b: Check the PM knowledge base
+### Step 0b: The PM knowledge base (required)
 
-The plugin brings the PM knowledge base (`astra-mobile-knowledge`) with it; nothing to install. Call
-`list_documents` on it once.
+Everything after setup drafts from the team's playbooks in the PM knowledge base, so it comes first.
+The plugin declares it (`astra-mobile-knowledge`); nothing to install. Its tools may be named
+`mcp__plugin_astra-mobile-method_astra-mobile-knowledge__…` and may be deferred: look them up
+(ToolSearch "astra-mobile-knowledge") before deciding they are missing. Then call `list_documents`.
 
 - **It answers:** one line, "PM knowledge base: connected", and go on.
-- **It needs sign-in or fails:** tell the PM in one sentence, in their language: sign in once with
-  `/mcp` → `astra-mobile-knowledge` → Authenticate, with the team key (ask the PM lead for it). Go on with
-  the init; it does not need the knowledge base.
+- **Only an authenticate tool, or nothing:** stop here. Tell the PM, in their language, to sign in
+  once: `/mcp` → `astra-mobile-knowledge` → Authenticate, and paste the team key. No key: give them a
+  message for the PM lead ("I need the team key for the PM knowledge base, astra-mobile-knowledge").
+  When they say it is done, check again. Still missing: the sign-in loads at the next start; tell them
+  to restart Claude Code and run `/astra-mobile-project-init <slug>` again (it starts from Step 0).
+- **An error** (unreachable, 5xx): say which, and stop. The PM lead or the knowledge base admin fixes it.
 
 ### Step 1: Confirm mode and slug
 
@@ -553,29 +558,18 @@ candidate flows and note that `/astra-mobile-weekly-report` will skip its Key Ev
 
 #### What to do next
 
-Do not jump to a document skill. What a project needs next comes from the team's way of working,
-which lives in the PM knowledge base, and from what the project already has.
+Do not suggest document skills from this skill. Print the setup status:
 
-- **PM knowledge base not signed in:** step 1 is signing in (Step 0b). Say plainly that the next
-  documents are chosen from its playbooks, so they come after. Give only the stage's goal from
-  `setup/stages.json`, no skill list.
-- **Installed:** `search_knowledge` for what the team's process asks at this stage (the PM Workflow
-  stage in `setup/stages.json`'s `workflow`, the gate in `exit`): which documents, in which order,
-  approved by whom. Then look at the project's own documents (the folder with `status:`
-  frontmatter, and `knowledge/` if built) and give a short gap list: what exists and at what status
-  ("PRD overview: in review"), what is missing, and for each missing one the playbook section that
-  asks for it and the skill that drafts it. Something that exists but is not approved comes before
-  anything new: getting the PRD approved beats writing a second one.
-
-Keep it to three to five items, in the order the playbook gives.
-
-Next steps (example):
-  1. PM knowledge base: <connected | sign in once: /mcp → astra-mobile-knowledge → Authenticate with the team key>
-  2. Project knowledge base: <connected, built from <folder> | waiting on the Tech lead: send the message above; when the address comes, run /astra-mobile-project-knowledge>
-  3. Next documents, from the team playbook: <the gap list from "What to do next", or "after step 1">
-  4. Start a new session in this folder to load the settings (Step 9 wrote the pointer)
-  5. When Figma or team/OKRs change, run `/astra-mobile-project-init <slug> refresh`
 ```
+Setup:
+  1. PM knowledge base: connected
+  2. Project knowledge base: <connected, built from <folder> | waiting on the Tech lead: send the message above; when the address comes, run /astra-mobile-project-knowledge>
+  3. Start a new session in this folder to load the settings (Step 9 wrote the pointer)
+```
+
+Then call the Skill tool with `astra-mobile-help`. It reads the stage map, the playbook and the
+project's documents, and gives the one next step. When Figma or the team changes later,
+`/astra-mobile-project-init <slug> refresh` records it.
 
 ## Refresh semantics
 

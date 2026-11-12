@@ -320,7 +320,7 @@ Once root cause is identified:
 
 - Create `~~project tracker` tickets for fix actions
 - Set up monitoring alerts via `/build-dashboard` (Anthropic data plugin), or recurring checks via `/astra-mobile-weekly-report` — it flags events dropping >30% week-over-week
-- If product issue → consider A/B test for fix with `/astra-mobile-experiment-analysis`
+- If product issue → write an A/B test for the fix with `/astra-mobile-write-experiment`
 - Update team via `/astra-mobile-stakeholder-update`
 
 - Cause found and the fix is agreed → `/astra-mobile-sprint-planning` to schedule it

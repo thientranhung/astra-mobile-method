@@ -86,7 +86,7 @@ before, or after connecting the project knowledge base and restarting.
 1. Work in the project root, the folder Claude Code runs from. Read the active app from
    `.claude/astraler-pm.json` and call `get_project_context` for it. Use its slug as the project
    name. No active app: ask the PM for a slug (lower case, dashes).
-2. If `knowledge/` exists, do not overwrite it. Run `knowledge.py check kb` and report how it differs from the
+2. If `knowledge/` exists, do not overwrite it. Run `knowledge.py check` and report how it differs from the
    template (missing `knowledge.yaml`, old status labels, `gaps.md` instead of `questions.md`, card-level
    `kb_version`). Offer `init --force`, which only adds missing files. Converting an existing KB is
    the PM's call, made file by file.
@@ -102,11 +102,11 @@ before, or after connecting the project knowledge base and restarting.
 
 ### update
 
-1. Run `knowledge.py check kb`. If it has errors, show them first.
+1. Run `knowledge.py check`. If it has errors, show them first.
 2. Start the keeper agent with: the script path, the project root, and the scope (sources not in
    `index.md` yet, plus every citation listed under "SOURCE CHANGED"). For a large first read,
    tell it to take one source document per pass and report after each.
-3. When it returns, run `knowledge.py check kb` again and show the PM, in their language:
+3. When it returns, run `knowledge.py check` again and show the PM, in their language:
    - cards created or changed, with maturity;
    - new rows in `issues.md`, high severity first;
    - new open points, each with who decides;
@@ -115,7 +115,7 @@ before, or after connecting the project knowledge base and restarting.
 
 ### status
 
-Run `knowledge.py check kb` and summarise it in three groups: errors to fix, sources that changed since
+Run `knowledge.py check` and summarise it in three groups: errors to fix, sources that changed since
 they were cited (and which cards and answers that affects), sources nobody cites yet. Add the count
 of `open` rows in `questions.md` and of open points past their due date in `open.md`.
 
@@ -134,21 +134,21 @@ of `open` rows in `questions.md` and of open points past their due date in `open
 
 ### push
 
-1. Run `knowledge.py check kb`. Errors: show them and stop; publishing a KB that fails its own check
+1. Run `knowledge.py check`. Errors: show them and stop; publishing a KB that fails its own check
    hands the team broken citations.
-2. Run `knowledge.py plan kb` and show what goes out: cards with maturity, the three ledgers, the
+2. Run `knowledge.py plan` and show what goes out: cards with maturity, the three ledgers, the
    canonical source documents, and open issues as warnings. Name the sources no card cites yet:
    they go out marked as not read. Suggest `update` first if the PM wants them checked.
-3. Run `knowledge.py push kb` (no `--yes`). It compares with the project's KB Worker and
+3. Run `knowledge.py push` (no `--yes`). It compares with the project's KB Worker and
    lists what would be sent, deleted, and which team questions would be closed. It needs
    `publish.url` in `knowledge/knowledge.yaml` and the project token from the KB admin, stored in the Keychain
    as `astra-<slug>-knowledge-token`. Missing either: say which, and that the KB admin provides it.
 4. **Ask the PM to approve.** Publishing is outward-facing: the whole team reads it. Only after a
-   clear yes, run `knowledge.py push kb --yes` and report what was sent.
+   clear yes, run `knowledge.py push --yes` and report what was sent.
 
 ### questions
 
-Run `knowledge.py pull-questions kb`. It appends the team's open questions (asked through `ask_pm`) to
+Run `knowledge.py pull-questions`. It appends the team's open questions (asked through `ask_pm`) to
 `knowledge/questions.md`, once each, with channel `MCP #<id>`. Show them to the PM. When the PM answers
 one, add the answer to `answers.md` and set the question to `answered → A-…`; the next `push`
 closes it on the Worker, and the asker can find the answer by asking again.

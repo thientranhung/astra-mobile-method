@@ -1,61 +1,383 @@
 {
-  "_comment": "App stages, in order. The manifest's `stage` field names one of these keys. The session hook prints the active stage's goal, its suggested skills and what is expected to be missing; skills read `stage` from get_project_context. Edit this file, not the skills, to change what a stage suggests. The first three follow the PM Workflow stages in setup/pm-assistant.md. An unset stage means an app from before schema v6: treat it as growth.",
+  "_comment": "App stages, in order. The manifest's `stage` names one of these keys. The session hook prints the active stage's goal, skills and what is expected to be missing; /astra-mobile-help reads the whole file with help.md. `documents`: what the stage should leave behind, each a saved document with a `status` (mapped through the project's status_map). `ask`: starter questions for the PM knowledge base, each tried on 2026-11-13 and returning a playbook hit (`hit`); show `vi` or `en` in the PM's language, always search with `en`. `playbook: false` means the PM knowledge base has nothing for this stage yet: say so instead of citing one. Edit this file, not the skills, to change routing. An unset stage means an app from before schema v6: treat it as growth.",
   "stages": {
     "discovery": {
       "workflow": "PM Workflow stages 1-2",
       "pre_launch": true,
       "goal": "Find a problem worth solving and decide whether to look deeper.",
-      "skills": ["astra-mobile-opportunity-map", "astra-mobile-triage-brief", "astra-mobile-competitive-brief", "astra-mobile-aso-keywords", "astra-mobile-knowledge-search"],
-      "not_yet": ["Figma", "analytics", "tracker"],
-      "exit": "A triage brief the team agrees to take further."
+      "skills": [
+        "astra-mobile-synthesize-research",
+        "astra-mobile-opportunity-map",
+        "astra-mobile-competitive-brief",
+        "astra-mobile-aso-keywords",
+        "astra-mobile-triage-brief",
+        "astra-mobile-brainstorm"
+      ],
+      "not_yet": [
+        "Figma",
+        "analytics",
+        "tracker"
+      ],
+      "exit": "A triage brief the team agrees to take further.",
+      "documents": [
+        {
+          "what": "research synthesis",
+          "skill": "astra-mobile-synthesize-research"
+        },
+        {
+          "what": "opportunity map",
+          "skill": "astra-mobile-opportunity-map"
+        },
+        {
+          "what": "triage brief",
+          "skill": "astra-mobile-triage-brief",
+          "exit": true
+        }
+      ],
+      "playbook": true,
+      "ask": [
+        {
+          "en": "How does the team run product research for a new iOS app?",
+          "vi": "Đội làm nghiên cứu sản phẩm cho một app iOS mới thế nào?",
+          "hit": "[Playbook] iOS Product Research"
+        }
+      ]
     },
     "strategy": {
       "workflow": "PM Workflow stages 3-5",
       "pre_launch": true,
       "goal": "Define the strategy and prove the business case before any build.",
-      "skills": ["astra-mobile-growth-strategy-canvas", "astra-mobile-lean-business-case", "astra-mobile-idea-evaluation", "astra-mobile-competitive-brief", "astra-mobile-ceo"],
-      "not_yet": ["Figma", "analytics", "tracker"],
-      "exit": "A GO on the lean business case (the stage 4 gate)."
+      "skills": [
+        "astra-mobile-growth-strategy-canvas",
+        "astra-mobile-competitive-brief",
+        "astra-mobile-lean-business-case",
+        "astra-mobile-ceo",
+        "astra-mobile-review-board"
+      ],
+      "not_yet": [
+        "Figma",
+        "analytics",
+        "tracker"
+      ],
+      "exit": "A GO on the lean business case (the stage 4 gate).",
+      "documents": [
+        {
+          "what": "product strategy map (PSM)",
+          "skill": "astra-mobile-growth-strategy-canvas"
+        },
+        {
+          "what": "lean business case with a GO",
+          "skill": "astra-mobile-lean-business-case",
+          "exit": true
+        }
+      ],
+      "playbook": true,
+      "ask": [
+        {
+          "en": "What goes in the Product Strategy Map, section by section?",
+          "vi": "Product Strategy Map gồm những phần nào?",
+          "hit": "[Template] Revised PSM — Product Strategy Map"
+        },
+        {
+          "en": "How do we do the detailed competitor analysis in the PSM?",
+          "vi": "Phân tích đối thủ chi tiết trong PSM làm thế nào?",
+          "hit": "Revised PSM › 4. Strategic Differentiation"
+        }
+      ],
+      "note": "No playbook for the lean business case or its GO gate yet; the skill's own method applies."
     },
     "definition": {
       "workflow": "PM Workflow stages 6-7",
       "pre_launch": true,
       "goal": "Say exactly what to build and how it will be measured.",
-      "skills": ["astra-mobile-user-persona", "astra-mobile-write-prd", "astra-mobile-data-taxonomy", "astra-mobile-pre-mortem", "astra-mobile-review-board"],
-      "not_yet": ["Figma", "analytics", "tracker"],
-      "exit": "PRD approved, Ready for dev; the event taxonomy for v1 defined."
+      "skills": [
+        "astra-mobile-user-persona",
+        "astra-mobile-write-prd",
+        "astra-mobile-data-taxonomy",
+        "astra-mobile-pre-mortem",
+        "astra-mobile-review-board"
+      ],
+      "not_yet": [
+        "Figma",
+        "analytics",
+        "tracker"
+      ],
+      "exit": "PRD approved, Ready for dev; the event taxonomy for v1 defined.",
+      "documents": [
+        {
+          "what": "user personas",
+          "skill": "astra-mobile-user-persona"
+        },
+        {
+          "what": "PRD, Ready for dev",
+          "skill": "astra-mobile-write-prd",
+          "exit": true
+        },
+        {
+          "what": "event taxonomy for v1",
+          "skill": "astra-mobile-data-taxonomy",
+          "exit": true
+        }
+      ],
+      "playbook": true,
+      "ask": [
+        {
+          "en": "What makes a PRD Ready for dev?",
+          "vi": "PRD cần gì để được Ready for dev?",
+          "hit": "PRD Guideline and Template › Readiness gate"
+        },
+        {
+          "en": "What stages does a PRD go through?",
+          "vi": "Một PRD đi qua những bước nào?",
+          "hit": "Bets and Roadmapping v2 › PRD stages"
+        },
+        {
+          "en": "What goes in the PRD Instrumentation section?",
+          "vi": "Phần Instrumentation trong PRD viết gì?",
+          "hit": "PRD Template › 7. Instrumentation"
+        }
+      ]
     },
     "design": {
       "workflow": "after the PRD",
       "pre_launch": true,
       "goal": "Turn the PRD into screens; keep the spec and the tracking plan in step with the design.",
-      "skills": ["astra-mobile-write-prd", "astra-mobile-data-taxonomy", "astra-mobile-pre-mortem", "astra-mobile-review-board", "astra-mobile-project-init"],
-      "not_yet": ["analytics", "tracker"],
-      "exit": "Figma handed over; run /astra-mobile-project-init <slug> refresh to record its files and flows."
+      "skills": [
+        "astra-mobile-write-prd",
+        "astra-mobile-data-taxonomy",
+        "astra-mobile-review-board",
+        "astra-mobile-pre-mortem",
+        "astra-mobile-project-init"
+      ],
+      "not_yet": [
+        "analytics",
+        "tracker"
+      ],
+      "exit": "Figma handed over; run /astra-mobile-project-init <slug> refresh to record its files and flows.",
+      "documents": [
+        {
+          "what": "PRD Experience section with Figma links",
+          "skill": "astra-mobile-write-prd"
+        },
+        {
+          "what": "Figma recorded in the project",
+          "skill": "astra-mobile-project-init",
+          "exit": true
+        }
+      ],
+      "playbook": true,
+      "ask": [
+        {
+          "en": "What goes in the PRD Experience section, and who owns it?",
+          "vi": "Phần Experience của PRD gồm gì, ai phụ trách?",
+          "hit": "PRD Template › 5. Experience"
+        },
+        {
+          "en": "How do I add a new event or property?",
+          "vi": "Thêm một event hay property mới thì làm thế nào?",
+          "hit": "[Playbook] Data taxonomy & data governance playbook"
+        }
+      ]
     },
     "build": {
       "workflow": "after the PRD",
       "pre_launch": true,
       "goal": "Build v1 with tracking in it from day one.",
-      "skills": ["astra-mobile-sprint-planning", "astra-mobile-data-taxonomy", "astra-mobile-write-experiment", "astra-mobile-release-notes", "astra-mobile-pre-mortem"],
-      "not_yet": ["live analytics data"],
-      "exit": "v1 submitted to the stores; events verified on the development environment."
+      "skills": [
+        "astra-mobile-sprint-planning",
+        "astra-mobile-data-taxonomy",
+        "astra-mobile-write-experiment",
+        "astra-mobile-release-notes",
+        "astra-mobile-pre-mortem"
+      ],
+      "not_yet": [
+        "live analytics data"
+      ],
+      "exit": "v1 submitted to the stores; events verified on the development environment.",
+      "documents": [
+        {
+          "what": "sprint plan",
+          "skill": "astra-mobile-sprint-planning"
+        },
+        {
+          "what": "pre-mortem with tripwires",
+          "skill": "astra-mobile-pre-mortem"
+        },
+        {
+          "what": "release notes",
+          "skill": "astra-mobile-release-notes",
+          "exit": true
+        }
+      ],
+      "playbook": true,
+      "ask": [
+        {
+          "en": "How do I add a new event or property?",
+          "vi": "Thêm một event hay property mới thì làm thế nào?",
+          "hit": "[Playbook] Data taxonomy & data governance playbook"
+        },
+        {
+          "en": "How do I set up an experiment in Amplitude?",
+          "vi": "Cài một experiment trong Amplitude thế nào?",
+          "hit": "Amplitude - Experiment Setup Instruction"
+        }
+      ]
     },
     "launch": {
       "workflow": "after the PRD",
       "pre_launch": false,
       "goal": "Ship, get the store listing right, read the first numbers.",
-      "skills": ["astra-mobile-release-notes", "astra-mobile-aso-keywords", "astra-mobile-app-review-analysis", "astra-mobile-first-product-analysis", "astra-mobile-weekly-report"],
+      "skills": [
+        "astra-mobile-release-notes",
+        "astra-mobile-aso-keywords",
+        "astra-mobile-app-review-analysis",
+        "astra-mobile-first-product-analysis",
+        "astra-mobile-stakeholder-update",
+        "astra-mobile-weekly-report"
+      ],
       "not_yet": [],
-      "exit": "A first product analysis with a baseline for every core metric."
+      "exit": "A first product analysis with a baseline for every core metric.",
+      "documents": [
+        {
+          "what": "first product analysis with baselines",
+          "skill": "astra-mobile-first-product-analysis",
+          "exit": true
+        }
+      ],
+      "playbook": true,
+      "ask": [
+        {
+          "en": "When and how do we run the first product analysis?",
+          "vi": "Phân tích sản phẩm lần đầu làm khi nào, thế nào?",
+          "hit": "[Playbook] First Product Analysis"
+        }
+      ]
     },
     "growth": {
       "workflow": "live app",
       "pre_launch": false,
       "goal": "Grow a live app: quarterly bets, experiments, diagnostics.",
-      "skills": ["astra-mobile-weekly-report", "astra-mobile-metrics-review", "astra-mobile-write-bet", "astra-mobile-write-experiment", "astra-mobile-experiment-analysis", "astra-mobile-metric-investigation", "astra-mobile-ceo"],
+      "skills": [
+        "astra-mobile-weekly-report",
+        "astra-mobile-metrics-review",
+        "astra-mobile-write-bet",
+        "astra-mobile-write-experiment",
+        "astra-mobile-experiment-analysis",
+        "astra-mobile-idea-evaluation",
+        "astra-mobile-roadmap-update",
+        "astra-mobile-ceo"
+      ],
       "not_yet": [],
-      "exit": ""
+      "exit": "Each quarter: bets chosen at the Quarterly Bet Workshop, experiments read, and the roadmap updated.",
+      "documents": [
+        {
+          "what": "bets for the quarter",
+          "skill": "astra-mobile-write-bet",
+          "exit": true
+        },
+        {
+          "what": "experiment pages",
+          "skill": "astra-mobile-write-experiment"
+        },
+        {
+          "what": "roadmap",
+          "skill": "astra-mobile-roadmap-update"
+        }
+      ],
+      "playbook": true,
+      "ask": [
+        {
+          "en": "How are bets selected each quarter?",
+          "vi": "Bet được chọn mỗi quý thế nào?",
+          "hit": "Bets and Roadmapping v2 › Bet selection process"
+        },
+        {
+          "en": "How do I declare a winner in an experiment?",
+          "vi": "Khi nào thì kết luận một experiment thắng?",
+          "hit": "[Playbook] Onboarding / Paywall Experiment Analysis › How to declare a winner"
+        },
+        {
+          "en": "How do I define the right retention metric?",
+          "vi": "Chọn chỉ số retention đúng thế nào?",
+          "hit": "Product Retention › Define the retention metric"
+        }
+      ]
     }
-  }
+  },
+  "on_ramps": [
+    {
+      "when": "an experiment or A/B test has results",
+      "vi": "experiment hoặc A/B test đã có kết quả",
+      "skill": "astra-mobile-experiment-analysis",
+      "then": "astra-mobile-ab-test-analysis"
+    },
+    {
+      "when": "a core metric dropped",
+      "vi": "một chỉ số chính tụt",
+      "skill": "astra-mobile-metric-investigation",
+      "then": "astra-mobile-build-metric-tree"
+    },
+    {
+      "when": "revenue is flat or leaking",
+      "vi": "doanh thu đứng hoặc rò rỉ",
+      "skill": "astra-mobile-diagnose-monetization"
+    },
+    {
+      "when": "new users are expensive or the channel mix looks wrong",
+      "vi": "người dùng mới đắt hoặc kênh lệch",
+      "skill": "astra-mobile-diagnose-acquisition"
+    },
+    {
+      "when": "users leave after the first days",
+      "vi": "người dùng bỏ sau vài ngày đầu",
+      "skill": "astra-mobile-retention-deep-dive",
+      "then": "astra-mobile-activation-audit"
+    },
+    {
+      "when": "a feature seems unused",
+      "vi": "một tính năng ít người dùng",
+      "skill": "astra-mobile-feature-health-check"
+    },
+    {
+      "when": "one segment fails more than others (device, model, country)",
+      "vi": "một nhóm lỗi nhiều hơn nhóm khác",
+      "skill": "astra-mobile-outcome-breakdown"
+    },
+    {
+      "when": "reviews are piling up",
+      "vi": "review xấu dồn lên",
+      "skill": "astra-mobile-app-review-analysis"
+    },
+    {
+      "when": "check that lifecycle campaigns run",
+      "vi": "kiểm các chiến dịch lifecycle có chạy",
+      "skill": "astra-mobile-campaign-audit"
+    },
+    {
+      "when": "a new idea for an existing app",
+      "vi": "có ý tưởng mới cho app đang chạy",
+      "skill": "astra-mobile-idea-evaluation"
+    },
+    {
+      "when": "a new app idea",
+      "vi": "ý tưởng app mới",
+      "skill": "astra-mobile-triage-brief"
+    }
+  ],
+  "anytime": [
+    "astra-mobile-help",
+    "astra-mobile-knowledge-search",
+    "astra-mobile-project-knowledge",
+    "astra-mobile-review-board",
+    "astra-mobile-ceo",
+    "astra-mobile-cpo",
+    "astra-mobile-da",
+    "astra-mobile-brainstorm",
+    "astra-mobile-stakeholder-update",
+    "astra-mobile-project-init"
+  ],
+  "maintainers": [
+    "astra-mobile-audit-skills",
+    "astra-mobile-sync-standards"
+  ]
 }

@@ -176,7 +176,7 @@ tax spread / differs by N%, which is a finding]. Or: not cross-checked, because 
 ### Step 7: Follow Up
 
 - If the leak is trial→paid and users never activated: `/astra-mobile-activation-audit`
-- If a price or paywall change follows: design it with `/astra-mobile-experiment-analysis`, and read ARPU as the decider
+- If a price or paywall change follows: write the experiment with `/astra-mobile-write-experiment`, read its results with `/astra-mobile-experiment-analysis`, and read ARPU as the decider
 - If instrumentation is missing: `/astra-mobile-data-taxonomy`
 - Recurring watch: `/astra-mobile-weekly-report` flags subscription events dropping week over week
 - `search_knowledge("subscription lifecycle events")` for the full event contract

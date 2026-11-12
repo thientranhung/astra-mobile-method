@@ -320,4 +320,4 @@ automation you cannot set up.
 
 ## Language
 
-Reply in the same language the user used. Keep technical terms (event names, property IDs, dimension names) in English.
+Follow the plugin's language rule (`LANGUAGE.md`, and the `PM language` the session hook prints). Keep technical terms (event names, property IDs, dimension names) in English.

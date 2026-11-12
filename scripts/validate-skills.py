@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import difflib
 from collections import Counter
+import json
 import re
 import sys
 from pathlib import Path
@@ -244,6 +245,7 @@ def main(quiet: bool = False) -> int:
     # stopped at the skill files.
     docs += [(f"shared/{f.stem}", f)
              for f in sorted(PLUGIN.glob("*.md")) if f.name != "README.md"]
+    docs += [("shared/setup-help", PLUGIN / "setup" / "help.md")]
     # references/ files, which the sweep also stopped short of. weekly-report's
     # 468-line html-template.md renders every number the skill reports, and it
     # kept instructing "Key Event users / total active users" for a day after
@@ -424,6 +426,35 @@ def main(quiet: bool = False) -> int:
                         f"{rel}: Usage advertises `{mode}` but no Workflow step or "
                         f"mode-branch implements it — a run in that mode has no "
                         f"defined path to its save/output step")
+
+    # 7. the stage map. Every skill and command has a place the guide can route to (a stage, an
+    # on-ramp, anytime, or maintainers), and every name the map routes to exists. Matt Pocock's
+    # router drifted from his skills four times because nothing checked this.
+    stages_file = PLUGIN / "setup" / "stages.json"
+    try:
+        smap = json.loads(stages_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        errors.append(f"{stages_file.relative_to(ROOT)}: cannot read ({e})")
+        smap = {}
+    placed: dict[str, str] = {}
+    for key, st in (smap.get("stages") or {}).items():
+        for n in st.get("skills") or []:
+            placed.setdefault(n, f"stage {key}")
+        for doc in st.get("documents") or []:
+            if doc.get("skill"):
+                placed.setdefault(doc["skill"], f"stage {key} documents")
+    for r in smap.get("on_ramps") or []:
+        for n in (r.get("skill"), r.get("then")):
+            if n:
+                placed.setdefault(n, "on_ramps")
+    for group in ("anytime", "maintainers"):
+        for n in smap.get(group) or []:
+            placed.setdefault(n, group)
+    for n, where in sorted(placed.items()):
+        if n not in known_slash:
+            errors.append(f"{stages_file.relative_to(ROOT)}: {where} routes to `{n}`, which does not exist")
+    for n in sorted(known_slash - set(placed)):
+        errors.append(f"{stages_file.relative_to(ROOT)}: `{n}` is in no stage, on-ramp, anytime or maintainers list, so the guide never routes to it")
 
     # 6. retired names (2026-11-13 rename, kb -> knowledge). A name people type or read must not
     # come back in the plugins. Technical names that stay (server `astraler-pm`, `.claude/astraler-pm.json`,

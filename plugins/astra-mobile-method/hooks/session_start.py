@@ -152,9 +152,7 @@ def stage_lines(slug: str) -> list[str]:
     else:
         out.append(f"stage: {stage}. {s.get('goal', '')}")
     if s.get("skills"):
-        out.append("Skills that fit this stage: " + ", ".join("/" + k for k in s["skills"]) + ". When the PM asks "
-                   "what to do next, do not just list them: check the team's process for this stage in the PM "
-                   "knowledge base and the project's existing documents, and name what is missing or not yet approved.")
+        out.append("Skills that fit this stage: " + ", ".join("/" + k for k in s["skills"]) + ".")
     if s.get("exit"):
         out.append(f"Stage is done when: {s['exit']}")
     waits = [w for w in (m.get("waiting_on") or []) if isinstance(w, dict) and w.get("what")]
@@ -179,8 +177,10 @@ def main() -> None:
     if not slug:
         # Not a mobile PM folder: stay out of the way. One line instead of ~8 KB of rules, so a
         # plugin installed for the whole machine costs almost nothing in unrelated projects.
-        print("[astra-mobile-method] This folder is not a mobile PM project (no .claude/astraler-pm.json). "
-              "PM rules are not loaded. To make it one, run `/astra-mobile-project-init <slug>`.")
+        print("[astra-mobile-method] This folder is not set up for an app yet (no .claude/astraler-pm.json), "
+              "so the PM rules are not loaded. If the user is a PM starting out here, or asks how to begin, "
+              "call the astra-mobile-help skill: it checks the PM knowledge base sign-in first, then sets up "
+              "the app with /astra-mobile-project-init.")
         return
     try:
         body = sections(PROMPT.read_text(encoding="utf-8"))
@@ -199,6 +199,8 @@ def main() -> None:
               "whatever language a pasted source is in. Documents for the knowledge base and Confluence stay English.")
     for line in stage_lines(slug):
         print(line)
+    print("When the PM asks what to do next, where to start, or which skill to use, call the astra-mobile-help "
+          "skill instead of answering from memory; it reads the stage map and the project's documents.")
     prj = project_kb(Path(where).parent.parent)
     if prj and not os.environ.get("ASTRALER_PM_NO_KB_HINT"):
         name, url = prj
@@ -206,9 +208,8 @@ def main() -> None:
         if kb_installed(Path(where).parent.parent, name, (host,)) is False:
             print(f"\nPROJECT KNOWLEDGE BASE NOT CONNECTED: this project publishes its KB to {url}, but the "
                   f"`{name}` MCP server is not configured here, so you cannot read what the team reads. "
-                  "Tell the PM once, in their language, and suggest:\n"
-                  f"    claude mcp add --scope local --transport http {name} {url}/mcp\n"
-                  "Do not repeat this later in the session.")
+                  "Tell the PM once, in their language, to run `/astra-mobile-project-knowledge connect "
+                  f"{url}`, which adds it. Do not repeat this later in the session.")
     if not os.environ.get("ASTRALER_PM_NO_BROWSER_HINT") and not browser_skill_installed():
         print("\nBROWSER AUTOMATION NOT INSTALLED: BrowserSkill (the `bsk` CLI, its `browser-skill` skill and "
               "the Chrome or Edge extension) is the team's tool for working in the PM's own logged-in browser: "
