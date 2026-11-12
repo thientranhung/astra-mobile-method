@@ -128,8 +128,7 @@ of `open` rows in `questions.md` and of open points past their due date in `open
 3. Name open points and open issues that touch the answer. Two sources that disagree: show both.
 4. If the project knowledge base has nothing, call `search_knowledge` on the PM knowledge base (`astraler-pm-kb`) and label the result
    "from the PM knowledge base", not as a project fact. If the tool is not available, the PM knowledge base is
-   not connected in this session: say so in the answer, and give the install command once,
-   `claude mcp add --scope local --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`.
+   not signed in: say so in the answer, once, with how: `/mcp` → `astraler-pm-kb` → Authenticate with the team key.
 5. Nothing in either: say the KB does not have it, and add a row to `kb/questions.md` with today's
    date, the asker, channel `PM session`, and why it could not be answered.
 

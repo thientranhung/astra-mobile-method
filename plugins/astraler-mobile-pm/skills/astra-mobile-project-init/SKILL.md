@@ -60,19 +60,13 @@ English (team rule). In refresh and fill mode, keep the saved value unless the P
 
 ### Step 0b: Check the PM knowledge base
 
-The session hook stays quiet until this folder has `.claude/astraler-pm.json`, so on a first init
-nothing has told the PM yet. Check it here: call `list_documents` on `astraler-pm-kb`.
+The plugin brings the PM knowledge base (`astraler-pm-kb`) with it; nothing to install. Call
+`list_documents` on it once.
 
-- **It answers:** say so in one line ("PM knowledge base: connected, N documents") and go on.
-- **The tool is missing or fails:** tell the PM, in their language, that skills draft PRDs, bets,
-  experiments and analyses from the team playbooks in that knowledge base, so without it the
-  answers fall back to general knowledge and do not follow Astraler's way of working. Give the
-  install command, to run in a terminal **in this folder** (never `--scope user`):
-  ```
-  claude mcp add --scope local --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp
-  ```
-  then `/mcp` → `astraler-pm-kb` → Authenticate with the team key, and restart Claude Code.
-  Continue the init: it does not need the knowledge base. Step 10 repeats the status.
+- **It answers:** one line, "PM knowledge base: connected", and go on.
+- **It needs sign-in or fails:** tell the PM in one sentence, in their language: sign in once with
+  `/mcp` → `astraler-pm-kb` → Authenticate, with the team key (ask the PM lead for it). Go on with
+  the init; it does not need the knowledge base.
 
 ### Step 1: Confirm mode and slug
 
@@ -562,7 +556,7 @@ candidate flows and note that `/astra-mobile-weekly-report` will skip its Key Ev
 Do not jump to a document skill. What a project needs next comes from the team's way of working,
 which lives in the PM knowledge base, and from what the project already has.
 
-- **PM knowledge base not installed:** step 1 is installing it (Step 0b). Say plainly that the next
+- **PM knowledge base not signed in:** step 1 is signing in (Step 0b). Say plainly that the next
   documents are chosen from its playbooks, so they come after. Give only the stage's goal from
   `setup/stages.json`, no skill list.
 - **Installed:** `search_knowledge` for what the team's process asks at this stage (the PM Workflow
@@ -576,7 +570,7 @@ which lives in the PM knowledge base, and from what the project already has.
 Keep it to three to five items, in the order the playbook gives.
 
 Next steps (example):
-  1. PM knowledge base (astraler-pm-kb): <connected | not installed: run the Step 0b command in this folder, then restart>
+  1. PM knowledge base: <connected | sign in once: /mcp → astraler-pm-kb → Authenticate with the team key>
   2. Project knowledge base: <connected, built from <folder> | waiting on the Tech lead: send the message above; when the address comes, run /astra-mobile-project-kb>
   3. Next documents, from the team playbook: <the gap list from "What to do next", or "after step 1">
   4. Start a new session in this folder to load the settings (Step 9 wrote the pointer)

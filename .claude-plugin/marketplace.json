@@ -11,7 +11,7 @@
       "name": "astraler-mobile-pm",
       "source": "./plugins/astraler-mobile-pm",
       "description": "Mobile PM workflow for Claude Code: discovery, triage, strategy (PSM), business case, personas, bets, PRD, plus sprint, A/B test, ASO, reviews, release notes, retention, activation, metrics. Documents follow the team standards in standards/registry.yaml and are filed into the app's Confluence space.",
-      "version": "2.8.0",
+      "version": "2.9.0",
       "category": "product-management",
       "keywords": ["mobile", "product-manager", "analytics", "amplitude", "bets", "prd", "aso", "ab-test", "retention", "activation", "confluence"]
     }

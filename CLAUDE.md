@@ -180,11 +180,12 @@ session, with no re-run of `/astra-mobile-project-init`.
 - The plugin is meant to be installed per mobile project folder (`--scope local` or `project`). The
   session hook loads the PM rules only where `.claude/astraler-pm.json` exists.
 
-- `astraler-pm-kb` is **not** in `.mcp.json`: PMs install it in each project folder (`claude mcp add --scope local
-  --transport http astraler-pm-kb …/mcp`), not for the whole machine (the user's choice, 2026-11-12). Don't re-add it.
-  In a PM folder the session hook checks `~/.claude.json` and `.mcp.json` for it and, when it is
-  missing, tells the model to suggest the install command once (`ASTRALER_PM_NO_KB_HINT=1` silences it).
-- `.mcp.json` declares only the plugin's own server (`astraler-pm`) and `apple-docs`,
+- `astraler-pm-kb` (the PM knowledge base) **is** declared in the plugin's `.mcp.json` (http,
+  `https://pm.kb.astraler.com/mcp`): installing the plugin for a project brings it, and the PM signs in
+  once through `/mcp`. The user does not install MCPs at user scope (2026-11-13), so the old
+  "install once per machine" reason for leaving it out is gone. Don't tell PMs to `claude mcp add` it:
+  a second declaration gives duplicate tools.
+- `.mcp.json` declares only the plugin's own server (`astraler-pm`), `astraler-pm-kb`, `apple-docs`,
   `android-docs`, `figma-astraler-mcp`. Do not add Atlassian, Amplitude, Slack or other general connectors. Users add those themselves, and
   a second declaration gives a duplicate, frozen set of tools.
 - Do not re-add a local knowledge base (Chroma, Docling, `bundled_data/`) to `astraler-pm-server`. The KB is

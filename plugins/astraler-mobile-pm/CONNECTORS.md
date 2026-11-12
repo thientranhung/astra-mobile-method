@@ -10,13 +10,7 @@ Plugins are **tool-agnostic**: they describe workflows in terms of categories (p
 
 `.mcp.json` declares only the plugin's own servers: `astraler-pm` (bundled in `astraler-pm-server/`: project context, calculations, App Store Connect, GA4), and the three below with no general-purpose equivalent: `apple-docs`, `android-docs`, `figma-astraler-mcp`. **Every `~~category` server is yours to add** in Claude Code, either by installing its plugin (`/plugin`) or with `claude mcp add`. The plugin doesn't declare them because a second declaration of a server you already have gives a duplicate set of tools, frozen at whatever URL the plugin shipped with.
 
-The team knowledge base `astraler-pm-kb` (Cloudflare) is **not** in `.mcp.json` either: install it in each project folder where you work as a PM (run this from that folder):
-
-```bash
-claude mcp add --scope local --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp
-```
-
-Then `/mcp` → `astraler-pm-kb` → Authenticate, with the team key.
+The PM knowledge base `astraler-pm-kb` (Cloudflare) **is** in `.mcp.json`: installing the plugin for a project brings it. Sign in once: `/mcp` → `astraler-pm-kb` → Authenticate, with the team key.
 
 Check what is connected with `/mcp`. For this team, connect at least:
 

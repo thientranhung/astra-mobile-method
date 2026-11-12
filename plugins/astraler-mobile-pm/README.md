@@ -21,7 +21,7 @@ machine. Every command is prefixed `/astra-mobile-` so it never collides with ot
 
 The plugin brings its own MCP server (`astraler-pm-server/`, started with `uv`) for project context,
 calculations, App Store Connect and GA4. Only `uv` needs to be installed. The `astraler-pm-kb`
-knowledge base is installed separately, in each project folder: `claude mcp add --scope local --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`. The repo root `README.md` has the full steps.
+knowledge base comes with the plugin; sign in once through `/mcp` with the team key. The repo root `README.md` has the full steps.
 
 For work in the browser (store pages, competitor sites, dashboards without an API), the team uses
 [BrowserSkill](https://github.com/Tencent/BrowserSkill), also once per machine; the session hook
@@ -146,7 +146,7 @@ a weaker source.
 **Declared in `.mcp.json`:** `astraler-pm` (bundled server),
 `apple-docs` and `android-docs` for platform documentation, and `figma-astraler-mcp` for design.
 
-**Installed in each project folder:** `astraler-pm-kb`, the knowledge base (see above).
+**Comes with the plugin:** `astraler-pm-kb`, the PM knowledge base (sign in once through `/mcp`).
 
 **Everything else you add yourself** as a Claude Code plugin or with `claude mcp add`: Atlassian
 (Jira, Confluence), Amplitude, AppsFlyer, Slack, Linear, Notion and the rest. Confluence is where
