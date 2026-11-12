@@ -59,7 +59,7 @@ def browser_skill_installed() -> bool:
 
 
 def project_kb(project: Path) -> tuple[str, str] | None:
-    """(MCP name, URL) of this folder's KB Prj when kb/kb.yaml publishes one, else None.
+    """(MCP name, URL) of this folder's project knowledge base when kb/kb.yaml publishes one, else None.
     Read with regexes: the hook has no YAML parser, and kb.yaml keeps `project:` and `url:` simple."""
     try:
         text = (project / "kb" / "kb.yaml").read_text(encoding="utf-8")
@@ -190,7 +190,7 @@ def main() -> None:
         name, url = prj
         host = url.split("://", 1)[1]
         if kb_installed(Path(where).parent.parent, name, (host,)) is False:
-            print(f"\nPROJECT KB (KB Prj) NOT CONNECTED: this project publishes its KB to {url}, but the "
+            print(f"\nPROJECT KNOWLEDGE BASE NOT CONNECTED: this project publishes its KB to {url}, but the "
                   f"`{name}` MCP server is not configured here, so you cannot read what the team reads. "
                   "Tell the PM once, in their language, and suggest:\n"
                   f"    claude mcp add --scope local --transport http {name} {url}/mcp\n"

@@ -457,9 +457,9 @@ tell the PM:
    One folder = one app. For a second app, use another folder.
 ```
 
-### Step 9b: Connect the project's KB Prj (required)
+### Step 9b: Connect the project knowledge base (required)
 
-Every project has its own KB Prj: an MCP server named `astraler-<slug>-kb`, at
+Every project has its own project knowledge base: an MCP server named `astraler-<slug>-kb`, at
 `https://<slug>.kb.astraler.com`. The team, designers and other tools read the project's knowledge
 from it. The PM does not create it; the **Tech lead** does (it is a Cloudflare instance). Run this
 step in first-time setup, and in `refresh` when the folder has no `kb/` yet.
@@ -467,14 +467,14 @@ step in first-time setup, and in `refresh` when the folder has no `kb/` yet.
 1. **Is it connected?** Call `list_documents` on the `astraler-<slug>-kb` server (its tools appear
    as `mcp__astraler-<slug>-kb__…`).
    - **Answers:** go to 3.
-   - **The server is not configured:** ask the PM whether the Tech lead has already sent the KB Prj
+   - **The server is not configured:** ask the PM whether the Tech lead has already sent the project knowledge base
      address and keys. **Yes:** go to 2. **No:** the PM cannot build the project's knowledge yet.
      Tell them, in their language, to ask the Tech lead, and give a message they can paste:
 
-     > Project <name> (`<slug>`) needs its KB Prj. Please create `astraler-<slug>-kb` and send me:
+     > Project <name> (`<slug>`) needs its project knowledge base. Please create `astraler-<slug>-kb` and send me:
      > the address, a write token for me, and a read key for the team.
 
-     Finish the rest of setup, and list KB Prj as **missing, waiting on the Tech lead** in the
+     Finish the rest of setup, and list the project knowledge base as **missing, waiting on the Tech lead** in the
      summary. Do not build `kb/` before it exists.
    - **Configured but the call fails** (sign-in, 401, unreachable): say which, and ask the PM to
      sign in through `/mcp` or check the address with the Tech lead.
@@ -488,7 +488,7 @@ step in first-time setup, and in `refresh` when the folder has no `kb/` yet.
    tell the PM to restart Claude Code and run `/astra-mobile-project-kb init`, which picks up here.
 3. **Build the markdown underneath.** Look for the project's documents: the folder with the most
    `.md` files carrying a `status:` frontmatter (often `docs/` or `docs/<version>/`). Then follow
-   `/astra-mobile-project-kb` `init` with that folder and the KB Prj address, and its first `update`.
+   `/astra-mobile-project-kb` `init` with that folder and the project knowledge base address, and its first `update`.
    No documents yet: create `kb/` anyway with `docs/` as the source; documents the skills write
    later go there (`standards/README.md` § Filing a document, step 6).
 4. **Publish.** Show what the first `update` produced, then `push` once the PM approves.
@@ -526,7 +526,7 @@ candidate flows and note that `/astra-mobile-weekly-report` will skip its Key Ev
 
 Next steps:
   1. Start a new session in this folder (Step 9 wrote the active_app pointer)
-  2. KB Prj: <connected, built from <folder> | missing, waiting on the Tech lead>
+  2. Project knowledge base: <connected, built from <folder> | missing, waiting on the Tech lead>
   3. Start using skills — they read the manifest automatically:
      - /astra-mobile-data-taxonomy <feature> → defines events, uses saved flows
      - /astra-mobile-user-persona → grounds personas in the app's flows

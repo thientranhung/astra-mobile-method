@@ -29,7 +29,7 @@ Everything ships from **this one repo** (decided 2026-11-11; there is no second 
   template, and `scripts/kb.py`, the one place section hashes are computed), the
   `/astra-mobile-project-kb` skill and the `agents/astra-mobile-kb-keeper.md` agent. A project's `kb/`
   lives in that project's git repo. Design: `docs/proposals/kb-api-v3.md`
-  (KB PM vs KB Prj) and `kb-master-template.md`. The KB Prj Worker is in `kb-prj/`. Test the script:
+  (the PM knowledge base vs the project knowledge base) and `kb-master-template.md`. The project knowledge base Worker is in `kb-prj/`. Test the script:
   `uv run --with pytest --with pyyaml pytest -q plugins/astraler-mobile-pm/kb-template/tests`.
 - **The team plugin is not here either.** `astraler-mobile-team` (read-only KB access for
   developers, designers, backend and QA) lives in `../astraler-mobile-team`.

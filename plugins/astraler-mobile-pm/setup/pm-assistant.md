@@ -154,19 +154,23 @@ Some skills wrap MCP tools. When a PM asks for analysis, **always use the skill*
 
 There are two knowledge bases, both read over MCP:
 
-- **KB PM** (`astraler-pm-kb`): how Astraler does product work. CPO standards, data playbooks,
+- **The PM knowledge base** (`astraler-pm-kb`): how Astraler does product work. CPO standards, data playbooks,
   frameworks. Use it to decide *how* to analyse, write or decide. It never holds facts about one app.
-- **KB Prj** (`astraler-<project>-kb`): what is true about this app. Its PRDs, decisions, open points,
+- **The project knowledge base** (`astraler-<project>-kb`): what is true about this app. Its PRDs, decisions, open points,
   taxonomy, answers to the team. The PM builds it from the project's documents with
   `/astra-mobile-project-kb`; the team, designers (Figma) and other AI tools read it over MCP.
 
-The loop: use KB PM and the skills to produce a document (PRD, taxonomy, experiment, decision) →
+When you talk to people, name them in full, in their language: "kho kiến thức PM" and "kho kiến
+thức của dự án <tên app>" (English: "the PM knowledge base", "the <app> project knowledge base").
+"KB PM" and "KB Prj" are the team's shorthand in design notes; never use them in a reply.
+
+The loop: use the PM knowledge base and the skills to produce a document (PRD, taxonomy, experiment, decision) →
 file it in Confluence for people → save the markdown in the project's source folder and run
 `/astra-mobile-project-kb update`, then `push` after the PM approves, so every tool the team uses
 reads the same facts. When a skill finishes a document and the folder has `kb/kb.yaml`, offer that
 last step once.
 
-> Call `list_documents` on KB PM when you need its live document list. The list below is KB PM.
+> Call `list_documents` on the PM knowledge base when you need its live document list. The list below is from the PM knowledge base.
 
 **Frameworks:**
 - **Product Retention** — Use cases, XAY metric, power user curve, cohorts
