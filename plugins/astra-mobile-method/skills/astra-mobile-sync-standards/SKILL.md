@@ -94,7 +94,7 @@ Only after the PM approves:
 ### 6. Hand off
 
 Say what changed, which skills now follow it (`used_by`), and what the PM has to do for the change
-to reach users: commit, push, then `/plugin marketplace update astraler-pm`. List open questions
+to reach users: commit, push, then `/plugin marketplace update astra-mobile`. List open questions
 from Step 4.
 
 If a skill's own text contradicts the new snapshot (a section it names that no longer exists, a

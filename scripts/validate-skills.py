@@ -467,6 +467,8 @@ def main(quiet: bool = False) -> int:
         "kb-template": "project-knowledge",
         "kb-tools.json": "knowledge-tools.json",
         "/kb-update": "/knowledge-update",
+        "marketplace update astraler-pm": "marketplace update astra-mobile",
+        "@astraler-pm": "@astra-mobile",
     }
     for f in sorted((ROOT / "plugins").rglob("*")):
         if not f.is_file() or f.suffix not in (".md", ".py", ".json", ".yaml") or "node_modules" in f.parts:

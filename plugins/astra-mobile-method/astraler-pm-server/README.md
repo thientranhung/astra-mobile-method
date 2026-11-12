@@ -73,7 +73,7 @@ Install the plugin — its `.mcp.json` already references the `pm-assistant` com
 
 ```
 /plugin marketplace add git@gitlab.com:hunghoang/mobile-pm-toolkit.git
-/plugin install mobile-pm@astraler-pm
+/plugin install astra-mobile-method@astra-mobile
 ```
 
 Plugin spawns `pm-assistant` stdio, same 32 tools work in any Cowork Project.
