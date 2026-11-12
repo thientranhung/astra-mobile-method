@@ -40,6 +40,24 @@ Do NOT use for: per-session project notes (those go in the PM Notes section, not
 
 ## Workflow
 
+### Step 0: Ask which language the PM works in
+
+Before anything else, unless `.claude/astraler-pm.json` in this folder already has `language`,
+ask one question, in both languages, and wait for the answer:
+
+```
+Bạn muốn làm việc với trợ lý bằng tiếng Việt hay tiếng Anh?
+Would you like to work with the assistant in Vietnamese or English?
+  1. Tiếng Việt
+  2. English
+```
+
+Save the answer as `vi` or `en` (Step 9 writes it). From here on, run the whole wizard in that
+language. The setting is the PM's own, per working folder, not the app's: two PMs on one app can
+choose differently. Say in one line, in the chosen language, that it changes how the assistant
+talks to them, not the documents: what goes to the project knowledge base and Confluence stays
+English (team rule). In refresh and fill mode, keep the saved value unless the PM asks to change it.
+
 ### Step 1: Confirm mode and slug
 
 Parse `$ARGUMENTS`:
@@ -188,7 +206,7 @@ Stamp any figure written here with the month it was measured (`$19.81 (Jul 2026,
 
 **Stack & ops**
 - **Tech stack** (optional): frontend, backend, analytics, crash reporting, ASO tool, CI/CD
-- **Primary language** (Vietnamese / English / Both)
+- **Team's working language**, for standups and Slack (Vietnamese / English / Both). Not the PM's own language, which Step 0 asked
 - **Standup format** (optional) — Daily sync | Async Slack | Weekly
 - **Slack channels** (optional) — list
 
@@ -231,7 +249,7 @@ leave out the analytics, revenue, targets and Key Event rows, and mention them i
 
 **Step 3f.4 — Save.** Go directly to **Step 7** with `overwrite=True`, rebuilding the full `ProjectContext` from the loaded manifest plus the new values. **Do not run Steps 4, 5, 5b or 6** — no `get_metadata`, no `get_design_context`, no flow re-selection. Flows, notes and Figma files carry over untouched.
 
-Then do **Step 8f**, and skip Step 9 unless `.claude/astraler-pm.json` is missing or points at another app.
+Then do **Step 8f**, and skip Step 9 unless `.claude/astraler-pm.json` is missing, points at another app, or has no `language`.
 
 ### Step 4: Parse each Figma URL
 
@@ -436,15 +454,16 @@ start of every session, so there is nothing to paste. It reads the app from
 ```bash
 set -e
 mkdir -p .claude
-python3 - "<slug>" <<'PY'
+python3 - "<slug>" "<vi|en from Step 0>" <<'PY'
 import json, sys
 from pathlib import Path
 f = Path(".claude/astraler-pm.json")
 data = json.loads(f.read_text()) if f.is_file() else {}
 old = data.get("active_app")
 data["active_app"] = sys.argv[1]
+data["language"] = sys.argv[2]
 f.write_text(json.dumps(data, indent=2) + "\n")
-print(f"active_app: {old} -> {sys.argv[1]}  ({f.resolve()})")
+print(f"active_app: {old} -> {sys.argv[1]}, language: {sys.argv[2]}  ({f.resolve()})")
 PY
 ```
 
@@ -505,6 +524,7 @@ End with:
 ✅ Project context ready: `~/.claude-astraler-pm/<slug>/project.json`
 
 - App: <name> (<platforms>)
+- Your language: <Tiếng Việt | English> (documents for the knowledge base and Confluence stay English)
 - Stage: <stage> — waiting on: <items, or "nothing">
 - Figma files: N (all-in-one + design-system + ...)
 - Flows discovered: N (Key Event: <page name>)

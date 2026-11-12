@@ -49,6 +49,18 @@ def active_app() -> tuple[str | None, str]:
     return (slug or None), str(f)
 
 
+LANGUAGES = {"vi": "Vietnamese", "en": "English"}
+
+
+def pm_language(pointer: Path) -> str | None:
+    """The PM's own working language, set by /astra-mobile-project-init (Step 0) in the pointer file."""
+    try:
+        code = json.loads(pointer.read_text(encoding="utf-8")).get("language")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return LANGUAGES.get(str(code).strip().lower()) if code else None
+
+
 BROWSER_INSTALL = "https://raw.githubusercontent.com/Tencent/BrowserSkill/main/AGENT_INSTALL.md"
 
 
@@ -176,6 +188,10 @@ def main() -> None:
     print(f"Full PM Assistant prompt (tool list, quick commands, workflow): {PROMPT}")
     print(f"Team document standards: {ROOT / 'standards' / 'registry.yaml'}")
     print(f"\nactive_app: {slug}   (from {where})")
+    lang = pm_language(Path(where))
+    if lang:
+        print(f"PM language: {lang}. Reply to this PM in {lang} all the way through, hints included, "
+              "whatever language a pasted source is in. Documents for the knowledge base and Confluence stay English.")
     for line in stage_lines(slug):
         print(line)
     if not os.environ.get("ASTRALER_PM_NO_KB_HINT") and kb_installed(Path(where).parent.parent) is False:
