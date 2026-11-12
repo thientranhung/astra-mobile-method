@@ -514,7 +514,8 @@ def plan(cfg: Config) -> list[dict]:
 
 
 # ------------------------------------------------------------------ publish
-# Contract: astraler-mobile-pm docs/proposals/kb-api-v2.md ("Ghi: PM đẩy second brain").
+# Contract: astraler-mobile-pm docs/proposals/kb-api-v3.md ("Ghi: PM đẩy second brain").
+# Each project has its own KB Worker, so routes carry no project prefix.
 LEDGER_MATURITY = {"decisions.md": "final", "answers.md": "final", "open.md": "review"}
 MCP_CHANNEL_RE = re.compile(r"^MCP #(\d+)$", re.I)
 
@@ -533,6 +534,11 @@ def documents(cfg: Config) -> list[dict]:
         if u["kind"] == "source":
             d["read"] = u["read"]
         docs.append(d)
+    changelog = cfg.kb / "CHANGELOG.md"
+    if changelog.is_file():  # read by the Worker's recent_changes: the PM's own account of what changed
+        text = changelog.read_text(encoding="utf-8")
+        docs.append({"path": "kb/CHANGELOG.md", "kind": "changelog", "maturity": "final",
+                     "content": text, "file_hash": short_hash(text)})
     issues = cfg.kb / "issues.md"
     if issues.is_file():  # only open issues travel, as one warning document
         lines = issues.read_text(encoding="utf-8").splitlines()
@@ -548,14 +554,14 @@ def documents(cfg: Config) -> list[dict]:
 
 
 class Remote:
-    """The Worker's /p/<slug>/ routes. `token` comes from env or the macOS Keychain, never from git."""
+    """The project KB Worker's write routes. `token` comes from env or the macOS Keychain, never from git."""
 
     def __init__(self, url: str, project: str, token: str):
         self.base, self.project, self.token = url.rstrip("/"), project, token
 
     def call(self, method: str, path: str, body: dict | None = None):
         import urllib.request
-        req = urllib.request.Request(f"{self.base}/p/{self.project}{path}", method=method,
+        req = urllib.request.Request(f"{self.base}{path}", method=method,
                                      data=json.dumps(body).encode() if body is not None else None,
                                      headers={"Authorization": f"Bearer {self.token}",
                                               "Content-Type": "application/json"})
@@ -563,7 +569,7 @@ class Remote:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read() or b"null")
         except urllib.error.HTTPError as e:  # type: ignore[attr-defined]
-            sys.exit(f"kb: {method} /p/{self.project}{path} -> {e.code} {e.read()[:300].decode(errors='replace')}")
+            sys.exit(f"kb: {method} {self.base}{path} -> {e.code} {e.read()[:300].decode(errors='replace')}")
 
 
 def project_token(project: str) -> str:
@@ -582,7 +588,7 @@ def project_token(project: str) -> str:
 def remote_for(cfg: Config, token: str | None = None) -> Remote:
     url = (cfg.data.get("publish") or {}).get("url")
     if not url:
-        sys.exit("kb: kb.yaml has no `publish.url`. Publishing needs the multi-project KB Worker.")
+        sys.exit("kb: kb.yaml has no `publish.url` (the project's KB Worker, https://<slug>.kb.astraler.com).")
     project = cfg.data.get("project")
     return Remote(url, project, token or project_token(project))
 
@@ -692,7 +698,9 @@ def init(root: Path, project: str, sources: list[str], lang: str, force: bool) -
             dst.mkdir(exist_ok=True)
         elif not dst.exists():
             text = src.read_text(encoding="utf-8")
-            text = text.replace("{{project}}", project).replace("{{lang}}", lang)
+            import datetime
+            text = (text.replace("{{project}}", project).replace("{{lang}}", lang)
+                    .replace("{{date}}", datetime.date.today().isoformat()))
             if rel.name == "kb.yaml":
                 block = "\n".join(f"  - path: {s}\n    exclude: []" for s in sources)
                 text = text.replace("{{sources}}", block)
@@ -722,7 +730,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("plan", help="what a push would send (dry run, sends nothing)")
     p.add_argument("kb")
     p.add_argument("--json", action="store_true")
-    p = sub.add_parser("push", help="publish changed parts to the project's compartment on the KB Worker")
+    p = sub.add_parser("push", help="publish changed parts to the project's own KB Worker")
     p.add_argument("kb")
     p.add_argument("--yes", action="store_true", help="really send; without it, compare with the Worker and stop")
     p = sub.add_parser("pull-questions", help="append the team's open questions to questions.md")

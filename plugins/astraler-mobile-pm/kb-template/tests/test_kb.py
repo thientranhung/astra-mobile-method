@@ -183,7 +183,7 @@ def test_bad_yaml_card_and_suggest(tmp_path):
 
 
 class FakeRemote:
-    """Stands in for the Worker's /p/<slug>/ routes (contract: docs/proposals/kb-api-v2.md)."""
+    """Stands in for a project KB Worker's write routes (contract: docs/proposals/kb-api-v3.md)."""
 
     def __init__(self):
         self.docs, self.calls, self.questions = {}, [], []
@@ -227,6 +227,7 @@ def test_push_sends_only_changes(tmp_path):
     assert warn["kind"] == "warning" and "I-001" in warn["content"] and "I-002" not in warn["content"]
     assert r.docs["docs/prd.md"]["read"] is False and r.docs["docs/prd.md"]["maturity"] == "review"
     assert r.docs["kb/open.md"]["maturity"] == "review" and r.docs["kb/decisions.md"]["maturity"] == "final"
+    assert r.docs["kb/CHANGELOG.md"]["kind"] == "changelog" and "## 0.1.0 · 20" in r.docs["kb/CHANGELOG.md"]["content"]
     again = kb.push(cfg, r, send=True)
     assert again["push"] == [] and again["delete"] == [] and again["unchanged"] == len(first["push"])
     (root / "docs" / "prd.md").write_text(DOC.replace("Gói 100 coin.", "Gói 200 coin."), encoding="utf-8")

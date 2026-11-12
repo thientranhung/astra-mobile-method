@@ -9,8 +9,8 @@ canonical_lang: {{lang}}
 sources:                     # folders the keeper reads; `exclude` matches any path part
 {{sources}}
 
-publish:                     # the team KB Worker; the project token stays in the Keychain, never here
-  url: https://pm.kb.astraler.com
+publish:                     # this project's own KB Worker; the write token stays in the Keychain, never here
+  url: https://{{project}}.kb.astraler.com
 
 translations: []             # e.g. - lang: en / path: docs/v3/en (checked for drift, never ingested)
 

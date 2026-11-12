@@ -20,8 +20,8 @@ argument-hint: "init [--source <folder>] | update | status | ask <question> | pu
 
 The project KB has two halves. The **authoring half** is `kb/` in the project's git repo: cards,
 decisions, open points, answers, questions, issues. The keeper agent drafts, the PM approves.
-The **published half** lives on the shared team KB Worker, one compartment per project, and is
-built from `kb/`. Developers, designers and backend read the published half.
+The **published half** is the project's own KB Worker (`https://<slug>.kb.astraler.com`, separate
+from the company PM KB), built from `kb/`. Developers, designers and backend read the published half.
 
 ## Usage
 
@@ -109,7 +109,7 @@ of `open` rows in `questions.md` and of open points past their due date in `open
 2. Run `kb.py plan kb` and show what goes out: cards with maturity, the three ledgers, the
    canonical source documents, and open issues as warnings. Name the sources no card cites yet:
    they go out marked as not read. Suggest `update` first if the PM wants them checked.
-3. Run `kb.py push kb` (no `--yes`). It compares with the project's compartment on the Worker and
+3. Run `kb.py push kb` (no `--yes`). It compares with the project's KB Worker and
    lists what would be sent, deleted, and which team questions would be closed. It needs
    `publish.url` in `kb/kb.yaml` and the project token from the KB admin, stored in the Keychain
    as `astraler-kb-<slug>-token`. Missing either: say which, and that the KB admin provides it.
