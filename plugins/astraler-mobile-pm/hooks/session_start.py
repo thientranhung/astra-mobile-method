@@ -149,7 +149,9 @@ def stage_lines(slug: str) -> list[str]:
     else:
         out.append(f"stage: {stage}. {s.get('goal', '')}")
     if s.get("skills"):
-        out.append("Suggested skills at this stage: " + ", ".join("/" + k for k in s["skills"]))
+        out.append("Skills that fit this stage: " + ", ".join("/" + k for k in s["skills"]) + ". When the PM asks "
+                   "what to do next, do not just list them: check the team's process for this stage in the PM "
+                   "knowledge base and the project's existing documents, and name what is missing or not yet approved.")
     if s.get("exit"):
         out.append(f"Stage is done when: {s['exit']}")
     waits = [w for w in (m.get("waiting_on") or []) if isinstance(w, dict) and w.get("what")]

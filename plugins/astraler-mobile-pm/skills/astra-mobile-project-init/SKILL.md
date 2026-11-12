@@ -509,18 +509,15 @@ step in first-time setup, and in `refresh` when the folder has no `kb/` yet.
      > Project <name> (`<slug>`) needs its project knowledge base. Please create `astraler-<slug>-kb` and send me:
      > the address, a write token for me, and a read key for the team.
 
-     Finish the rest of setup, and list the project knowledge base as **missing, waiting on the Tech lead** in the
-     summary. Do not build `kb/` before it exists.
+     Then one line on what comes after: when the Tech lead replies, run `/astra-mobile-project-kb`
+     and paste the address; it connects and builds from there. No terminal commands here, and no
+     second init. Finish the rest of setup, and list the project knowledge base as **missing,
+     waiting on the Tech lead** in the summary. Do not build `kb/` before it exists.
    - **Configured but the call fails** (sign-in, 401, unreachable): say which, and ask the PM to
      sign in through `/mcp` or check the address with the Tech lead.
-2. **Connect it.** The PM runs, in a terminal (keys are never pasted into the chat):
-   ```
-   claude mcp add --scope local --transport http astraler-<slug>-kb <address>/mcp
-   security add-generic-password -s astraler-kb-<slug>-token -a "$USER" -w
-   ```
-   The first adds the MCP (sign in through `/mcp` with the read key). The second stores the PM's
-   write token in the Keychain, typed at the prompt. A new MCP server loads at the next session:
-   tell the PM to restart Claude Code and run `/astra-mobile-project-kb init`, which picks up here.
+2. **Connect it.** Follow `/astra-mobile-project-kb` `connect` with the address: you add the MCP,
+   the PM stores the write token with the one command it gives, restarts, signs in through `/mcp`
+   and runs `/astra-mobile-project-kb`, which carries on from step 3.
 3. **Build the markdown underneath.** Look for the project's documents: the folder with the most
    `.md` files carrying a `status:` frontmatter (often `docs/` or `docs/<version>/`). Then follow
    `/astra-mobile-project-kb` `init` with that folder and the project knowledge base address, and its first `update`.
@@ -550,8 +547,8 @@ End with:
 
 **If anything above reads `not set`, say what it costs and offer to fix it now** — except what the
 stage says is not due yet: before `launch`, an empty Figma or analytics line is expected, so say
-"comes later" instead of what it costs. For the next steps, suggest the stage's skills from
-`setup/stages.json` rather than the list below.
+"comes later" instead of what it costs. For the next steps, follow **What to do next** below
+rather than the example list.
 
 > Amplitude project id is not set — the nine analytics skills will ask you which
 > project to query every time. Run `/astra-mobile-project-init <slug> fill` when you have it.
@@ -560,15 +557,29 @@ Same for an unresolved Key Event: if no flow has `is_key_event: true`, name the
 candidate flows and note that `/astra-mobile-weekly-report` will skip its Key Event card and
 `/astra-mobile-feature-health-check` loses its anchor until one is chosen.
 
-Next steps:
-  1. Start a new session in this folder (Step 9 wrote the active_app pointer)
-  2. PM knowledge base (astraler-pm-kb): <connected | not installed: run the command from Step 0b in this folder>
-  3. Project knowledge base: <connected, built from <folder> | missing, waiting on the Tech lead>
-  4. Start using skills — they read the manifest automatically:
-     - /astra-mobile-data-taxonomy <feature> → defines events, uses saved flows
-     - /astra-mobile-user-persona → grounds personas in the app's flows
-     - /astra-mobile-feature-health-check → scores against Key Event
-     - /astra-mobile-weekly-report → pulls from GA4 (requires gcloud auth application-default login once)
+#### What to do next
+
+Do not jump to a document skill. What a project needs next comes from the team's way of working,
+which lives in the PM knowledge base, and from what the project already has.
+
+- **PM knowledge base not installed:** step 1 is installing it (Step 0b). Say plainly that the next
+  documents are chosen from its playbooks, so they come after. Give only the stage's goal from
+  `setup/stages.json`, no skill list.
+- **Installed:** `search_knowledge` for what the team's process asks at this stage (the PM Workflow
+  stage in `setup/stages.json`'s `workflow`, the gate in `exit`): which documents, in which order,
+  approved by whom. Then look at the project's own documents (the folder with `status:`
+  frontmatter, and `kb/` if built) and give a short gap list: what exists and at what status
+  ("PRD overview: in review"), what is missing, and for each missing one the playbook section that
+  asks for it and the skill that drafts it. Something that exists but is not approved comes before
+  anything new: getting the PRD approved beats writing a second one.
+
+Keep it to three to five items, in the order the playbook gives.
+
+Next steps (example):
+  1. PM knowledge base (astraler-pm-kb): <connected | not installed: run the Step 0b command in this folder, then restart>
+  2. Project knowledge base: <connected, built from <folder> | waiting on the Tech lead: send the message above; when the address comes, run /astra-mobile-project-kb>
+  3. Next documents, from the team playbook: <the gap list from "What to do next", or "after step 1">
+  4. Start a new session in this folder to load the settings (Step 9 wrote the pointer)
   5. When Figma or team/OKRs change, run `/astra-mobile-project-init <slug> refresh`
 ```
 

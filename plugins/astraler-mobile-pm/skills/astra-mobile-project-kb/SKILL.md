@@ -1,7 +1,7 @@
 ---
 name: astra-mobile-project-kb
 description: Build and keep the project's second brain, its own knowledge base (the `kb/` folder in the project repo) from the master template. `init` creates kb/ for a project, `update` has the KB keeper agent read the sources and draft cards with section-level citations, `status` lists what changed in the sources and what is not read yet, `ask` answers from the project knowledge base first and the PM knowledge base second, `push` publishes the approved changes to the project's KB Worker for the team, designers and other MCP clients. Use when a PM starts a project KB, after editing PRDs or other project documents, or before telling the team the KB is ready.
-argument-hint: "init [--source <folder>] | update | status | ask <question> | push | questions"
+argument-hint: "[connect <address>] | init [--source <folder>] | update | status | ask <question> | push | questions"
 ---
 
 
@@ -26,6 +26,8 @@ from the company PM KB), built from `kb/`. Developers, designers and backend rea
 ## Usage
 
 ```
+/astra-mobile-project-kb                            # no argument: do the next step (connect, build, or status)
+/astra-mobile-project-kb connect <address>          # connect the project knowledge base the Tech lead created
 /astra-mobile-project-kb init                       # create kb/ in this project from the master template
 /astra-mobile-project-kb init --source docs/v3      # same, naming the source folder
 /astra-mobile-project-kb update                     # keeper reads new and changed sources, drafts cards
@@ -47,13 +49,37 @@ Resolve the script path once and reuse it. Every hash in `kb/` comes from this s
 
 ## Workflow
 
+### No argument: the next step
+
+The PM should not have to know the subcommands. With no argument, find where the project is and do
+the next thing, saying in one line what that is:
+
+1. `astraler-<slug>-kb` is not configured → **connect** (ask for the address the Tech lead sent;
+   none yet → give the message for the Tech lead from `/astra-mobile-project-init` Step 9b, stop).
+2. Configured but the call fails → say which (sign-in, 401, unreachable) and how to fix it.
+3. Connected, no `kb/` → **init**, then the first **update**, then offer **push**.
+4. `kb/` exists → **status**, and offer **update** or **push** if it shows work to do.
+
+### connect
+
+Input: the address the Tech lead sent (`https://<slug>.kb.astraler.com` or a `workers.dev` address).
+Keys never go through the chat; if the PM pastes one, tell them to rotate it with the Tech lead.
+
+1. Add the MCP yourself (the address is not a secret), from the project root:
+   `claude mcp add --scope local --transport http astraler-<slug>-kb <address>/mcp`
+2. The write token is the PM's to store. Give them one command for a terminal, which prompts for it:
+   `security add-generic-password -s astraler-kb-<slug>-token -a "$USER" -w`
+3. Tell them the rest in two lines: restart Claude Code, then `/mcp` → `astraler-<slug>-kb` →
+   Authenticate with the read key; then run `/astra-mobile-project-kb` again and it builds the
+   project's knowledge from there. It is the same command, not a second setup.
+
 ### init
 
 `/astra-mobile-project-init` runs this at the end of setup. Run it directly for an app set up
 before, or after connecting the project knowledge base and restarting.
 
-0. **The project knowledge base first.** Call `list_documents` on `astraler-<slug>-kb`. Not configured or not reachable:
-   stop, and follow `/astra-mobile-project-init` Step 9b (the Tech lead creates it). The markdown
+0. **The project knowledge base first.** Call `list_documents` on `astraler-<slug>-kb`. Not configured: do
+   **connect**. Not reachable: say why and stop (the Tech lead creates it, `/astra-mobile-project-init` Step 9b). The markdown
    is built only for a project that has somewhere to publish. Use the server's address as
    `publish.url` in `kb/kb.yaml`.
 
