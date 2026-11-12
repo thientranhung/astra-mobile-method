@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -46,6 +47,15 @@ def active_app() -> tuple[str | None, str]:
     except (OSError, ValueError) as e:
         return None, f"{f} is not valid JSON ({e})"
     return (slug or None), str(f)
+
+
+BROWSER_INSTALL = "https://raw.githubusercontent.com/Tencent/BrowserSkill/main/AGENT_INSTALL.md"
+
+
+def browser_skill_installed() -> bool:
+    """BrowserSkill (Tencent, MIT): the `bsk` CLI plus its `browser-skill` skill for Claude Code."""
+    home = Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home() / ".claude"))
+    return bool(shutil.which("bsk")) and (home / "skills" / "browser-skill" / "SKILL.md").is_file()
 
 
 def kb_installed(project: Path) -> bool | None:
@@ -161,6 +171,12 @@ def main() -> None:
               f"suggest installing it in a terminal (once per machine):\n    {KB_INSTALL}\n"
               f"then `/mcp` -> {KB_NAME} -> Authenticate with the team key, and restart Claude Code. "
               "Do not repeat this later in the session.")
+    if not os.environ.get("ASTRALER_PM_NO_BROWSER_HINT") and not browser_skill_installed():
+        print("\nBROWSER AUTOMATION NOT INSTALLED: BrowserSkill (the `bsk` CLI, its `browser-skill` skill and "
+              "the Chrome or Edge extension) is the team's tool for working in the PM's own logged-in browser: "
+              "store pages, competitor apps, dashboards without an API. In your first reply, tell the PM once, "
+              "in their language, and offer to set it up by following\n    " + BROWSER_INSTALL + "\n"
+              "The PM installs the browser extension themselves. Do not repeat this later in the session.")
     print("</astraler-mobile-pm>")
 
 

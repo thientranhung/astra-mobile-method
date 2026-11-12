@@ -28,6 +28,7 @@ Check what is connected with `/mcp`. For this team, connect at least:
 | Category | Placeholder | Typical servers | Other options |
 |----------|-------------|-----------------|---------------|
 | Attribution | `~~attribution` | AppsFlyer | Adjust, Branch, Singular |
+| Browser automation | `~~browser` | BrowserSkill (Tencent, `bsk` CLI + `browser-skill` skill + Chrome/Edge extension; the team's choice, see below) | agent-browser, Claude in Chrome |
 | Calendar | `~~calendar` | Google Calendar | Microsoft 365 |
 | Chat | `~~chat` | Slack | Microsoft Teams |
 | Competitive intelligence | `~~competitive intelligence` | Similarweb | Crayon, Klue |
@@ -38,6 +39,25 @@ Check what is connected with `/mcp`. For this team, connect at least:
 | Product analytics | `~~product analytics` | Amplitude, Pendo | Mixpanel, Heap, FullStory |
 | Project tracker | `~~project tracker` | Jira (this team), Linear, Asana, monday.com, ClickUp | Shortcut, Basecamp |
 | User feedback | `~~user feedback` | Intercom | Productboard, Canny, UserVoice |
+
+## Browser automation: BrowserSkill
+
+The team uses [BrowserSkill](https://github.com/Tencent/BrowserSkill) (MIT) when a skill needs a web
+page that has no API or connector: App Store and Google Play listings, competitor apps' web pages,
+dashboards the PM is signed in to. It drives the PM's own Chrome or Edge in a separate Agent Window,
+with the PM's existing logins, and the PM can take over at any time.
+
+It is not bundled: it has a CLI, a skill and a browser extension, installed once per machine. The
+session hook tells the PM when it is missing (`ASTRALER_PM_NO_BROWSER_HINT=1` silences it). Setup:
+ask Claude to follow `https://raw.githubusercontent.com/Tencent/BrowserSkill/main/AGENT_INSTALL.md`,
+then install the extension from the Chrome Web Store or Edge Add-ons.
+
+Rules when a skill uses it:
+- Prefer an API or connector when one exists (App Store Connect, GA4, Amplitude). The browser is for
+  what they cannot reach.
+- Read, don't write. Never submit a form, post, buy or change a setting in the PM's accounts without
+  the PM's explicit go-ahead for that action.
+- Numbers read off a page carry the page URL and the time it was read, per EVIDENCE.md.
 
 ## When the category you need is not connected, say so
 

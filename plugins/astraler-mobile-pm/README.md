@@ -23,6 +23,10 @@ The plugin brings its own MCP server (`astraler-pm-server/`, started with `uv`) 
 calculations, App Store Connect and GA4. Only `uv` needs to be installed. The `astraler-pm-kb`
 knowledge base is installed separately, once per machine: `claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`. The repo root `README.md` has the full steps.
 
+For work in the browser (store pages, competitor sites, dashboards without an API), the team uses
+[BrowserSkill](https://github.com/Tencent/BrowserSkill), also once per machine; the session hook
+says when it is missing. See `CONNECTORS.md` § Browser automation.
+
 ## Commands
 
 ### PM Workflow (7)
