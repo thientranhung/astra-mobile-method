@@ -4,6 +4,8 @@ Ngày 2026-11-12. Thay [kb-api-v2.md](kb-api-v2.md) theo chỉ đạo của anh 
 
 ## Hai loại KB
 
+**Tên gọi (anh Thiện, 2026-11-12):** **KB PM** là kiến thức của PM (CPO, Data, playbook), MCP `astraler-pm-kb`. **KB Prj** là kiến thức của một dự án, MCP `astraler-<project>-kb` (ví dụ `astraler-lumo-kb`). PM dùng KB PM và bộ skill của plugin `astraler-mobile-pm` để làm tài liệu, phân tích, feature, taxonomy, rồi đẩy kết quả lên KB Prj.
+
 | | KB PM (`astraler-pm-kb`) | KB dự án (`astraler-<slug>-kb`) |
 |---|---|---|
 | Chứa | Triết lý, playbook, tài liệu CPO, cách đọc dữ liệu. Nhỏ, chọn lọc, ít đổi | Kiến thức một app: PRD, card, quyết định, điểm mở, taxonomy... Lớn, đổi liên tục |
