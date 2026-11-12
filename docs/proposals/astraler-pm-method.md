@@ -1,3 +1,5 @@
+> **Superseded** by `astra-mobile-method.md` (2026-11-13). Two BMAD facts below are out of date: `workflow-init` is gone (now `bmad setup`), and v7 phases are not a fixed sequence.
+
 # Astraler PM Method: plugin dẫn đường cho PM (bản nháp 1)
 
 Ngày 2026-11-13. Chưa làm; chờ anh Thiện duyệt.
