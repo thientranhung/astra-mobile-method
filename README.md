@@ -34,7 +34,8 @@ it has no answer.
 
 ## Add your KB Prj
 
-Get the project's slug and a read key from the KB admin. The key is revocable and is not the shared
+Each project's KB Prj is created by its Tech lead. If you do not have the address and a read key
+yet, ask the project's PM or Tech lead. The key is revocable and is not the shared
 API key. Keep it in an environment variable, never in git, in `.mcp.json`, or in the chat.
 
 **Clients that open a sign-in page** (Claude Code, claude.ai, Cowork): add the server, then sign in
