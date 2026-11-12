@@ -1,0 +1,15 @@
+{
+  "name": "astraler-team",
+  "owner": { "name": "Astraler Technology" },
+  "metadata": { "description": "Astraler's plugin for mobile developers, designers, backend and QA: read-only access to the PM and project knowledge bases." },
+  "plugins": [
+    {
+      "name": "astraler-mobile-team",
+      "source": "./",
+      "description": "Ask the project knowledge base and the PM knowledge base, hand unanswered questions to the PM. Each project knowledge base is created by its Tech lead.",
+      "version": "0.2.1",
+      "category": "productivity",
+      "keywords": ["mobile", "knowledge-base", "mcp", "team"]
+    }
+  ]
+}
