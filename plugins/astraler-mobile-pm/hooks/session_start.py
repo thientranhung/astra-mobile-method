@@ -25,7 +25,7 @@ INJECT = ("MANDATORY RULES", "SKILL vs TOOL", "KNOWLEDGE BASE")
 POINTER = ".claude/astraler-pm.json"
 KB_NAME = "astraler-pm-kb"
 KB_HOSTS = ("pm.kb.astraler.com", "astraler-pm-kb.")  # current domain; old workers.dev name
-KB_INSTALL = ("claude mcp add --scope user --transport http astraler-pm-kb "
+KB_INSTALL = ("claude mcp add --scope local --transport http astraler-pm-kb "
               "https://pm.kb.astraler.com/mcp")
 
 
@@ -179,10 +179,10 @@ def main() -> None:
     for line in stage_lines(slug):
         print(line)
     if not os.environ.get("ASTRALER_PM_NO_KB_HINT") and kb_installed(Path(where).parent.parent) is False:
-        print(f"\nKNOWLEDGE BASE NOT INSTALLED: the `{KB_NAME}` MCP server is not configured on this machine, "
+        print(f"\nKNOWLEDGE BASE NOT INSTALLED: the `{KB_NAME}` MCP server is not configured for this project folder, "
               "so search_knowledge / get_section / get_document / list_documents are unavailable. "
               "In your first reply, tell the PM once, in their language, that skills work better with it and "
-              f"suggest installing it in a terminal (once per machine):\n    {KB_INSTALL}\n"
+              f"suggest installing it in a terminal (in this project folder):\n    {KB_INSTALL}\n"
               f"then `/mcp` -> {KB_NAME} -> Authenticate with the team key, and restart Claude Code. "
               "Do not repeat this later in the session.")
     prj = project_kb(Path(where).parent.parent)

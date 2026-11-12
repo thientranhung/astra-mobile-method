@@ -20,7 +20,7 @@ Claude Code
     ├── astraler-pm-server/        bundled Python MCP server (27 tools): project context,
     │                              A/B test, sprint, ASO, release notes, taxonomy xlsx, GA4, App Store
     └── .mcp.json                  astraler-pm (above), apple-docs, android-docs, figma-astraler-mcp
-astraler-pm-kb (MCP, Cloudflare)   team knowledge base: installed separately, once per machine
+astraler-pm-kb (MCP, Cloudflare)   team knowledge base: installed separately, in each project folder
 kb/                                the astraler-pm-kb Worker + sync/eval scripts (maintainers)
 ```
 
@@ -80,13 +80,13 @@ Every command starts with `/astra-mobile-`: type that and press Tab to see them 
 Restart Claude Code. The first start of the bundled server takes a few seconds while `uv` builds
 its environment in `~/.claude-astraler-pm/_runtime/venv`.
 
-### 5. The knowledge base (`astraler-pm-kb`), once per machine
+### 5. The knowledge base (`astraler-pm-kb`), in each project folder
 
-It is not part of the plugin, so one sign-in serves every folder (and it works the same way in
-Claude Desktop and claude.ai):
+It is not part of the plugin. Run this from the mobile project folder (local scope: it applies
+to that folder only, like the project knowledge base):
 
 ```bash
-claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp
+claude mcp add --scope local --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp
 ```
 
 In Claude Code run `/mcp`, pick `astraler-pm-kb`, Authenticate, and paste the team key.

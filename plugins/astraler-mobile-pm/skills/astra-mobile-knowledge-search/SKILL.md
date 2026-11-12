@@ -48,7 +48,7 @@ The knowledge base is the `astraler-pm-kb` server (Cloudflare, hybrid semantic +
 
 PMs don't add documents from a chat. The KB admin adds documents in the `astraler-pm-knowledge-base` repo (`/kb-update`); if the PM shares a document that should be in the KB, say so and name it.
 
-If `astraler-pm-kb` is not connected (it is installed once per machine with `claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`, then signed in through `/mcp` with the team key), say that once and answer from general knowledge, labelled as such.
+If `astraler-pm-kb` is not connected (it is installed in the project folder with `claude mcp add --scope local --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`, then signed in through `/mcp` with the team key), say that once and answer from general knowledge, labelled as such.
 
 ## When to Use
 

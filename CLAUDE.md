@@ -180,8 +180,8 @@ session, with no re-run of `/astra-mobile-project-init`.
 - The plugin is meant to be installed per mobile project folder (`--scope local` or `project`). The
   session hook loads the PM rules only where `.claude/astraler-pm.json` exists.
 
-- `astraler-pm-kb` is **not** in `.mcp.json`: users install it once per machine (`claude mcp add --scope user
-  --transport http astraler-pm-kb …/mcp`), so one sign-in serves every folder. Don't re-add it.
+- `astraler-pm-kb` is **not** in `.mcp.json`: PMs install it in each project folder (`claude mcp add --scope local
+  --transport http astraler-pm-kb …/mcp`), not for the whole machine (the user's choice, 2026-11-12). Don't re-add it.
   In a PM folder the session hook checks `~/.claude.json` and `.mcp.json` for it and, when it is
   missing, tells the model to suggest the install command once (`ASTRALER_PM_NO_KB_HINT=1` silences it).
 - `.mcp.json` declares only the plugin's own server (`astraler-pm`) and `apple-docs`,
