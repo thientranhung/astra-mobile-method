@@ -4,6 +4,8 @@ Kho kiến thức PM của Astraler (`astraler-pm-kb`): nội dung, Worker trên
 
 Worker: `https://pm.kb.astraler.com`, trên account công ty (`Minhuyendo@gmail.com's Account`, `0f7fa74a…`).
 MCP: `…/mcp`. Key nằm ở Keychain, service `astraler-pm-kb-api-key`.
+Kết nối MCP (một lần mỗi máy): `claude mcp add --scope user --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp`,
+rồi đăng nhập trong `/mcp` bằng key của team.
 Thiết kế và quyết định: [docs/DESIGN.md](docs/DESIGN.md). Cập nhật nội dung: lệnh `/kb-update` (xem `CLAUDE.md`).
 
 ```
@@ -27,7 +29,7 @@ Dùng `/kb-update`. Nó làm các bước dưới đây theo thứ tự và dừ
 node sync/sync.mjs --dry-run   # xem trước file mới / đổi / bị xoá
 node sync/sync.mjs             # đẩy thật; chỉ embed lại mục có nội dung đổi
 node sync/images.mjs           # ảnh: chỉ nạp lại ảnh có ảnh hoặc mô tả đổi
-node eval/run-eval.mjs         # đo lại; so với kết quả lần trước trong docs/PROGRESS.md
+node eval/run-eval.mjs         # đo lại; so với kết quả lần trước trong docs/PROGRESS-before-split.md
 ```
 
 Vectorize nạp bất đồng bộ. `run-eval.mjs` tự dừng nếu vector chưa nạp xong. Khi đó chờ một lúc

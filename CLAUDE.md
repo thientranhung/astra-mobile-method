@@ -15,8 +15,9 @@ The KB admin (anh Thiện) runs this repo. Reply in Vietnamese.
   - `content/standards/`: snapshots of the CPO's documents, copied from the plugin's `standards/`.
   - `content/astraler/`: Astraler's own documents, indexed under `Astraler/`. This grows as the company
     stops depending on upstream.
-- `worker/`, `instances/`: the shared Worker. Project KBs (the PM plugin's "second brain") will be
-  published to the same Worker, one compartment per project (build step 2, not done yet).
+- `worker/`, `instances/`: the Worker behind `astraler-pm-kb`. This repo is only the company PM KB
+  (philosophy, playbooks, CPO and Data documents). Project knowledge is not served from here and is
+  never mixed into this KB.
 - `sync/`, `images/`, `eval/`: see `README.md`.
 
 ## Updating content: `/kb-update`
