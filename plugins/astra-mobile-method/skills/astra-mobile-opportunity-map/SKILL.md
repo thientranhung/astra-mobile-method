@@ -122,6 +122,8 @@ Synthesize Steps 2-4 into validated opportunities:
 
 ### Step 6: Output
 
+Save the result as a stage document, type `opportunity-map`, by [standards/README.md § Saving a stage document](../../standards/README.md#saving-a-stage-document), `status: draft` until the PM approves it. That is how `/astra-mobile-help` knows this step is done.
+
 ```markdown
 # Opportunity Map — [Category / Problem Space]
 

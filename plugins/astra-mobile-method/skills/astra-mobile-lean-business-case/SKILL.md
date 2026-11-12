@@ -162,6 +162,8 @@ than whether to fund this release.
 
 ### Step 7: Output
 
+Save the result as a stage document, type `lean-business-case`, by [standards/README.md § Saving a stage document](../../standards/README.md#saving-a-stage-document), `status: draft` until the PM approves it. That is how `/astra-mobile-help` knows this step is done.
+
 ```markdown
 # Lean Business Case — [App Name]
 

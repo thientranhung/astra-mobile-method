@@ -41,13 +41,32 @@ entry has `subfolders`, which key applies.
    `contentType: page`, `parent: { parentContentId: "<folder ID>" }`, and the body in HTML. Reply
    with the page link.
 5. **Nothing connected, or the PM declines.** Save `./pm-docs/<type>/<YYYY-MM-DD>-<slug>.md` in the
-   working directory and give the path.
-6. **Into the project knowledge base.** If the working folder has `knowledge/knowledge.yaml`, also save an **English** markdown version (everything pushed to the KB is English;
+   working directory, with the frontmatter from § Saving a stage document, and give the path.
+6. **Into the project knowledge base.** If the working folder has `knowledge/knowledge.yaml` (or `kb/kb.yaml` in an older project), also save an **English** markdown version (everything pushed to the KB is English;
    the Confluence page can stay in the language the PM chose), with a `status:`
    frontmatter (`draft`, `review` or `final`, as the PM says), under the first folder in its
    `sources` (`<source>/<type>/<slug>.md`), and offer `/astra-mobile-project-knowledge update`. That is how
    the team, designers and other tools reading the project's MCP get the same document. Publishing
    (`push`) still waits for the PM's approval.
+
+## Saving a stage document
+
+Every document a stage leaves behind (the `documents` of each stage in `../setup/stages.json`) is
+saved as markdown, even when it also goes to Confluence or stays short, so `/astra-mobile-help` can
+read where the app is. Frontmatter:
+
+```yaml
+---
+type: <the skill's document type, e.g. triage-brief>
+status: draft          # draft | review | final; only the PM moves it to final
+updated: <YYYY-MM-DD>
+---
+```
+
+Where: the first `sources` folder in `knowledge/knowledge.yaml` (or `kb/kb.yaml`), as
+`<source>/<type>/<slug>.md`, in English (step 6 above); with no project knowledge folder,
+`./pm-docs/<type>/<YYYY-MM-DD>-<slug>.md`. A type with a registry entry is also filed to Confluence by
+the steps above, after the PM agrees.
 
 ## Adding or updating a standard
 

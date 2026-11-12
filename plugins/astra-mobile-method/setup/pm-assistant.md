@@ -163,9 +163,10 @@ There are two knowledge bases, both read over MCP:
 Which one to ask:
 - A question about **this app** (what was decided, the trial length, an event name, what is still open):
   the project knowledge base. In the PM's folder, `knowledge/` is the freshest copy, drafts included, so read it
-  first (`/astra-mobile-project-knowledge ask`); no `knowledge/` yet, call `search_knowledge` on `astra-<project>-knowledge`.
+  first; no `knowledge/` yet, call `search_knowledge` on `astra-<project>-knowledge`.
 - A question about **how to work** (how to write a bet, measure retention, run an experiment): the PM
-  knowledge base (`/astra-mobile-knowledge-search`).
+  knowledge base.
+- `/astra-mobile-knowledge-search` does both and keeps them apart; use it for any question.
 - Writing a document for this app needs both: the PM knowledge base for the method, the project
   knowledge base for the facts. Never answer an app fact from the PM knowledge base.
 

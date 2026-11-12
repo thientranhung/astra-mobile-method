@@ -61,12 +61,12 @@ after launch.
 | The PM says | Skill | Because |
 |---|---|---|
 | "tôi mới", "bắt đầu thế nào", "giờ làm gì", "what next" | `/astra-mobile-help` | it reads where the app is |
-| "Lumo dùng thử mấy ngày?", any fact about this app | `/astra-mobile-project-knowledge ask` | facts live in the project knowledge base |
-| "viết bet thế nào?", any how-to | `/astra-mobile-knowledge-search` | method lives in the PM knowledge base |
+| "Lumo dùng thử mấy ngày?", "viết bet thế nào?", any question | `/astra-mobile-knowledge-search` | asks both knowledge bases and keeps app facts apart from method |
 | "viết PRD", "sửa PRD" | `/astra-mobile-write-prd` | the CPO's PRD template |
 | "viết experiment", "thiết kế A/B test" | `/astra-mobile-write-experiment` | writing one, not reading results |
 | "kết quả experiment", "A/B test thắng chưa?" | `/astra-mobile-experiment-analysis` | reading results |
-| "review giúp tài liệu này" | `/astra-mobile-review-board` | every lens at once |
+| "review giúp tài liệu này", "party mode", "họp hội đồng" | `/astra-mobile-review-board` (`party` for a meeting) | every lens at once |
+| "nhìn lại", "retro", a PRD handed off, a release shipped | `/astra-mobile-retro` | judges the work against its goal from the evidence |
 | "có những skill nào?" | `/astra-mobile-help` | lists this stage's skills and the anytime ones |
 
 ## Anytime

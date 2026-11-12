@@ -1,17 +1,15 @@
 ---
 name: astra-mobile-knowledge-search
-description: Search the PM knowledge base (astra-mobile-knowledge) for how Astraler does product work, such as CPO standards, playbooks, frameworks and data methods. Use for how-to questions (how to write a bet, measure retention, run an experiment, what a stage needs). Not for facts about one app; those are in the project knowledge base (/astra-mobile-project-knowledge ask).
-argument-hint: "<topic or question>"
+description: Ask the two knowledge bases in one go. Facts about this app (what was decided, trial length, event names, what is still open) come from the project knowledge base; how Astraler works (CPO standards, playbooks, frameworks, data methods) comes from the PM knowledge base. The answer keeps the two apart and cites both. Use when the PM asks a question rather than asking for a document, "theo playbook thì…", "đội mình làm X thế nào", "app này đã chốt gì về…", "what does the team have on…".
+argument-hint: "<question>"
 ---
 
-# Knowledge Search
+# Ask the knowledge bases
 
-> Uses the `search_knowledge` tool of **The PM knowledge base**, `astra-mobile-knowledge` (a Cloudflare Worker).
->
-> The PM knowledge base holds how Astraler works: playbooks, CPO standards, templates. For facts about this app (its
-> PRDs, decisions, open points), use the project knowledge base: `/astra-mobile-project-knowledge ask`.
-
-Search the team's indexed documents for relevant knowledge.
+> Two knowledge bases, read over MCP. **The PM knowledge base** (`astra-mobile-knowledge`): how
+> Astraler does product work. **The project knowledge base** (`astra-<slug>-knowledge`, and the
+> project's own `knowledge/` folder, or `kb/` in an older project): what is true about this app. Name
+> them in full in the answer, in the PM's language ("kho kiến thức PM", "kho kiến thức của dự án <app>").
 
 ## Usage
 
@@ -19,54 +17,58 @@ Search the team's indexed documents for relevant knowledge.
 /astra-mobile-knowledge-search $ARGUMENTS
 ```
 
-## How It Works
+## 1. Which base answers
 
-The team's documents (Confluence pages and the upstream playbooks) are synced into the `astra-mobile-knowledge` Worker by a maintainer and indexed for hybrid semantic and keyword search. A search returns the most relevant sections with their source.
+- **About this app** (a decision, a number, an event, a screen, what is open): the project knowledge base.
+- **About how to work** (how to write, measure, decide, what a stage needs): the PM knowledge base.
+- **Both, or unclear** ("how should we measure Lumo's trial?"): ask both. Method from the PM base,
+  facts from the project base.
 
-## Workflow
+Never answer a fact about the app from the PM knowledge base, and never present the app's own
+documents as the team's standard.
 
-### 1. Search
+## 2. Search
 
-Call `search_knowledge` with the user's query. The tool returns:
-- Relevant text chunks from team documents
-- Document name and section title for each result
-- A relevance score
+Everything in both bases is English. Translate the question to English first (keep product names,
+event names and ids as they are), then:
 
-### 2. Synthesize
+- **Project knowledge base.** In the PM's folder, read `knowledge/` first: cards, `decisions.md`,
+  `open.md`, `answers.md`, `issues.md`. It is the freshest copy, drafts included; follow
+  `/astra-mobile-project-knowledge` § ask for citing, maturity and stale sections. No folder: call
+  `search_knowledge` on `astra-<slug>-knowledge`. Neither connected: say so in one line.
+- **PM knowledge base.** `search_knowledge` on `astra-mobile-knowledge`. Its tools may be named
+  `mcp__plugin_astra-mobile-method_astra-mobile-knowledge__…` and may be deferred; look them up before
+  deciding it is missing. Read deeper with `get_section <id>` (an `[IMAGE]` result also returns the
+  image and a 1-hour link) or `get_document <file_path>`. `list_documents` shows what is indexed; do
+  not assume a fixed list.
 
-When using search results:
-- **Always cite the source**: "According to [doc name]..."
-- **Combine with general knowledge**: If the team docs cover a framework, explain it using both the team's version and general PM best practices
-- **Acknowledge gaps**: If no relevant results found, say so and answer from general knowledge
+## 3. Answer
 
-### 3. Read deeper
+In the PM's language, in two labelled parts, each line with its source:
 
-The knowledge base is the `astra-mobile-knowledge` server (Cloudflare, hybrid semantic + keyword search, Vietnamese or English):
-- `get_section <id>` — the whole section a result came from, with its provenance (Confluence page, author, date fetched). For an `[IMAGE]` result it also returns the image itself and a 1-hour link the PM can open.
-- `get_document <file_path>` — a whole document.
-- `list_documents` — what is indexed.
+```
+Về app <name> (kho kiến thức của dự án):
+- <fact> — <card or row id, maturity, source section>. <open point or issue that touches it>
 
-PMs don't add documents from a chat. The KB admin adds documents in the `knowledge/` folder of the astra-mobile-method repo (`/knowledge-update`); if the PM shares a document that should be in the KB, say so and name it.
+Theo cách làm của Astraler (kho kiến thức PM):
+- <method> — <document › section>
+```
 
-If `astra-mobile-knowledge` is not connected (the plugin declares it; the PM signs in once through `/mcp` with the team key), say that once and answer from general knowledge, labelled as such.
+Leave out a part that has nothing. Two sources that disagree: show both, do not pick. An open point:
+name who decides.
 
-## When to Use
+## 4. Nothing found
 
-- PM asks about frameworks or methodologies ("retention framework", "activation funnel")
-- PM asks "according to the docs..." or "what does the team have on..."
-- Any question about retention, activation, growth, feature strategy
-- Before answering any product strategy question — check KB first
+- **Project question, nothing in the project base:** say so, and add a row to `knowledge/questions.md`
+  (date, asker, channel `PM session`, why it could not be answered), as `/astra-mobile-project-knowledge`
+  § ask step 5 does.
+- **How-to, nothing in the PM base:** say the team has no playbook for it, then answer from general
+  practice, labelled as such. The PM knowledge base admin adds documents in the `knowledge/` folder
+  of the astra-mobile-method repo (`/knowledge-update`); if the PM has a document that belongs
+  there, name it.
+- **PM knowledge base not signed in:** say it once, with how: `/mcp` → `astra-mobile-knowledge` →
+  Authenticate, with the team key.
 
-
-**When not to use:** to check whether a skill still matches the playbook it cites, use `/astra-mobile-audit-skills` — it compares, this one only retrieves. To find out which campaigns the playbook specifies and whether they run, use `/astra-mobile-campaign-audit`.
-
-## Checking What's Indexed
-
-Don't assume a fixed document list — the knowledge base changes as the team adds or removes docs. To see the current inventory, call `list_documents`, which returns each document with its source page, author and section count. The KB has typically covered **Product Retention**, **Product Activation**, **Feature Strategy**, and **Product Growth Strategy**, but treat that as a starting point, not an authoritative list.
-
-## Tips
-
-- Search with specific terms: "retention D7 benchmark" works better than "retention"
-- The knowledge base grows as team adds more documents
-- When a workshop or new framework produces a document, ask a maintainer to add it to the KB
-- Combine KB search with BigQuery data for evidence-based answers
+**When not to use:** to check whether a skill still matches its playbook, `/astra-mobile-audit-skills`.
+To find out which campaigns the playbook asks for and whether they run, `/astra-mobile-campaign-audit`.
+For what to do next, `/astra-mobile-help`.

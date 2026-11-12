@@ -123,6 +123,8 @@ For each persona, fill in:
 
 ### Step 5: Output
 
+Save the result as a stage document, type `user-persona`, by [standards/README.md § Saving a stage document](../../standards/README.md#saving-a-stage-document), `status: draft` until the PM approves it. That is how `/astra-mobile-help` knows this step is done.
+
 ```markdown
 # User Personas — [Product Name]
 

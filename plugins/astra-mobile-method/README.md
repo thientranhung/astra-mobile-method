@@ -13,7 +13,7 @@ Anthropic `product-management` plugin alongside this one**, because the duplicat
 
 ```bash
 claude plugin marketplace add thientranhung/astra-mobile-method   # once per machine
-cd ~/work/<app> && claude plugin install astra-mobile-method@astraler-pm --scope local
+cd ~/work/<app> && claude plugin install astra-mobile-method@astra-mobile --scope local
 ```
 
 Install it per mobile project folder (`--scope local` or `--scope project`), not for the whole

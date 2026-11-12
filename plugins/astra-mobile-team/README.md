@@ -28,8 +28,8 @@ it has no answer.
 | PM | `astra-mobile-method`, not this one. Both together declare the PM knowledge base twice |
 
 ```
-/plugin marketplace add <path or git URL of this repo>
-/plugin install astra-mobile-team@astraler-team
+/plugin marketplace add thientranhung/astra-mobile-method
+/plugin install astra-mobile-team@astra-mobile
 ```
 
 ## Add your project knowledge base

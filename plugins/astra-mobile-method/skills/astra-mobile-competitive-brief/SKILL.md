@@ -66,6 +66,8 @@ If **android-docs** MCP is available AND competitors are Android-native:
 
 ### 3. Generate the Brief
 
+Save the result as a stage document, type `competitive-brief`, by [standards/README.md § Saving a stage document](../../standards/README.md#saving-a-stage-document), `status: draft` until the PM approves it. That is how `/astra-mobile-help` knows this step is done.
+
 #### Competitor Overview
 For each competitor:
 - Company summary: founding, size, funding/revenue if public, target market

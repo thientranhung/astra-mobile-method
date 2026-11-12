@@ -66,7 +66,7 @@ folders**, so it never loads in unrelated projects:
 ```bash
 claude plugin marketplace add thientranhung/astra-mobile-method   # once per machine
 cd ~/work/<app>                                                        # each mobile project folder
-claude plugin install astra-mobile-method@astraler-pm --scope local     # only this folder, only you
+claude plugin install astra-mobile-method@astra-mobile --scope local     # only this folder, only you
 ```
 
 `--scope local` writes `.claude/settings.local.json` (personal, not committed). Use `--scope project`
@@ -121,8 +121,8 @@ not the installed copy, which is overwritten on every update.
 
 | | Command |
 |---|---|
-| Update | `/plugin marketplace update astraler-pm`, then restart Claude Code |
-| Remove | `/plugin uninstall astra-mobile-method@astraler-pm` (your data in `~/.claude-astraler-pm/` stays) |
+| Update | `/plugin marketplace update astra-mobile`, then restart Claude Code |
+| Remove | `/plugin uninstall astra-mobile-method@astra-mobile` (your data in `~/.claude-astraler-pm/` stays) |
 
 ## For maintainers
 

@@ -72,8 +72,8 @@ python3 scripts/validate-skills.py      # tool names from astraler-pm-server sou
 
 # Test the plugin locally, inside Claude Code:
 #   /plugin marketplace add /Users/tranthien/Documents/5.GITHUB/astra-mobile-method
-#   /plugin install astra-mobile-method@astraler-pm
-# After editing a skill: /plugin marketplace update astraler-pm, then restart the session.
+#   /plugin install astra-mobile-method@astra-mobile
+# After editing a skill: /plugin marketplace update astra-mobile, then restart the session.
 ```
 
 The validator checks wiring. It cannot tell whether a skill still describes the playbook it cites.

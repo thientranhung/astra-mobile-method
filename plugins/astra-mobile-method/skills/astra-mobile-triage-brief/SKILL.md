@@ -95,6 +95,8 @@ Rate on 4 dimensions (1-5 each, gut-feel is OK at this stage):
 
 ### Step 4: Output
 
+Save the result as a stage document, type `triage-brief`, by [standards/README.md § Saving a stage document](../../standards/README.md#saving-a-stage-document), `status: draft` until the PM approves it. That is how `/astra-mobile-help` knows this step is done.
+
 ```markdown
 # Triage Brief — [Idea Title]
 
