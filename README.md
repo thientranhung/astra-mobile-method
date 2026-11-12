@@ -22,5 +22,12 @@ declares the KB's remote MCP and one skill, `/astra-mobile-ask`. Nothing runs on
 
 ```
 /plugin marketplace add <path or git URL of this repo>
-/plugin install astraler-mobile-team@astraler-pm
+/plugin install astraler-mobile-team@astraler-team
 ```
+
+## Related repos
+
+- `astraler-pm-knowledge-base`: the KB this plugin reads (Worker, content, sync).
+- `astraler-mobile-pm`: the PM plugin, which builds each project's KB.
+
+Split out of `astraler-mobile-pm` on 2026-11-12, history kept.
