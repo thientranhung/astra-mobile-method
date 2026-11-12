@@ -1,13 +1,13 @@
 {
   "name": "astraler-team",
   "owner": { "name": "Astraler Technology" },
-  "metadata": { "description": "Astraler's plugin for mobile developers, designers, backend and QA: read-only access to the company and project knowledge bases." },
+  "metadata": { "description": "Astraler's plugin for mobile developers, designers, backend and QA: read-only access to the PM and project knowledge bases." },
   "plugins": [
     {
       "name": "astraler-mobile-team",
       "source": "./",
-      "description": "Ask the project KB, fall back to the company KB, hand unanswered questions to the PM. Not for rollout until the multi-project KB ships.",
-      "version": "0.1.0",
+      "description": "Ask the project KB and the PM KB, hand unanswered questions to the PM. Not for rollout until the per-project KB Worker ships.",
+      "version": "0.2.0",
       "category": "productivity",
       "keywords": ["mobile", "knowledge-base", "mcp", "team"]
     }
