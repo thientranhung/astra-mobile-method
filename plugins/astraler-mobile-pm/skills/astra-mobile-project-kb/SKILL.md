@@ -49,8 +49,13 @@ Resolve the script path once and reuse it. Every hash in `kb/` comes from this s
 
 ### init
 
-`/astra-mobile-project-init` offers this at the end of first-time setup. Run it directly for an app
-that was set up before, or when the PM said no then.
+`/astra-mobile-project-init` runs this at the end of setup. Run it directly for an app set up
+before, or after connecting KB Prj and restarting.
+
+0. **KB Prj first.** Call `list_documents` on `astraler-<slug>-kb`. Not configured or not reachable:
+   stop, and follow `/astra-mobile-project-init` Step 9b (the Tech lead creates it). The markdown
+   is built only for a project that has somewhere to publish. Use the server's address as
+   `publish.url` in `kb/kb.yaml`.
 
 1. Work in the project root, the folder Claude Code runs from. Read the active app from
    `.claude/astraler-pm.json` and call `get_project_context` for it. Use its slug as the project
@@ -61,7 +66,7 @@ that was set up before, or when the PM said no then.
    the PM's call, made file by file.
 3. Find the source folder: the `--source` argument, otherwise ask the PM, suggesting the folder
    with the most `.md` files that carry a `status:` frontmatter. Then run
-   `kb.py init . --project <slug> --source <folder> --lang <vi|en>`.
+   `kb.py init . --project <slug> --source <folder> --lang <vi|en> --publish-url <KB Prj address>`.
 4. `kb.py init` prints suggested `exclude` and `translations` entries: folders with no document
    that carries a status (images, diagrams), archived files grouped by prefix, and language
    folders such as `en/`. Show them to the PM by name and, once the PM agrees, write them into

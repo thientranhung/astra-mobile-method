@@ -724,6 +724,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--source", action="append", default=[], help="source folder, relative to root (repeatable)")
     p.add_argument("--lang", default="vi")
     p.add_argument("--force", action="store_true", help="kb/ exists: add only missing files, change nothing else")
+    p.add_argument("--publish-url", help="the project's KB Prj address (default https://<project>.kb.astraler.com)")
     p = sub.add_parser("check", help="lint kb/ and list citations whose source changed")
     p.add_argument("kb")
     p.add_argument("--json", action="store_true")
@@ -756,6 +757,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "init":
         kb = init(Path(a.root).resolve(), a.project, a.source or ["docs"], a.lang, a.force)
+        if a.publish_url:
+            y = kb / "kb.yaml"
+            y.write_text(re.sub(r"(?m)^(\s+url:\s*)\S+", lambda m: m.group(1) + a.publish_url.rstrip("/"),
+                                y.read_text(encoding="utf-8"), count=1), encoding="utf-8")
         print(f"created {kb}")
         s = suggest(load_config(kb))
         if s["exclude"] or s["translations"]:
