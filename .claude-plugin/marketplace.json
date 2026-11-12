@@ -6,7 +6,7 @@
     {
       "name": "astraler-mobile-team",
       "source": "./",
-      "description": "Ask the KB Prj and the KB PM, hand unanswered questions to the PM. Not for rollout until the per-KB Prj Worker ships.",
+      "description": "Ask the KB Prj and the KB PM, hand unanswered questions to the PM. Not for rollout until the one-KB-per-project Worker ships.",
       "version": "0.2.0",
       "category": "productivity",
       "keywords": ["mobile", "knowledge-base", "mcp", "team"]
