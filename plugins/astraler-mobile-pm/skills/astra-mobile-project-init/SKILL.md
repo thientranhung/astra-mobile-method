@@ -58,6 +58,22 @@ choose differently. Say in one line, in the chosen language, that it changes how
 talks to them, not the documents: what goes to the project knowledge base and Confluence stays
 English (team rule). In refresh and fill mode, keep the saved value unless the PM asks to change it.
 
+### Step 0b: Check the PM knowledge base
+
+The session hook stays quiet until this folder has `.claude/astraler-pm.json`, so on a first init
+nothing has told the PM yet. Check it here: call `list_documents` on `astraler-pm-kb`.
+
+- **It answers:** say so in one line ("PM knowledge base: connected, N documents") and go on.
+- **The tool is missing or fails:** tell the PM, in their language, that skills draft PRDs, bets,
+  experiments and analyses from the team playbooks in that knowledge base, so without it the
+  answers fall back to general knowledge and do not follow Astraler's way of working. Give the
+  install command, to run in a terminal **in this folder** (never `--scope user`):
+  ```
+  claude mcp add --scope local --transport http astraler-pm-kb https://pm.kb.astraler.com/mcp
+  ```
+  then `/mcp` → `astraler-pm-kb` → Authenticate with the team key, and restart Claude Code.
+  Continue the init: it does not need the knowledge base. Step 10 repeats the status.
+
 ### Step 1: Confirm mode and slug
 
 Parse `$ARGUMENTS`:
@@ -546,13 +562,14 @@ candidate flows and note that `/astra-mobile-weekly-report` will skip its Key Ev
 
 Next steps:
   1. Start a new session in this folder (Step 9 wrote the active_app pointer)
-  2. Project knowledge base: <connected, built from <folder> | missing, waiting on the Tech lead>
-  3. Start using skills — they read the manifest automatically:
+  2. PM knowledge base (astraler-pm-kb): <connected | not installed: run the command from Step 0b in this folder>
+  3. Project knowledge base: <connected, built from <folder> | missing, waiting on the Tech lead>
+  4. Start using skills — they read the manifest automatically:
      - /astra-mobile-data-taxonomy <feature> → defines events, uses saved flows
      - /astra-mobile-user-persona → grounds personas in the app's flows
      - /astra-mobile-feature-health-check → scores against Key Event
      - /astra-mobile-weekly-report → pulls from GA4 (requires gcloud auth application-default login once)
-  4. When Figma or team/OKRs change, run `/astra-mobile-project-init <slug> refresh`
+  5. When Figma or team/OKRs change, run `/astra-mobile-project-init <slug> refresh`
 ```
 
 ## Refresh semantics
