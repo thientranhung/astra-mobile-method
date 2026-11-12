@@ -57,6 +57,14 @@ Trên KB PM các route này giữ nguyên như hôm nay (sync bằng `API_KEY`);
 
 ## Đăng nhập đọc
 
+KB Prj được nhiều loại client đọc: Claude Code, claude.ai, Cowork, và công cụ của designer (Figma) hay AI khác qua MCP. Vì vậy Worker nhận **hai cách**:
+
+1. **Trang nhập key** (`/authorize`, như KB PM hiện nay): client hỗ trợ OAuth mở trang này, người dùng dán key đọc của KB Prj một lần.
+2. **Header cố định** `Authorization: Bearer <key đọc>` trên `/mcp`: cho client chỉ cấu hình được header, không chạy được luồng OAuth.
+
+Key đọc khác token ghi của PM, do quản trị KB cấp (`admin.mjs token issue <label> read`), thu hồi được. Figma và Claude Design hỗ trợ cách nào thì chưa kiểm; kiểm khi thử thật.
+
+
 **Chưa chốt (anh Thiện):** khoá đọc riêng mỗi KB dự án (dán một lần qua trang `/authorize`), hay đăng nhập email `@astraler.com` qua Cloudflare Access. Code giữ trang `/authorize` hiện tại, nhận `API_KEY` của instance hoặc một token đọc do quản trị cấp; Access làm sau mà không đổi tool.
 
 ## Bỏ so với v2

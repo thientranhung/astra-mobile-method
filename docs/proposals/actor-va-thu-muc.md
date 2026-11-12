@@ -1,3 +1,5 @@
+> **Đã thay (2026-11-12):** thiết kế "một Worker chung, mỗi dự án một ngăn" trong file này không còn dùng. Bản hiện hành: [kb-api-v3.md](kb-api-v3.md), mỗi dự án một KB riêng (KB Prj), KB PM giữ riêng.
+
 # Ai cài gì, ai vận hành gì: bản nháp 1
 
 Ngày 2026-11-12. Theo ý anh Thiện: ba thư mục (`kb/`, gói PM, gói client). claude.ai chỉ dùng MCP, không làm gói riêng.

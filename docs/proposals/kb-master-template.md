@@ -1,3 +1,5 @@
+> **Đã thay (2026-11-12):** thiết kế "một Worker chung, mỗi dự án một ngăn" trong file này không còn dùng. Bản hiện hành: [kb-api-v3.md](kb-api-v3.md), mỗi dự án một KB riêng (KB Prj), KB PM giữ riêng.
+
 # Mẫu master cho KB dự án: bản nháp 1
 
 Ngày 2026-11-12. Mẫu này lấy `kb/` của Spark làm gốc, theo quyết định của anh Thiện, và sửa 10 điểm mà phiên Spark tự nêu. Nó là phần "nửa soạn" trong [kb-3-tang.md](kb-3-tang.md).

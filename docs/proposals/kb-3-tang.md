@@ -1,3 +1,5 @@
+> **Đã thay (2026-11-12):** thiết kế "một Worker chung, mỗi dự án một ngăn" trong file này không còn dùng. Bản hiện hành: [kb-api-v3.md](kb-api-v3.md), mỗi dự án một KB riêng (KB Prj), KB PM giữ riêng.
+
 # Kho kiến thức ba tầng: bản nháp 2
 
 Ngày 2026-11-12. Bản này thay bản HTML đầu tiên (`kb-3-tang.html`). Nó gộp góp ý của phiên Spark và ba thông tin anh Thiện cho: khoảng 10 app, PM dùng ba môi trường, tài liệu Spark là file markdown trong thư mục dự án.
