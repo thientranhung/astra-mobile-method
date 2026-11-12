@@ -147,6 +147,25 @@ describe('Lumo scenario 3: recent_changes', () => {
     expect((await mcp(env, 'x', 'recent_changes', { since: 'not a date' })).isError).toBe(true);
     expect((await mcp(env, 'x', 'recent_changes')).json.since).toMatch(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/);   // default: 14 days back
   });
+  it('a heading inserted in the middle of a document is ONE added, not a shift of everything below it', async () => {
+    await DB.prepare("UPDATE changes SET at = datetime('now','-30 days')").run();
+    const base = { path: 'kb/ledgers/tax2.md', kind: 'ledger', maturity: 'draft', hash: 't1', content: '# Tax\n\n## Events\n\nview_paywall\n\n## Properties\n\nplan_id\n\n## Users\n\nuser_id\n' };
+    await push(env, writeTok, base);
+    await DB.prepare("UPDATE changes SET at = datetime('now','-30 days')").run();
+    // a new group goes ABOVE the existing ones: Properties and Users move from ord 1,2 to 2,3
+    expect((await push(env, writeTok, { ...base, hash: 't2', content: '# Tax\n\n## Screens\n\nhome\n\n## Events\n\nview_paywall\n\n## Properties\n\nplan_id\n\n## Users\n\nuser_id\n' })).json.status).toBe('ok');
+    let r = (await mcp(env, 'x', 'recent_changes', { since: new Date(Date.now() - 60_000).toISOString() })).json.changes;
+    expect(r.map((c: any) => `${c.heading_path}:${c.change}`)).toEqual(['Screens:added']);
+    // and removing one from the middle is ONE removed
+    await DB.prepare("UPDATE changes SET at = datetime('now','-30 days')").run();
+    await push(env, writeTok, { ...base, hash: 't3', content: '# Tax\n\n## Screens\n\nhome\n\n## Properties\n\nplan_id\n\n## Users\n\nuser_id\n' });
+    r = (await mcp(env, 'x', 'recent_changes', { since: new Date(Date.now() - 60_000).toISOString() })).json.changes;
+    expect(r.map((c: any) => `${c.heading_path}:${c.change}`)).toEqual(['Events:removed']);
+    // searching still finds every section under its new ids
+    const hit = (await mcp(env, 'x', 'search_knowledge', { q: 'plan_id', mode: 'keyword' })).json.results.find((x: any) => x.source.path === 'kb/ledgers/tax2.md');
+    expect(hit.source.heading_path).toBe('Properties');
+    expect((await mcp(env, 'x', 'get_section', { id: hit.source.section_id })).json.body).toContain('plan_id');
+  });
   it('a metadata-only change (draft -> final) is one logged change of the document, with no re-embedding', async () => {
     const t = LUMO[3];
     await DB.prepare("UPDATE changes SET at = datetime('now','-30 days')").run();

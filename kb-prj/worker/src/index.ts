@@ -153,21 +153,29 @@ async function ingestDoc(env: Env, b: IngestInput): Promise<Out> {
       return { ...r, id: (await sha256hex(`${b.file_path}|${s.heading_path}|${s.ord}|${s.part}`)).slice(0, 32), content_hash: await sha256hex(`${doc.title}|${s.heading_path}|${s.body}`) };
     }));
 
-    const existing = await env.DB.prepare('SELECT id, heading_path, content_hash, (embedding IS NOT NULL) AS has_emb FROM sections WHERE file_path=?')
-      .bind(b.file_path).all<{ id: string; heading_path: string; content_hash: string; has_emb: number }>();
+    const existing = await env.DB.prepare('SELECT id, heading_path, part, content_hash, (embedding IS NOT NULL) AS has_emb FROM sections WHERE file_path=? ORDER BY ord, part')
+      .bind(b.file_path).all<{ id: string; heading_path: string; part: number; content_hash: string; has_emb: number }>();
     const ex = new Map(existing.results.map((r) => [r.id, r]));
     const toEmbed = rows.filter((r) => { const e = ex.get(r.id); return !e || e.content_hash !== r.content_hash || !e.has_emb; });
     const vecs = toEmbed.length ? await embed(env, toEmbed.map(embedText)) : [];
     const vecById = new Map(toEmbed.map((r, i) => [r.id, vecs[i]]));
 
-    // what changed, per heading (a heading split into parts counts once; changed beats added beats removed)
+    // What changed, per heading. Section ids include `ord`, so inserting a heading in the middle gives every later section a new id:
+    // changes are therefore matched by (heading, part, occurrence), never by id. A heading split into parts counts once; changed beats added beats removed.
+    const keyed = <T extends { heading_path: string; part: number }>(list: T[]) => {
+      const seen = new Map<string, number>();
+      return list.map((r) => { const base = `${r.heading_path}\u0000${r.part}`; const n = seen.get(base) ?? 0; seen.set(base, n + 1); return { r, key: `${base}\u0000${n}` }; });
+    };
+    const oldByKey = new Map(keyed(existing.results).map(({ r, key }) => [key, r]));
+    const newKeyed = keyed(rows);
+    const newKeys = new Set(newKeyed.map((x) => x.key));
     const rank = { removed: 0, added: 1, changed: 2 } as const;
     const ch = new Map<string, ChangeRow['change']>();
     const mark = (h: string, c: ChangeRow['change']) => { const cur = ch.get(h); if (!cur || rank[c] > rank[cur]) ch.set(h, c); };
-    for (const r of rows) { const e = ex.get(r.id); if (!e) mark(r.heading_path, 'added'); else if (e.content_hash !== r.content_hash) mark(r.heading_path, 'changed'); }
+    for (const { r, key } of newKeyed) { const o = oldByKey.get(key); if (!o) mark(r.heading_path, 'added'); else if (o.content_hash !== r.content_hash) mark(r.heading_path, 'changed'); }
+    for (const [key, o] of oldByKey) if (!newKeys.has(key)) mark(o.heading_path, 'removed');
     const keep = new Set(rows.map((r) => r.id));
     const stale = existing.results.filter((r) => !keep.has(r.id));
-    for (const s of stale) mark(s.heading_path, 'removed');
     // a heading that still exists was not removed, only reshaped
     const liveHeadings = new Set(rows.map((r) => r.heading_path));
     for (const [h, c] of [...ch]) if (c === 'removed' && liveHeadings.has(h)) ch.delete(h);

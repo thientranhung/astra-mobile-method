@@ -44,7 +44,8 @@ when a push changes `content_hash`, and on delete) and the sections of the `kind
    `astraler-kb-<slug>-token`), and `token issue <slug>-dev-team read` for the team. Put the URL in the project's `kb.yaml`
    `publish.url`.
 
-Always pass `-c`: `account_id` is pinned in the instance file so wrangler cannot fall back to a personal account.
+Wrangler rejects an instance file whose ids are still empty (`kv_namespaces[0] … should have a string id`), so `deploy --dry-run` only works once the ids are filled in;
+with placeholder ids the bundle builds (checked 2026-11-12: 332 KiB). Always pass `-c`: `account_id` is pinned in the instance file so wrangler cannot fall back to a personal account.
 
 ## Test and try
 
