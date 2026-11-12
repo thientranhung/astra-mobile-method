@@ -1,6 +1,6 @@
 # KB API v3: mỗi dự án một KB riêng (thay v2)
 
-Ngày 2026-11-12. Thay [kb-api-v2.md](kb-api-v2.md) theo chỉ đạo của anh Thiện trong phiên KB. Phiên `astraler-mobile-pm` viết; phiên `astraler-pm-knowledge-base` hiện thực; phiên `astraler-mobile-team` dùng phía đọc. Sửa hợp đồng thì sửa file này trước.
+Ngày 2026-11-12. Thay bản v2 (một Worker chung, mỗi dự án một ngăn; đã xoá khỏi repo, còn trong lịch sử git) theo chỉ đạo của anh Thiện. Phiên `astraler-mobile-pm` viết; phiên `astraler-pm-knowledge-base` hiện thực; phiên `astraler-mobile-team` dùng phía đọc. Sửa hợp đồng thì sửa file này trước.
 
 ## Hai loại KB
 

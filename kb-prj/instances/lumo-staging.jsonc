@@ -1,6 +1,5 @@
 // Staging KB Prj for the test project Lumo (a dummy app; no Spark data). Not a production project KB.
-// NEW resources named astraler-lumo-kb-staging*: the older astraler-pm-kb-staging* hold the superseded v2 schema (project column), do not reuse them.
-// workers_dev only, no custom domain. Empty ids = the resource has not been created yet (create nothing until the admin approves).
+// workers_dev only, no custom domain.
 // Deploy: npx wrangler deploy -c ../instances/lumo-staging.jsonc  (from kb-prj/worker). Secret: wrangler secret put API_KEY -c ../instances/lumo-staging.jsonc
 {
   "name": "astraler-lumo-kb-staging",
