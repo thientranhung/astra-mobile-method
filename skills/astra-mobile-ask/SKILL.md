@@ -14,7 +14,7 @@ Answers questions from knowledge bases, read-only. There are two kinds, each its
   open points, taxonomy, the PM's answers. Only people on that project load it.
 
 Both have `search_knowledge`, `get_section`, `get_document` and `list_documents`. Only the project
-KB also has `ask_pm` and `recent_changes`. Project facts win over PM-KB guidance.
+KB also has `ask_pm` and `recent_changes`. Project facts win over KB PM guidance.
 
 Reply in the asker's language. Keep the team's terms (retention, paywall, PRD, sprint) as they are.
 
@@ -31,14 +31,15 @@ Reply in the asker's language. Keep the team's terms (retention, paywall, PRD, s
      then sign in through `/mcp` with the read key from the KB admin (or pass it as an
      `Authorization: Bearer` header; never ask the asker to paste the key into the chat). If more than one KB Prj is
      loaded and the asker did not say which app, ask which one. Never pick for them.
-2. **Search.** Call `search_knowledge` on the chosen KB. Read the top results with `get_section`
+2. **Search.** Call `search_knowledge` with the question as `q` on the chosen KB. Read the top results with `get_section`
    on the same KB when a snippet is cut off. The two KBs return different shapes: the KB Prj
    returns JSON (`results` with `kind`, `maturity`, `read`, `source`, `snippet`, plus `warnings`),
    and `get_section` takes that result's `source.section_id`; the KB PM returns text lines, each
    with an id, a file path, a score and a snippet, and has no maturity, kind or warnings. For "what changed lately" questions (an upgrade, a
    revision, what is new) call the KB Prj's `recent_changes` (`since` as an ISO date, `limit`
-   if the list is long) and read the `changelog` entries first: they are the PM's own explanation. Then list
-   the `changes` (added, changed, removed) the changelog does not cover.
+   if the list is long) and read both parts: the `changelog` entries (`version`, `date`, `body`) are the PM's own
+   explanation, so lead with them; then list the `changes` (`at`, `path`, `heading_path`, `change`
+   = added, changed or removed) the changelog does not cover. Times are UTC: say so.
    Do not answer from memory or from general knowledge: if the KB does not say it, it is not a
    fact.
 3. **Say which KB each fact came from**, plus what the result itself carries, never a guess:
@@ -59,7 +60,7 @@ Reply in the asker's language. Keep the team's terms (retention, paywall, PRD, s
    open point (`O-…`) is shown with who decides it.
 6. **No answer.** Say plainly that the KB does not have it. For an app question, call `ask_pm` on
    the KB Prj with `question` and a short `context`: why it matters for the asker's work and
-   what was found nearby. Tell the asker the question went to the PM, and give the id it returned.
+   what was found nearby. Tell the asker the question went to the PM, and give the `id` it returned (its `status` is `open`).
    Do not promise an answer time. If `ask_pm` fails, say why, and fall back to a short draft the
    asker can post in the project's Slack channel. The KB PM has no `ask_pm`: for a how-to question
    it cannot answer, say so and point the asker to the PM.
