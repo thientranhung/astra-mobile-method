@@ -37,6 +37,10 @@ Xác thực: `Authorization: Bearer <project token>`. Token chỉ ghi được d
 | `GET /p/:slug/questions?status=open` | | hàng câu hỏi của dự án |
 | `POST /p/:slug/questions/:id` | `{status, answer_ref}` | PM đóng câu hỏi (`answered` → `A-…`) |
 
+Câu hỏi đội gửi qua `ask_pm` về máy PM bằng `kb.py pull-questions` (kênh ghi là `MCP #<id>`). Khi PM đánh dấu câu đó `answered → A-…` hoặc `dropped` trong `questions.md`, lần `kb.py push` sau gọi `POST /p/:slug/questions/:id` để đóng nó trên Worker.
+
+Địa chỉ Worker của dự án nằm trong `kb.yaml`: `publish: {url: https://pm.kb.astraler.com}`.
+
 `path` là đường dẫn tương đối trong dự án (`kb/cards/coin.md`, `docs/v1/prd-tong.md`); Worker tự thêm `p/<slug>/`.
 
 **Hash quyết định "đã đổi":** `file_hash` do client gửi, là hash của `kb.py` (SHA-256 của văn bản đã chuẩn hoá NFC/LF, 12 ký tự đầu). Worker lưu nguyên giá trị đó và trả lại trong `GET /p/:slug/docs`. Client so hash của mình với hash đã lưu. Worker không tự băm lại để so.
@@ -52,7 +56,20 @@ Danh tính người đọc lấy từ đăng nhập (xem dưới). Người gọ
 | `list_projects` | | Dự án người gọi đọc được |
 | `ask_pm` | `question`, `project?`, `context?` | Ghi vào `questions` với `asked_by` = email người gọi, `channel` = `mcp`. Trả id |
 
-Không gọi được thì nói rõ vì sao (chưa là thành viên, dự án không tồn tại). Không trả kết quả rỗng thay cho lỗi quyền.
+Không gọi được thì nói rõ vì sao. Không trả kết quả rỗng thay cho lỗi quyền.
+
+**Dạng lỗi** (thêm 2026-11-12 theo câu hỏi của phiên team): tool trả kết quả MCP với `isError: true`, nội dung là một khối text chứa JSON:
+
+| `error` | Khi nào | Trường thêm |
+|---|---|---|
+| `project_required` | Không nêu `project` và người gọi thuộc từ 2 dự án | `projects: [{slug, name}]` |
+| `not_member` | Nêu dự án mà người gọi không có quyền đọc | `project` |
+| `unknown_project` | Dự án không tồn tại | `project` |
+| `not_signed_in` | Phiên không có danh tính (ví dụ đăng nhập bằng key chung) mà gọi tới dự án | |
+
+Ví dụ: `{"error":"project_required","message":"You are in 2 projects; pass project.","projects":[{"slug":"lumo","name":"Lumo"},{"slug":"demo","name":"Demo"}]}`.
+
+**Dạng kết quả** của `search_knowledge`: mỗi kết quả có `tier`, `project` (null với KB công ty), `maturity` (một trong `draft`, `review`, `final`, `superseded`, `unknown`; null với KB công ty), `kind` (null với KB công ty), `read` (chỉ khi `kind = source`), `source: {path, heading_path, section_id}`, `snippet`, `score`. Mảng `warnings` ở mức phản hồi chứa các issue đang mở của dự án khớp với kết quả.
 
 ## Đăng nhập
 
