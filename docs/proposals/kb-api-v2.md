@@ -73,16 +73,15 @@ Ví dụ: `{"error":"project_required","message":"You are in 2 projects; pass pr
 
 ## Đăng nhập
 
-**Quyết định 2026-11-12 (anh Thiện): dùng key trước, SSO để sau.** Google OAuth client sẽ xin khi demo cho Tech lead; Cloudflare Access cũng là một lựa chọn lúc đó.
+**Quyết định 2026-11-12 (anh Thiện): Cloudflare Access, chỉ nhận email `@astraler.com`.** Không làm Google OAuth client ở bước này.
 
-- **Token dự án có hai loại:** `role = read` (cho đội) và `role = write` (cho PM). Bảng `project_tokens` thêm cột `role`. Quản trị cấp bằng `admin.mjs token issue <slug> <label> read|write`; `label` ghi người hoặc nhóm nhận (ví dụ `lumo-dev-team`).
-- **Trang đăng nhập MCP** (`/authorize`) nhận một trong hai:
-  - key chung `API_KEY`: chỉ đọc KB công ty, như hôm nay;
-  - token dự án: đọc dự án đó và KB công ty. Token `write` cũng chỉ đọc qua MCP; ghi chỉ qua route `/p/:slug/*`.
-- Danh tính của phiên MCP là `label` của token. `ask_pm` ghi `asked_by = label`. Lỗi `not_signed_in` dùng khi phiên đăng nhập bằng key chung mà gọi tới dự án.
-- Một người cần đọc nhiều dự án thì nhận nhiều token và đăng nhập lại; `project_required` chỉ xảy ra khi sau này có SSO và bảng `members`. Bảng `members` vẫn tạo sẵn cho lúc đó.
-- Token không bao giờ nằm trong git hay trong `.mcp.json`. Người nhận dán vào trang đăng nhập một lần.
-- **Sau này (SSO):** người đọc đăng nhập bằng email `@astraler.com`, Worker tra `members`. Token đọc khi đó thôi dùng.
+- Trong Zero Trust của tài khoản công ty: một app Access for SaaS kiểu OIDC, redirect về `/callback` của Worker; đăng nhập bằng **mã một lần qua email** (One-time PIN, không cần bên thứ ba); policy `Allow` với selector **Emails ending in** = `@astraler.com`. Cloudflare có mẫu cho MCP server trên Worker: `remote-mcp-cf-access` (tài liệu "SaaS-managed third-party MCP server").
+- Worker đọc `ACCESS_CLIENT_ID`, `ACCESS_CLIENT_SECRET`, `ACCESS_TOKEN_URL`, `ACCESS_AUTHORIZATION_URL`, `ACCESS_JWKS_URL`, `COOKIE_ENCRYPTION_KEY` từ secret. Kiểm `id_token` bằng JWKS; danh tính phiên MCP là email trong token. Chưa có secret thì trang đăng nhập nói rõ là chưa cấu hình.
+- Sau đăng nhập, Worker tra bảng `members` để biết email đọc được dự án nào. Email `@astraler.com` không có trong `members` vẫn đọc được KB công ty.
+- `ask_pm` ghi `asked_by` = email. `not_signed_in` khi phiên đăng nhập bằng key chung mà gọi tới dự án.
+- Trang key chung cũ (`API_KEY`) vẫn chạy trong lúc chuyển, và chỉ đọc KB công ty.
+- **PM đẩy:** token dự án `write` như mục trên, không qua Access.
+- Nối Google Workspace làm nhà cung cấp danh tính của Access là việc sau, khi demo cho Tech lead. Đổi chỗ đó không đổi code Worker.
 
 ## Script quản trị (repo KB)
 
