@@ -19,17 +19,18 @@ first lines of its `SKILL.md`.
 
 Stop at the first one missing and make it the step.
 
-1. **PM knowledge base.** Call `list_documents` on `astra-mobile-knowledge`. Its tools may be named
-   `mcp__plugin_astra-mobile-method_astra-mobile-knowledge__…` and may be deferred: look them up
-   (ToolSearch "astra-mobile-knowledge") before deciding they are missing.
+1. **PM knowledge base.** Call `list_documents` on `astraler-knowledge` (from the astraler-knowledge plugin). Its tools may be named
+   `mcp__plugin_astraler-knowledge_astraler-knowledge__…` and may be deferred: look them up
+   (ToolSearch "astraler-knowledge") before deciding they are missing.
    - Answers: go on.
-   - Only an authenticate tool, or nothing: the step is signing in, `/mcp` → `astra-mobile-knowledge`
+   - Nothing at all: the step is installing the astraler-knowledge plugin for this project. Stop.
+   - Only an authenticate tool: the step is signing in, `/mcp` → `astraler-knowledge`
      → Authenticate with the team key (from the PM lead). Stop.
    - An error: say which, and stop.
 2. **The app.** No `.claude/astraler-pm.json` in this folder: the step is
    `/astra-mobile-project-init <slug>`. Stop.
 3. **Project knowledge.** No `knowledge/` in this folder: one line ("your work is not in the project's
-   knowledge yet: `/astra-mobile-project-knowledge`") and go on. Nothing has to be created by anyone else.
+   knowledge yet: `/astraler-knowledge-project`") and go on. Nothing has to be created by anyone else.
 
 ## 3. Where the app is
 
@@ -37,7 +38,7 @@ Stop at the first one missing and make it the step.
 - The stage's `documents` from `stages.json`. Find each in the project's sources (folders in
   `knowledge/knowledge.yaml`, or `kb/kb.yaml` in an older project, else `docs/`, `pm-docs/`) and read
   its frontmatter `status` through the project's `status_map`. When the project knowledge folder
-  exists, `knowledge.py check` and the ledgers (`open.md`, `issues.md`, `questions.md`) tell you what
+  exists, `/astraler-knowledge-project status` and the ledgers (`open.md`, `issues.md`, `questions.md`) tell you what
   is open.
 - The stage's `ask` questions: call `search_knowledge` with the `en` text of the one that fits the
   step. Cite the hit only if it came back; `playbook: false` or no hit means say "no playbook for

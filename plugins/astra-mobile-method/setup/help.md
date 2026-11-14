@@ -9,17 +9,18 @@ read its `SKILL.md`.
 
 ```mermaid
 flowchart LR
-  A["PM knowledge base signed in<br/>/mcp → astra-mobile-knowledge"] --> B["App set up in this folder<br/>/astra-mobile-project-init &lt;slug&gt;"]
-  B --> C["Project knowledge base connected<br/>/astra-mobile-project-knowledge"]
+  A["PM knowledge base signed in<br/>/mcp → astraler-knowledge"] --> B["App set up in this folder<br/>/astra-mobile-project-init &lt;slug&gt;"]
+  B --> C["Project knowledge built<br/>/astraler-knowledge-project"]
 ```
 
 1. **PM knowledge base.** Without it the skills do not know how Astraler works. It comes with the
-   plugin; the PM signs in once (`/mcp` → `astra-mobile-knowledge` → Authenticate, team key). Missing:
-   that is the next step, and nothing else is suggested until it is done.
+   astraler-knowledge plugin, installed next to this one; the PM signs in once (`/mcp` →
+   `astraler-knowledge` → Authenticate, team key). Missing: that is the next step (install the plugin, or
+   sign in), and nothing else is suggested until it is done.
 2. **The app.** No `.claude/astraler-pm.json` in this folder: the next step is
    `/astra-mobile-project-init <slug>`.
 3. **Project knowledge.** No `knowledge/` in this folder: say so in one line and point at
-   `/astra-mobile-project-knowledge`, but carry on: the PM can work without it, the team cannot read
+   `/astraler-knowledge-project`, but carry on: the PM can work without it, the team cannot read
    the work until a `push` batch is uploaded to Astraler knowledge.
 
 ## The main flow
@@ -44,7 +45,7 @@ and the project knowledge base ledgers. Read each document's `status` through th
    in a document the exit needs: resolve it first. Name who decides.
 2. **A document exists but is not final.** Getting it approved comes before anything new. A PRD in
    review beats a second PRD.
-3. **The team is waiting.** Open rows in `questions.md`: answer them (`/astra-mobile-project-knowledge questions`).
+3. **The team is waiting.** Open rows in `questions.md`: answer them (`/astraler-knowledge-project`).
 4. **A stage document is missing.** The first missing one in `documents` order, with its skill.
 5. **Everything for the exit is final.** Suggest the next stage.
 
@@ -61,7 +62,7 @@ after launch.
 | The PM says | Skill | Because |
 |---|---|---|
 | "tôi mới", "bắt đầu thế nào", "giờ làm gì", "what next" | `/astra-mobile-help` | it reads where the app is |
-| "Lumo dùng thử mấy ngày?", "viết bet thế nào?", any question | `/astra-mobile-knowledge-search` | asks both knowledge bases and keeps app facts apart from method |
+| "Lumo dùng thử mấy ngày?", "viết bet thế nào?", any question | `/astraler-knowledge-search` (astraler-knowledge plugin) | asks both knowledge bases and keeps app facts apart from method |
 | "viết PRD", "sửa PRD" | `/astra-mobile-write-prd` | the CPO's PRD template |
 | "viết experiment", "thiết kế A/B test" | `/astra-mobile-write-experiment` | writing one, not reading results |
 | "kết quả experiment", "A/B test thắng chưa?" | `/astra-mobile-experiment-analysis` | reading results |

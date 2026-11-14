@@ -4,7 +4,7 @@ Thư mục này chỉ phục vụ **Cloudflare AI Search** (namespace `astraler`
 `https://knowledge.astraler.com`). Cách tổ chức ở đây theo giới hạn của AI Search. Nếu sau này tự dựng
 kho, kho đó tổ chức theo cách khác và không dùng lại thư mục này.
 
-Làm việc ở đây bằng skill `/astra-mobile-knowledge-ingest` của plugin (script: `plugins/astra-mobile-method/knowledge-ingest/scripts/`, chạy ở gốc repo).
+Làm việc ở đây bằng skill `/astraler-knowledge-ingest` của plugin astraler-knowledge (script trong `ingest/scripts/` của plugin đó; nó tìm thư mục này qua `brief.yaml`, hoặc đặt `ASTRALER_KNOWLEDGE_ROOT`).
 
 ## Cấu trúc
 

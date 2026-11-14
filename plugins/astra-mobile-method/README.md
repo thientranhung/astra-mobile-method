@@ -20,8 +20,8 @@ Install it per mobile project folder (`--scope local` or `--scope project`), not
 machine. Every command is prefixed `/astra-mobile-` so it never collides with other plugins.
 
 The plugin brings its own MCP server (`astraler-pm-server/`, started with `uv`) for project context,
-calculations, App Store Connect and GA4. Only `uv` needs to be installed. The `astra-mobile-knowledge`
-knowledge base comes with the plugin; sign in once through `/mcp` with the team key. The repo root `README.md` has the full steps.
+calculations, App Store Connect and GA4. Only `uv` needs to be installed. Astraler knowledge (the PM knowledge base and
+each app's knowledge) comes with the separate **astraler-knowledge** plugin: install it for the same project and sign in once through `/mcp` with the team key. The repo root `README.md` has the full steps.
 
 For work in the browser (store pages, competitor sites, dashboards without an API), the team uses
 [BrowserSkill](https://github.com/Tencent/BrowserSkill), also once per machine; the session hook
@@ -88,12 +88,14 @@ More lenses (engineering lead, design, marketing…) are added through `lenses/r
 `/astra-mobile-metric-investigation` · `/astra-mobile-first-product-analysis` · `/astra-mobile-experiment-analysis` · `/astra-mobile-data-taxonomy` ·
 `/astra-mobile-outcome-breakdown`
 
-### Reporting & setup (6)
+### Reporting & setup (4)
 
-`/astra-mobile-weekly-report` · `/astra-mobile-knowledge-search` · `/astra-mobile-project-init` · `/astra-mobile-audit-skills` ·
-`/astra-mobile-sync-standards` (pull a team document from Confluence into `standards/`) ·
-`/astra-mobile-project-knowledge` (the project's second brain: init, update, status, ask, push. A background
-agent, `astra-mobile-knowledge-keeper`, does the reading; PMs never call it themselves)
+`/astra-mobile-weekly-report` · `/astra-mobile-project-init` · `/astra-mobile-audit-skills` ·
+`/astra-mobile-sync-standards` (pull a team document from Confluence into `standards/`)
+
+Asking the knowledge base and building the project's knowledge are in the **astraler-knowledge** plugin:
+`/astraler-knowledge-search`, `/astraler-knowledge-project` (init, update, status, ask, push),
+`/astraler-knowledge-ingest` (knowledge admin).
 
 ## Shared rules every skill links to
 
@@ -146,7 +148,7 @@ a weaker source.
 **Declared in `.mcp.json`:** `astraler-pm` (bundled server),
 `apple-docs` and `android-docs` for platform documentation, and `figma-astraler-mcp` for design.
 
-**Comes with the plugin:** `astra-mobile-knowledge`, the PM knowledge base (sign in once through `/mcp`).
+**Comes with the astraler-knowledge plugin:** `astraler-knowledge`, Astraler knowledge (sign in once through `/mcp`).
 
 **Everything else you add yourself** as a Claude Code plugin or with `claude mcp add`: Atlassian
 (Jira, Confluence), Amplitude, AppsFlyer, Slack, Linear, Notion and the rest. Confluence is where

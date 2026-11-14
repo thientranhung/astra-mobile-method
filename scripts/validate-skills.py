@@ -40,8 +40,8 @@ def _bundled_server_tools() -> set[str]:
 # Bundled in this plugin (astraler-pm-server/): read from source, so it cannot drift.
 PM_ASSISTANT = _bundled_server_tools()
 
-# astra-mobile-knowledge lives in the knowledge/ folder. scripts/knowledge-tools.json is the
-# contract, exported there by scripts/export-tools.mjs; refresh it when the Worker's tools change.
+# Knowledge tools (search_knowledge, get_section, …) come from the astraler-knowledge plugin's MCP
+# `astraler-knowledge` (2026-11-14; same names as the old PM KB). scripts/knowledge-tools.json lists them.
 import json as _json
 KB = set(_json.loads((ROOT / "scripts" / "knowledge-tools.json").read_text(encoding="utf-8"))["tools"])
 
@@ -101,6 +101,7 @@ EXTERNAL = {
 EXTERNAL_COMMANDS = {
     "design-critique", "ux-copy", "accessibility-review",   # design plugin
     "build-dashboard", "write-query", "analyze", "create-viz",  # data plugin
+    "astraler-knowledge-search", "astraler-knowledge-project", "astraler-knowledge-ingest",  # astraler-knowledge plugin
     "exit", "clear", "plugin", "mcp",                       # Claude Code built-ins
 }
 
@@ -239,7 +240,6 @@ def main(quiet: bool = False) -> int:
     docs = [(n, SKILLS_DIR / n / "SKILL.md") for n in skill_names]
     docs += [(f"commands/{n}", COMMANDS_DIR / f"{n}.md") for n in command_names]
     docs += [(f"agents/{f.stem}", f) for f in agents]
-    docs += [("shared/project-knowledge-README", PLUGIN / "project-knowledge" / "template" / "README.md")]
     # Shared docs sixteen skills link to and nothing was checking. A corrupted
     # MEASURING-REVENUE.md shipped at 98,000 lines precisely because the sweep
     # stopped at the skill files.
@@ -470,11 +470,22 @@ def main(quiet: bool = False) -> int:
         "marketplace update astraler-pm": "marketplace update astra-mobile",
         "@astraler-pm": "@astra-mobile",
     }
+    # 2026-11-14: the knowledge skills moved to the astraler-knowledge plugin. Checked in the PM plugin only:
+    # astra-mobile-team still reads the old PM KB until it is retired or rewired.
+    retired_pm = {
+        "astra-mobile-knowledge": "astraler-knowledge (MCP of the astraler-knowledge plugin)",
+        "astra-mobile-knowledge-search": "/astraler-knowledge-search",
+        "astra-mobile-project-knowledge": "/astraler-knowledge-project",
+        "astra-mobile-knowledge-ingest": "/astraler-knowledge-ingest",
+        "astra-mobile-knowledge-keeper": "astraler-knowledge-keeper",
+        "pm.kb.astraler.com": "knowledge.astraler.com",
+    }
     for f in sorted((ROOT / "plugins").rglob("*")):
         if not f.is_file() or f.suffix not in (".md", ".py", ".json", ".yaml") or "node_modules" in f.parts:
             continue
         for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            for old, new in retired.items():
+            names = retired | (retired_pm if "astra-mobile-method" in f.relative_to(ROOT).parts else {})
+            for old, new in names.items():
                 if re.search(rf"(?<![\w-]){re.escape(old)}(?![\w-])", line):
                     errors.append(f"{f.relative_to(ROOT)}:{i}: retired name `{old}`, now `{new}`")
 

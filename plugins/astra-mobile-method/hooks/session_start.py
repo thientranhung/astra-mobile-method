@@ -23,8 +23,6 @@ ROOT = Path(os.environ.get("CLAUDE_PLUGIN_ROOT", Path(__file__).resolve().parent
 PROMPT = ROOT / "setup" / "pm-assistant.md"
 INJECT = ("MANDATORY RULES", "SKILL vs TOOL", "KNOWLEDGE BASE")
 POINTER = ".claude/astraler-pm.json"
-KB_NAME = "astra-mobile-knowledge"
-KB_HOSTS = ("pm.kb.astraler.com", "knowledge.astraler.com", "astraler-pm-kb.")  # current, next, old workers.dev
 
 
 def sections(text: str) -> str:
@@ -66,57 +64,6 @@ def browser_skill_installed() -> bool:
     """BrowserSkill (Tencent, MIT): the `bsk` CLI plus its `browser-skill` skill for Claude Code."""
     home = Path(os.environ.get("CLAUDE_CONFIG_DIR", Path.home() / ".claude"))
     return bool(shutil.which("bsk")) and (home / "skills" / "browser-skill" / "SKILL.md").is_file()
-
-
-def project_kb(project: Path) -> tuple[str, str] | None:
-    """(MCP name, URL) of this folder's project knowledge base when knowledge/knowledge.yaml (or a legacy kb/kb.yaml) publishes one, else None.
-    Read with regexes: the hook has no YAML parser, and knowledge.yaml keeps `project:` and `url:` simple."""
-    text = None
-    for d, f in (("knowledge", "knowledge.yaml"), ("kb", "kb.yaml")):   # `kb/` is the name before 2026-11-13
-        try:
-            text = (project / d / f).read_text(encoding="utf-8")
-            break
-        except OSError:
-            continue
-    if text is None:
-        return None
-    slug = re.search(r"(?m)^project:\s*([a-z0-9][a-z0-9-]*)\s*(?:#.*)?$", text)
-    url = re.search(r"(?m)^\s+url:\s*(https://\S+)", text)
-    if not slug or not url:
-        return None
-    return f"astra-{slug.group(1)}-knowledge", url.group(1).rstrip("/")
-
-
-def kb_installed(project: Path, name: str = KB_NAME, hosts: tuple[str, ...] = KB_HOSTS) -> bool | None:
-    """Is the knowledge-base MCP configured for this folder? None when it can't be told.
-
-    The KB is not declared by the plugin; the PM adds it with `claude mcp add`. That lands in
-    ~/.claude.json (user scope: top-level mcpServers; local scope: projects[<dir>].mcpServers)
-    or in the project's .mcp.json (project scope). Any server whose URL is the KB counts too,
-    whatever the PM named it.
-    """
-    def has(servers) -> bool:
-        if not isinstance(servers, dict):
-            return False
-        return any(n == name or any(h in str((cfg or {}).get("url", "")) for h in hosts)
-                   for n, cfg in servers.items())
-
-    found_config = False
-    cfg_dir = os.environ.get("CLAUDE_CONFIG_DIR")
-    for f in ([Path(cfg_dir) / ".claude.json"] if cfg_dir else []) + [Path.home() / ".claude.json"]:
-        try:
-            d = json.loads(f.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        found_config = True
-        if has(d.get("mcpServers")) or has((d.get("projects") or {}).get(str(project), {}).get("mcpServers")):
-            return True
-    try:
-        if has(json.loads((project / ".mcp.json").read_text(encoding="utf-8")).get("mcpServers")):
-            return True
-    except (OSError, ValueError):
-        pass
-    return False if found_config else None
 
 
 def data_root() -> Path:
@@ -201,15 +148,6 @@ def main() -> None:
         print(line)
     print("When the PM asks what to do next, where to start, or which skill to use, call the astra-mobile-help "
           "skill instead of answering from memory; it reads the stage map and the project's documents.")
-    prj = project_kb(Path(where).parent.parent)
-    if prj and not os.environ.get("ASTRALER_PM_NO_KB_HINT"):
-        name, url = prj
-        host = url.split("://", 1)[1]
-        if kb_installed(Path(where).parent.parent, name, (host,)) is False:
-            print(f"\nPROJECT KNOWLEDGE BASE NOT CONNECTED: this project publishes its KB to {url}, but the "
-                  f"`{name}` MCP server is not configured here, so you cannot read what the team reads. "
-                  "Tell the PM once, in their language, to run `/astra-mobile-project-knowledge connect "
-                  f"{url}`, which adds it. Do not repeat this later in the session.")
     if not os.environ.get("ASTRALER_PM_NO_BROWSER_HINT") and not browser_skill_installed():
         print("\nBROWSER AUTOMATION NOT INSTALLED: BrowserSkill (the `bsk` CLI, its `browser-skill` skill and "
               "the Chrome or Edge extension) is the team's tool for working in the PM's own logged-in browser: "

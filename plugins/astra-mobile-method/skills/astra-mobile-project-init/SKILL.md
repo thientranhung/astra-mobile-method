@@ -61,14 +61,16 @@ English (team rule). In refresh and fill mode, keep the saved value unless the P
 ### Step 0b: The PM knowledge base (required)
 
 Everything after setup drafts from the team's playbooks in the PM knowledge base, so it comes first.
-The plugin declares it (`astra-mobile-knowledge`); nothing to install. Its tools may be named
-`mcp__plugin_astra-mobile-method_astra-mobile-knowledge__…` and may be deferred: look them up
-(ToolSearch "astra-mobile-knowledge") before deciding they are missing. Then call `list_documents`.
+It comes with the astraler-knowledge plugin (MCP `astraler-knowledge`), installed next to this one. Its tools
+may be named `mcp__plugin_astraler-knowledge_astraler-knowledge__…` and may be deferred: look them up
+(ToolSearch "astraler-knowledge") before deciding they are missing. Then call `list_documents`.
 
 - **It answers:** one line, "PM knowledge base: connected", and go on.
-- **Only an authenticate tool, or nothing:** stop here. Tell the PM, in their language, to sign in
-  once: `/mcp` → `astra-mobile-knowledge` → Authenticate, and paste the team key. No key: give them a
-  message for the PM lead ("I need the team key for the PM knowledge base, astra-mobile-knowledge").
+- **Nothing at all:** the astraler-knowledge plugin is not installed. Stop and tell the PM to install it for
+  this project (`/plugin install astraler-knowledge@astraler-knowledge --scope project`), then restart.
+- **Only an authenticate tool:** stop here. Tell the PM, in their language, to sign in
+  once: `/mcp` → `astraler-knowledge` → Authenticate, and paste the team key. No key: give them a
+  message for the PM lead ("I need the team key for Astraler knowledge, astraler-knowledge").
   When they say it is done, check again. Still missing: the sign-in loads at the next start; tell them
   to restart Claude Code and run `/astra-mobile-project-init <slug>` again (it starts from Step 0).
 - **An error** (unreachable, 5xx): say which, and stop. The PM lead or the knowledge base admin fixes it.
@@ -500,7 +502,8 @@ folder has no `knowledge/` yet.
 
 1. **Build the markdown.** Look for the project's documents: the folder with the most `.md` files
    carrying a `status:` frontmatter (often `docs/` or `docs/<version>/`). Then follow
-   `/astra-mobile-project-knowledge` `init` with that folder, and its first `update`.
+   `/astraler-knowledge-project init` with that folder and the app's slug, and its first `update`. If the
+   slug already has `prj/<slug>/` in Astraler knowledge, init asks the PM whether it is the same app.
    No documents yet: create `knowledge/` anyway with `docs/` as the source; documents the skills write
    later go there (`standards/README.md` § Filing a document, step 6).
 2. **Publish.** Show what the first `update` produced, then `push` once the PM approves. `push` packs a

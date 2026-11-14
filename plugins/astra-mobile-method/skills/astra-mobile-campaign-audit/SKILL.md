@@ -34,7 +34,7 @@ This skill closes that space. It reads the campaigns the playbook specifies, cou
 - After a campaign-tool migration, when nobody is sure what survived
 - Quarterly, as maintenance — campaigns fail silently and stay failed
 
-**When not to use:** to design a new campaign, read the playbook directly (`/astra-mobile-knowledge-search`). To diagnose the funnel stage itself rather than the messaging on top of it, use `/astra-mobile-diagnose-monetization` or `/astra-mobile-activation-audit`. This skill assumes the campaigns are already specified and asks whether they run.
+**When not to use:** to design a new campaign, read the playbook directly (`/astraler-knowledge-search`). To diagnose the funnel stage itself rather than the messaging on top of it, use `/astra-mobile-diagnose-monetization` or `/astra-mobile-activation-audit`. This skill assumes the campaigns are already specified and asks whether they run.
 
 ## Workflow
 

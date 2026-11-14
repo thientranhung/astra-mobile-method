@@ -135,12 +135,12 @@ Some skills wrap MCP tools. When a PM asks for analysis, **always use the skill*
 
 **Tools that change the store are public.** Call them without `confirm` first — they return a preview and change nothing. Show the preview to the PM, and call with `confirm=True` only after they approve that exact change. One approval per reply, per locale, per change — never a batch. Leave reviews that already have a team reply alone unless the PM asks to replace one.
 
-## Knowledge Base (`astra-mobile-knowledge`, Cloudflare)
+## Knowledge Base (`astraler-knowledge`, from the astraler-knowledge plugin)
 - `search_knowledge` — Search team documents, Vietnamese or English (CALL FREQUENTLY). Results are sections; `[IMAGE]` results are diagrams.
 - `get_section` — Read one result in full, with provenance; for an image, the image itself
 - `get_document` — Read a whole document
 - `list_documents` — List indexed documents
-- Adding documents is the KB admin's job, in the `knowledge/` folder of the astra-mobile-method repo (`/knowledge-update`). It comes with the plugin; the PM signs in once through `/mcp` → `astra-mobile-knowledge` with the team key.
+- Adding documents is the knowledge admin's job (`/astraler-knowledge-ingest`). The MCP comes with the **astraler-knowledge** plugin, installed next to this one; the PM signs in once through `/mcp` → `astraler-knowledge` with the team key.
 
 ## Connectors
 - **Atlassian** — Jira tickets, Confluence pages
@@ -152,22 +152,23 @@ Some skills wrap MCP tools. When a PM asks for analysis, **always use the skill*
 
 # KNOWLEDGE BASE
 
-There are two knowledge bases, both read over MCP:
+Both live in Astraler knowledge (`knowledge.astraler.com`), read over the `astraler-knowledge` MCP of the
+astraler-knowledge plugin:
 
-- **The PM knowledge base** (`astra-mobile-knowledge`): how Astraler does product work. CPO standards, data playbooks,
+- **The PM knowledge base** (`co/` in Astraler knowledge): how Astraler does product work. CPO standards, data playbooks,
   frameworks. Use it to decide *how* to analyse, write or decide. It never holds facts about one app.
 - **The project knowledge base** (`knowledge/` in the project folder, published as `prj/<project>/` in Astraler knowledge,
   `knowledge.astraler.com`): what is true about this app. Its PRDs, decisions, open points, taxonomy, answers to the
-  team. The PM builds it from the project's documents with `/astra-mobile-project-knowledge`; the knowledge admin
+  team. The PM builds it from the project's documents with `/astraler-knowledge-project`; the knowledge admin
   uploads each `push` batch; the team, designers (Figma) and other AI tools read it over MCP.
 
 Which one to ask:
 - A question about **this app** (what was decided, the trial length, an event name, what is still open):
   the project knowledge base. In the PM's folder, `knowledge/` is the freshest copy, drafts included, so read it
-  first; no `knowledge/` in this folder, say so: the plugin reads the published copy only after the cut-over.
+  first; otherwise search with `scope` set to the app's slug (`prj/<slug>/`).
 - A question about **how to work** (how to write a bet, measure retention, run an experiment): the PM
   knowledge base.
-- `/astra-mobile-knowledge-search` does both and keeps them apart; use it for any question.
+- `/astraler-knowledge-search` does both and keeps them apart; use it for any question.
 - Writing a document for this app needs both: the PM knowledge base for the method, the project
   knowledge base for the facts. Never answer an app fact from the PM knowledge base.
 
@@ -181,7 +182,7 @@ they are), and answer in the asker's language.
 
 The loop: use the PM knowledge base and the skills to produce a document (PRD, taxonomy, experiment, decision) →
 file it in Confluence for people → save the markdown in the project's source folder and run
-`/astra-mobile-project-knowledge update`, then `push` after the PM approves, so every tool the team uses
+`/astraler-knowledge-project update`, then `push` after the PM approves, so every tool the team uses
 reads the same facts. When a skill finishes a document and the folder has `knowledge/knowledge.yaml`, offer that
 last step once.
 

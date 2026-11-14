@@ -366,8 +366,6 @@
   ],
   "anytime": [
     "astra-mobile-help",
-    "astra-mobile-knowledge-search",
-    "astra-mobile-project-knowledge",
     "astra-mobile-retro",
     "astra-mobile-review-board",
     "astra-mobile-ceo",
@@ -379,6 +377,6 @@
   ],
   "maintainers": [
     "astra-mobile-audit-skills",
-    "astra-mobile-sync-standards", "astra-mobile-knowledge-ingest"
+    "astra-mobile-sync-standards"
   ]
 }

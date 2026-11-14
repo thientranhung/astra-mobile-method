@@ -1,7 +1,7 @@
 # astra-mobile-method
 
 A toolkit for Astraler's mobile Product Managers, packaged as a **Claude Code plugin**. It has
-41 skills and 1 command covering the PM workflow from market discovery to PRD, plus experiments,
+42 skills and 1 command covering the PM workflow from market discovery to PRD, plus experiments,
 ASO, reviews, release notes and weekly reporting. Documents follow the team's standards and are
 filed into the app's Confluence space.
 
@@ -20,8 +20,9 @@ Claude Code
     ├── astraler-pm-server/        bundled Python MCP server (27 tools): project context,
     │                              A/B test, sprint, ASO, release notes, taxonomy xlsx, GA4, App Store
     └── .mcp.json                  astraler-pm (above), apple-docs, android-docs, figma-astraler-mcp
-astra-mobile-knowledge (MCP, Cloudflare)   PM knowledge base: comes with the plugin, sign in once
-knowledge/                                the astra-mobile-knowledge Worker + sync/eval scripts (maintainers)
+astraler-knowledge plugin (separate)       Astraler knowledge: search, project knowledge, ingest; MCP
+                                          astraler-knowledge → knowledge.astraler.com, sign in once
+knowledge/ai-search/, workers/knowledge-gateway/   its data and Worker (knowledge admin)
 ```
 
 - **Data** lives in `~/.claude-astraler-pm/`, one folder per project (`<slug>/project.json`), never in
@@ -80,10 +81,16 @@ Every command starts with `/astra-mobile-`: type that and press Tab to see them 
 Restart Claude Code. The first start of the bundled server takes a few seconds while `uv` builds
 its environment in `~/.claude-astraler-pm/_runtime/venv`.
 
-### 5. The PM knowledge base (`astra-mobile-knowledge`)
+### 5. Astraler knowledge (the astraler-knowledge plugin)
 
-It comes with the plugin. In Claude Code run `/mcp`, pick `astra-mobile-knowledge`, Authenticate, and paste
-the team key. Once is enough.
+The PM knowledge base and each app's knowledge come with a separate plugin. Install it for the same project:
+
+```
+/plugin marketplace add /Users/tranthien/Documents/2.DEV/2.PRIVATE/astraler-knowledge
+/plugin install astraler-knowledge@astraler-knowledge --scope project
+```
+
+Then run `/mcp`, pick `astraler-knowledge`, Authenticate, and paste the team key. Once is enough.
 
 ### 6. Connectors
 
@@ -142,7 +149,7 @@ of it, and the duplicate skills collide.
 | Problem | Fix |
 |---|---|
 | `astraler-pm` tools missing | `which uv` (step 1); `/mcp` shows server status. Delete `~/.claude-astraler-pm/_runtime/venv` to force a rebuild |
-| Knowledge search fails | `/mcp` → `astra-mobile-knowledge` → sign in with the team key |
+| Knowledge search fails | astraler-knowledge plugin installed? Then `/mcp` → `astraler-knowledge` → sign in with the team key |
 | Skills ask for the app every time | No `.claude/astraler-pm.json` in this folder: run `/astra-mobile-project-init <slug>` here |
 | A document was saved to `pm-docs/` instead of Confluence | The Atlassian connector isn't connected, or the target folder wasn't found. The skill names which |
 

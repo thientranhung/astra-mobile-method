@@ -26,7 +26,7 @@ và đã tạo instance cùng ngày.
 | Mã ngắn cho thư mục SPARK | `knowledge/ai-search/slugs.yaml` |
 | Quy tắc biên tập, chia file, version | `knowledge/ai-search/rules.md` |
 | Lô tài liệu: manifest, tóm tắt, chỗ mơ hồ | `knowledge/ai-search/batches/<lô>/` |
-| Cách làm (giới hạn, API, quy trình) | skill plugin `/astra-mobile-knowledge-ingest`, script ở `plugins/astra-mobile-method/knowledge-ingest/scripts/` |
+| Cách làm (giới hạn, API, quy trình) | plugin astraler-knowledge: skill `/astraler-knowledge-ingest`, script ở `ingest/scripts/` |
 
 5 trường metadata: `version` (text), `is_latest` (boolean), `status` (text), `platform` (text),
 `doc_date` (datetime). Phạm vi, dự án và loại tài liệu nằm trong đường dẫn, không tốn trường.
@@ -75,7 +75,7 @@ của AI Search **đã tắt** (2026-11-13); Worker gọi AI Search qua binding 
   `/authorize`) chạy, nên PM đăng nhập qua `/mcp` được.
 - **Reranking** (`bge-reranker-base`) đã thử và làm kém đi, nên để tắt.
 
-### Eval 2026-11-13 (`knowledge-ingest/scripts/eval41.py` của plugin, 41 câu của kho cũ)
+### Eval 2026-11-13 (`eval41.py`, nay ở `ingest/scripts/` của plugin astraler-knowledge; 41 câu của kho cũ)
 
 | Mức | Kho cũ (D1 + bge-m3) | AI Search lần đầu | Sau khi sửa cách soạn |
 |---|---|---|---|
@@ -113,11 +113,16 @@ và "Bet Quality Bar" (file `standards/<type>/*.md`) không khớp. Sửa xong t
   thư mục cấp 1, nên phần 4. Data & Insights đứng riêng; Bets and Roadmapping phần 4 mang "ICE Score" trong tiêu đề
   (cột `tu_khoa` của manifest). prepare.py cũng thôi để frontmatter và H1 dính vào phần 1.
 
-## Chuyển đổi (cut-over), chưa làm
+## Chuyển đổi (cut-over): plugin PM đã chuyển ngày 2026-11-14
 
-Hiện plugin vẫn đọc kho cũ `pm.kb.astraler.com`. Chỉ chuyển khi anh Thiện thử MCP và thấy đủ dùng; eval41 hiện gần bằng kho cũ. Khi chuyển:
-- `.mcp.json` của hai plugin: đổi sang URL của Worker. Tên tool giữ nguyên, nên 35 file skill không phải sửa.
-- Plugin team `astra-mobile-ask`: đọc `prj/<slug>/` bằng tham số `scope`.
+Anh Thiện quyết định tách hẳn phần kho khỏi astra-mobile-method. Builder của plugin astraler-knowledge đã xác nhận
+plugin đủ chức năng (commit `6f05aa6`).
+- **astra-mobile-method:** đã gỡ 3 skill kho, agent keeper, `project-knowledge/` (`knowledge.py`), `knowledge-ingest/`
+  và MCP `astra-mobile-knowledge` trong `.mcp.json`. Các skill còn lại trỏ sang `astraler-knowledge`,
+  `/astraler-knowledge-search` và `/astraler-knowledge-project`. PM cài plugin **astraler-knowledge** cạnh plugin này.
+- **Vẫn ở repo này:** dữ liệu `knowledge/ai-search/` và Worker `workers/knowledge-gateway/`.
+- **Chưa đổi:** plugin team `astra-mobile-team` vẫn đọc `pm.kb.astraler.com`. Chưa quyết nên bỏ hay nối lại, vì
+  `/astraler-knowledge-search` làm cùng việc đó.
 - `knowledge/worker/` và `workers/project-knowledge/`: đóng băng, chưa xoá.
 
 ## Thứ tự làm
@@ -126,6 +131,6 @@ Hiện plugin vẫn đọc kho cũ `pm.kb.astraler.com`. Chỉ chuyển khi anh 
 2. ~~Dựng Worker `astra-knowledge` trên workers.dev, chạy eval.~~ Xong 2026-11-13: 6 câu mới 5/6, eval41 như bảng trên.
 3. Sửa ba nhóm câu trượt (xlsx theo sheet, câu ICE, câu ngắn), chạy lại eval41.
 4. Chạy thử trọn luồng dự án với Lumo (dự án giả): `push` → lô → đẩy lên `prj/lumo/`.
-5. Cut-over plugin (mục trên).
+5. ~~Cut-over plugin PM (mục trên).~~ Xong 2026-11-14, trước bước 4.
 6. Spark: chỉ đọc `kb/` và space SPARK, xuất lô, nạp vào `prj/spark/`.
 7. Bật Access.

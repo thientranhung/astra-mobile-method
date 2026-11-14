@@ -133,7 +133,7 @@ Order findings by class severity: A and B first — those make the skill activel
 
 - Fix class A and B before the next release; they produce confidently wrong advice
 - Class C is a judgment call: a deliberate simplification is fine, but the skill must say what it did and why — see the divergence-note rule below
-- Class E means either restoring the playbook to the KB (`astra-mobile-knowledge`; the KB admin adds it with `/knowledge-update` in the `knowledge/` folder of the astra-mobile-method repo) or dropping the citation
+- Class E means either restoring the playbook to Astraler knowledge (the knowledge admin adds it with `/astraler-knowledge-ingest`) or dropping the citation
 - Run `python3 scripts/validate-skills.py` alongside this — the two cover different failure modes and neither substitutes for the other
 
 ## Tips
