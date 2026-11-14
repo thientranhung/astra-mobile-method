@@ -1,0 +1,49 @@
+# Cấu hình đích của Cloudflare AI Search.
+# Phần "hien_tai" đọc từ API ngày 2026-11-13. "custom_metadata" ĐÃ ghi lên kb-mobile ngày 2026-11-13 (anh Thiện duyệt).
+# Đổi custom_metadata từ giờ là re-index toàn bộ instance: hỏi anh Thiện trước.
+
+account_id: 0f7fa74ae540cbcece2a4bbeba3d1660   # tài khoản công ty (Minhuyendo)
+namespace: astraler
+instance: kb-mobile        # mảng mobile: kiến thức chung + mọi dự án mobile
+duong_dua_len: items-api   # built-in storage; metadata gắn lúc upload (trường "metadata", chuỗi JSON)
+
+hien_tai:
+  embedding_model: "@cf/qwen/qwen3-embedding-0.6b"   # chốt lúc tạo, không đổi được
+  chunk_size: 1024          # token
+  chunk_overlap: 10         # phần trăm
+  hybrid_search: true       # vector + keyword, fusion rrf
+  keyword_tokenizer: porter
+  keyword_match_mode: and   # chưa thử với tiếng Việt; có thể phải dùng "or"
+  reranking: false
+  cache: true               # ttl 172800 giây (2 ngày); chưa thử có trả bản cũ sau khi đổi version không
+  score_threshold: 0.4
+  max_num_results: 10
+  use_ocr: true
+  public_endpoint:
+    enabled: true
+    default_domain_enabled: false   # đã tắt 2026-11-13; luôn gửi lại false khi cập nhật
+    custom_domains: [knowledge.astraler.com]
+    access: chua_bat                # Google @astraler.com: để sau, đang test
+
+ngon_ngu:
+  - lo: playbook upstream (content/upstream)
+    ngon_ngu: en
+  - lo: tài liệu Astraler, dự án
+    ngon_ngu: vi
+
+# 5 trường (giới hạn của AI Search). Những gì đường dẫn đã nói (phạm vi, dự án, phòng ban,
+# loại tài liệu) không tốn trường.
+custom_metadata:
+  - field_name: version
+    data_type: text        # bắt buộc. Lấy từ nguồn: số version Confluence, version ghi trong PDF, frontmatter
+  - field_name: is_latest
+    data_type: boolean     # mặc định search lọc is_latest = true
+  - field_name: status
+    data_type: text        # draft | review | final | superseded
+  - field_name: platform
+    data_type: text        # ios | android | both | none
+  - field_name: doc_date
+    data_type: datetime    # ngày của version ở nguồn. "timestamp" có sẵn là giờ upload, không phải ngày tài liệu
+
+# Không làm metadata, giữ trong manifest hoặc trong đầu file:
+#   owner, ngày review, tài liệu thay thế cho, tóm tắt (ghi vào khối đầu file, xem rules.md)

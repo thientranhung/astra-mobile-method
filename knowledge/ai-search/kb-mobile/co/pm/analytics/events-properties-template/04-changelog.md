@@ -1,0 +1,13 @@
+# Amplitude Events and Properties Template v3.0 — CHANGELOG
+
+> **Mẫu · Công ty · v3.0 · final · 2026-08-27 · phần 4/68**
+> Nguồn: pm-assistant-mcp@76c074e (snapshot) · Owner: anh Thiện
+
+| [v2.0→ v3.0] Amplitude Events and Properties — Identity Mapping + Multi-Subscription | - | - | - | - | - | - | - | - | - |
+|---|---|---|---|---|---|---|---|---|---|
+| 24.0 | NEW | User Properties | clevertap identity | New user property — mirrors user_id to enable Amplitude↔CleverTap cohort sync. Set via identify() at the same moment as setUserId(). | Spec §8.1, §12; Decision log 13 May 2026 |  |  |  |  |
+| 25.0 | NEW | User Properties | MULTI-GROUP SLOT 2/3/... PROPERTIES | New section per spec §6.8 — applies only for apps with ≥2 subscription groups. Adds parallel slot-2/3/... properties: access level 2/3/..., subscription status 2/3/..., current subscription period 2/3/..., current subscription product id 2/3/..., original transaction id 2/3/..., obfuscated account id 2/3/..., account type 2/3/..., first purchase date 2/3/.... Backend derives slot via is_primary_group flag in product catalog. | Spec §6.8; Decision log 18 May 2026 |  |  |  |  |
+| 26.0 | EDIT | User Properties | device id | Description normalized — cross-platform identity bridge (Amplitude deviceId = backend deviceId = CleverTap backend_deviceId). Persists through logout. Android = GAID→App Set ID→UUID waterfall. | Spec §4.1, §10 |  |  |  |  |
+| 27.0 | RENAME | User Properties | current_product_id → current_subscription_product_id | Slot-1 product ID renamed. Display: `current product id` → `current subscription product id`. Ingested: `current_product_id` → `current_subscription_product_id`. Disambiguates from Event Properties `$productId`. | User direction 2026-05-19 |  |  |  |  |
+| 28.0 | REMOVED | User Properties | current_subscription_group_id (slot-1 + slot-2) | Round-8 removal — both `current_subscription_group_id` and `current_subscription_group_id_2` rows DELETED from User Properties sheet. Rationale: derivable from subscription_status presence (if subscription_status / subscription_status_2 is populated, user is in that group). Not needed as user property since cohort/funnel queries can pivot on subscription_status. Reduces user-property surface area by 2 props and avoids slot-management complexity for a derivable value. | Round-8 decision; Spec §6.8 revision |  |  |  |  |
+| 29.0 | EDIT | User Properties | Set By Events (canonical default) | Dropped `account_type` and `first_purchase_date` from the canonical Set By default for subscription lifecycle events. Still defined; `first_purchase_date` now set only on Purchase Completed via setOnce. | User direction 2026-05-19 |  |  |  |  |
