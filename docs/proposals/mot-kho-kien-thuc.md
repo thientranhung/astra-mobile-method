@@ -70,8 +70,9 @@ của AI Search **đã tắt** (2026-11-13); Worker gọi AI Search qua binding 
 - **Client tự viết câu trả lời** (Claude, Codex): Worker không gọi LLM, chỉ tốn phí search.
 - **Đăng nhập:** khoá team (Bearer, hoặc OAuth qua trang `/authorize`), Keychain `astra-knowledge-api-key`.
   Cloudflare Access sau.
-- **Đang chạy ở** `https://astra-knowledge.minhuyendo.workers.dev/mcp`. `knowledge.astraler.com` chuyển sang Worker khi
-  anh duyệt.
+- **Đang chạy ở** `https://knowledge.astraler.com/mcp` (custom domain, anh duyệt 2026-11-13); bản workers.dev
+  `https://astra-knowledge.minhuyendo.workers.dev/mcp` vẫn bật để thử. OAuth (`/.well-known/oauth-authorization-server`,
+  `/authorize`) chạy, nên PM đăng nhập qua `/mcp` được.
 - **Reranking** (`bge-reranker-base`) đã thử và làm kém đi, nên để tắt.
 
 ### Eval 2026-11-13 (`knowledge-ingest/scripts/eval41.py` của plugin, 41 câu của kho cũ)
@@ -96,6 +97,18 @@ của AI Search **đã tắt** (2026-11-13); Worker gọi AI Search qua binding 
 
 **Còn trượt:** câu ICE (Bet Quality Bar đứng trên Bets and Roadmapping) và vài câu tiếng Việt ngắn. Bộ 6 câu thật:
 5/6 đúng tài liệu ở vị trí 1, 3/6 đúng mục ở vị trí 1, 5/6 trong top 2.
+
+**2026-11-14:** eval41 trước đó chỉ tính 38 câu: nó tra tên tài liệu theo tên file gốc, nên "Experiments Template"
+và "Bet Quality Bar" (file `standards/<type>/*.md`) không khớp. Sửa xong thì tính đủ 41 câu: đúng tài liệu ở vị trí 1
+**88%** (en 91%, vi 83%), top 5 100%; đúng mục ở vị trí 1 **78%**, top 5 90%. Bộ 10 câu (`eval/questions.yaml`):
+7/10 đúng tài liệu ở vị trí 1, 5/10 đúng mục.
+- **Q-008** (thí nghiệm paywall Android lưu ở đâu): đáp án nằm ở phần 11 (*Where does it go?*). Phần này có trong
+  index nhưng không vào top 8, kể cả khi lọc `scope: co/pm/std/`: nó là danh sách 22 dòng cho mọi thư mục, nên dòng
+  Android paywall bị loãng. Đứng trên là Paywall Experiment Analysis.
+- **ICE** (Q-005, en-07, vi-04): công thức nằm ở phần 4 của Bets and Roadmapping (*Example bet format*, mục
+  "ICE Score"), nhưng tiêu đề phần không có chữ ICE nên phần 4 không vào top 8. Bet Quality Bar, check chặn số 7,
+  chép lại đúng công thức đó.
+- st-01: hai phần của Experiments Template tên là "Mở đầu", nên không khớp mục "Hypothesis".
 
 ## Chuyển đổi (cut-over), chưa làm
 

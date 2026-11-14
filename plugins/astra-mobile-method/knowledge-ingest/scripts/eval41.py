@@ -31,6 +31,10 @@ def main() -> None:
     name2doc = {}
     for r in csv.DictReader(open(ROOT / "batches/upstream-76c074e/manifest.csv", encoding="utf-8")):
         name2doc[Path(r["file_goc"]).stem] = r["key"]
+    # queries.json gọi hai chuẩn bằng tên tài liệu, còn file gốc là standards/<type>/*.md: thiếu hai dòng này thì
+    # st-01..03 bị coi là ngoài kho và st-04 trượt oan (sửa 2026-11-14).
+    name2doc |= {"Experiments Template": "co/pm/std/experiment-template.md",
+                 "Bet Quality Bar": "co/pm/std/bet-quality-bar.md"}
     cases = json.load(open(ROOT.parent / "eval/queries.json", encoding="utf-8"))["cases"]
     h = {"Authorization": f"Bearer {key()}", "Content-Type": "application/json"}
     rows = []
