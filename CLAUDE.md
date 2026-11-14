@@ -33,7 +33,7 @@ the cut-over.
   batches from `knowledge/ai-search/`; nothing uploads by itself.
 - **The knowledge skills are not in this repo any more (2026-11-14).** Asking, building a project's knowledge
   and ingesting are the separate **astraler-knowledge** plugin (`~/Documents/2.DEV/2.PRIVATE/astraler-knowledge`):
-  `/astraler-knowledge-search`, `/astraler-knowledge-project` (init, update, status, ask, push; `knowledge.py`
+  `/astraler-knowledge-init` (first run), `/astraler-knowledge-search`, `/astraler-knowledge-project` (update, status, ask, push; `knowledge.py`
   and the keeper agent live there), `/astraler-knowledge-ingest`, and the MCP `astraler-knowledge` →
   `knowledge.astraler.com/mcp`. PMs install it next to this plugin. Change those there, not here; this repo
   keeps the data (`knowledge/ai-search/`) and the Worker. Never touch Spark's `kb/` (production).

@@ -101,7 +101,7 @@ EXTERNAL = {
 EXTERNAL_COMMANDS = {
     "design-critique", "ux-copy", "accessibility-review",   # design plugin
     "build-dashboard", "write-query", "analyze", "create-viz",  # data plugin
-    "astraler-knowledge-search", "astraler-knowledge-project", "astraler-knowledge-ingest",  # astraler-knowledge plugin
+    "astraler-knowledge-init", "astraler-knowledge-search", "astraler-knowledge-project", "astraler-knowledge-ingest",  # astraler-knowledge plugin
     "exit", "clear", "plugin", "mcp",                       # Claude Code built-ins
 }
 

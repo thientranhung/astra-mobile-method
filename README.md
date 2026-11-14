@@ -90,7 +90,8 @@ The PM knowledge base and each app's knowledge come with a separate plugin. Inst
 /plugin install astraler-knowledge@astraler-knowledge --scope project
 ```
 
-Then run `/mcp`, pick `astraler-knowledge`, Authenticate, and paste the team key. Once is enough.
+Then run `/astraler-knowledge-init`: it signs you in (`/mcp` → `astraler-knowledge` → Authenticate, team key) and,
+for the app's owner, sets up the project's knowledge. Once is enough.
 
 ### 6. Connectors
 
@@ -149,7 +150,7 @@ of it, and the duplicate skills collide.
 | Problem | Fix |
 |---|---|
 | `astraler-pm` tools missing | `which uv` (step 1); `/mcp` shows server status. Delete `~/.claude-astraler-pm/_runtime/venv` to force a rebuild |
-| Knowledge search fails | astraler-knowledge plugin installed? Then `/mcp` → `astraler-knowledge` → sign in with the team key |
+| Knowledge search fails | astraler-knowledge plugin installed? Then `/astraler-knowledge-init` (signs in with the team key) |
 | Skills ask for the app every time | No `.claude/astraler-pm.json` in this folder: run `/astra-mobile-project-init <slug>` here |
 | A document was saved to `pm-docs/` instead of Confluence | The Atlassian connector isn't connected, or the target folder wasn't found. The skill names which |
 

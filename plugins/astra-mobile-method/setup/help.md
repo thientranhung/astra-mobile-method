@@ -10,17 +10,17 @@ read its `SKILL.md`.
 ```mermaid
 flowchart LR
   A["PM knowledge base signed in<br/>/mcp → astraler-knowledge"] --> B["App set up in this folder<br/>/astra-mobile-project-init &lt;slug&gt;"]
-  B --> C["Project knowledge built<br/>/astraler-knowledge-project"]
+  B --> C["Project knowledge built<br/>/astraler-knowledge-init"]
 ```
 
 1. **PM knowledge base.** Without it the skills do not know how Astraler works. It comes with the
-   astraler-knowledge plugin, installed next to this one; the PM signs in once (`/mcp` →
-   `astraler-knowledge` → Authenticate, team key). Missing: that is the next step (install the plugin, or
+   astraler-knowledge plugin, installed next to this one; the PM signs in once with `/astraler-knowledge-init`
+   (`/mcp` → `astraler-knowledge` → Authenticate, team key). Missing: that is the next step (install the plugin, or
    sign in), and nothing else is suggested until it is done.
 2. **The app.** No `.claude/astraler-pm.json` in this folder: the next step is
    `/astra-mobile-project-init <slug>`.
 3. **Project knowledge.** No `knowledge/` in this folder: say so in one line and point at
-   `/astraler-knowledge-project`, but carry on: the PM can work without it, the team cannot read
+   `/astraler-knowledge-init --project <slug>`, but carry on: the PM can work without it, the team cannot read
    the work until a `push` batch is uploaded to Astraler knowledge.
 
 ## The main flow

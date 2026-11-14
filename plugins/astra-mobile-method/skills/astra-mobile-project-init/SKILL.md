@@ -68,8 +68,8 @@ may be named `mcp__plugin_astraler-knowledge_astraler-knowledge__…` and may be
 - **It answers:** one line, "PM knowledge base: connected", and go on.
 - **Nothing at all:** the astraler-knowledge plugin is not installed. Stop and tell the PM to install it for
   this project (`/plugin install astraler-knowledge@astraler-knowledge --scope project`), then restart.
-- **Only an authenticate tool:** stop here. Tell the PM, in their language, to sign in
-  once: `/mcp` → `astraler-knowledge` → Authenticate, and paste the team key. No key: give them a
+- **Only an authenticate tool:** stop here. Tell the PM, in their language, to run `/astraler-knowledge-init`,
+  which walks through signing in once (`/mcp` → `astraler-knowledge` → Authenticate, team key). No key: give them a
   message for the PM lead ("I need the team key for Astraler knowledge, astraler-knowledge").
   When they say it is done, check again. Still missing: the sign-in loads at the next start; tell them
   to restart Claude Code and run `/astra-mobile-project-init <slug>` again (it starts from Step 0).
@@ -502,7 +502,7 @@ folder has no `knowledge/` yet.
 
 1. **Build the markdown.** Look for the project's documents: the folder with the most `.md` files
    carrying a `status:` frontmatter (often `docs/` or `docs/<version>/`). Then follow
-   `/astraler-knowledge-project init --source <folder> --project <slug>`, then its first `update`. If the
+   `/astraler-knowledge-init --source <folder> --project <slug>`, then the first `/astraler-knowledge-project update`. If the
    slug already has `prj/<slug>/` in Astraler knowledge, init asks the PM whether it is the same app.
    No documents yet: create `knowledge/` anyway with `docs/` as the source; documents the skills write
    later go there (`standards/README.md` § Filing a document, step 6).
