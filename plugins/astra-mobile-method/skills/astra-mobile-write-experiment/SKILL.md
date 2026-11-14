@@ -157,6 +157,9 @@ File it by the steps in
 [standards/README.md § Filing a document](../../standards/README.md#filing-a-document) with type
 `experiment`. *Targeting* picks the subfolder: `ios` or `android`. The template keeps both
 platforms on one page, so for a test on both, ask the PM which folder it goes in. Don't split the page.
+The surface under test picks the area folder from the entry's `areas` (onboarding, paywall, feature,
+product page, ads), e.g. an Android paywall test goes in `4.2 Android Experiments › [Android] Paywall`.
+If the test fits none of them, ask the PM.
 
 ### 7. Setup in Amplitude
 

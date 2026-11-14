@@ -14,6 +14,8 @@
 #   searchConfluence(space = <key> AND type = folder AND title = "<segment>"). Spark titles are
 #   unique because of their numeric prefix; in a space without prefixes, also check ancestors.
 # subfolders: optional, picked by the skill (track, platform) under `destination`.
+# areas: optional third level under the chosen subfolder. The folder title is `area_title` with
+#   {platform} and {area} filled in, e.g. "[Android] Paywall" (SPARK tree, read 2026-11-13).
 # reads: other skills that read documents from this destination.
 
 defaults:
@@ -52,6 +54,13 @@ types:
     subfolders:
       ios: "4.1 iOS Experiments"
       android: "4.2 Android Experiments"
+    area_title: "[{platform}] {area}"   # platform: iOS or Android
+    areas:
+      onboarding: "Onboarding"
+      paywall: "Paywall"
+      feature: "Feature"
+      product-page: "Product Page"      # the store listing
+      ads: "Ads"
     used_by: [astra-mobile-write-experiment, astra-mobile-experiment-analysis, astra-mobile-ab-test-analysis]
     reads: [astra-mobile-write-prd]
 

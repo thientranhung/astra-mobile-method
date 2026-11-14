@@ -29,7 +29,8 @@ entry has `subfolders`, which key applies.
 
 1. **Space.** `team.confluence_space` from the manifest; if empty, `defaults.space_key` (SPARK).
 2. **Folder.** Take the last segment of `destination`, or the chosen `subfolders` value under it,
-   and resolve it with `searchConfluence` using CQL
+   or, where the entry has `areas`, the area folder under that (`area_title` filled in, e.g.
+   `[Android] Paywall`), and resolve it with `searchConfluence` using CQL
    `space = "<key>" AND type = folder AND title = "<segment>"`. Exactly one hit: use its ID. Several
    hits: keep the one whose ancestors match the earlier `destination` segments. No hit: say which
    folder is missing, and offer the nearest parent that exists. Never create a folder.
