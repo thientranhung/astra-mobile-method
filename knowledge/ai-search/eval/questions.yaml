@@ -39,7 +39,7 @@
 - id: Q-005
   hoi: "Chấm điểm ICE cho bet như thế nào?"
   dap_an: "ICE = Impact × Confidence / Effort, mỗi yếu tố thang 1-10 (Bets and Roadmapping v2)"
-  nguon: [co/pm/std/bets-roadmapping.md]
+  nguon: [co/pm/std/bets-roadmapping.md, co/pm/std/bet-quality-bar.md]   # 2026-11-14: check chặn 7 của Bet Quality Bar chép nguyên công thức
   bo_loc: { is_latest: true }
   lan_dau: { dung: false, ghi_chu: "index đủ vẫn đứng thứ 5 (0.414), sau 4 phần của Bet Quality Bar (có check \"ICE computed correctly\"). Thử bật reranking." }
 

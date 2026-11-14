@@ -109,7 +109,12 @@ và "Bet Quality Bar" (file `standards/<type>/*.md`) không khớp. Sửa xong t
   "ICE Score"), nhưng tiêu đề phần không có chữ ICE nên phần 4 không vào top 8. Bet Quality Bar, check chặn số 7,
   chép lại đúng công thức đó.
 - st-01: hai phần của Experiments Template tên là "Mở đầu", nên không khớp mục "Hypothesis".
-- **Bản sửa đã soạn, chưa nạp (chờ anh duyệt):** Mobile project document structure v1.3 tách *Lưu ở đâu* theo
+- **Đã nạp 2026-11-14** (anh giao em tự quyết). Bản 1.2 được thay thẳng vì còn `review`; quy tắc version giờ chỉ
+  lưu trữ bản `final`. Q-008: đoạn đúng lên điểm 0.431 → 0.447 nhưng vẫn đứng thứ 4, sau Paywall Experiment Analysis
+  (0.52), nên vẫn là câu trượt. Câu ICE: bỏ kỳ vọng sai, vì check chặn 7 của Bet Quality Bar chép nguyên công thức,
+  nên cả hai tài liệu đều được tính đúng. Kết quả: eval41 đúng tài liệu ở vị trí 1 **93%**, đúng mục ở vị trí 1
+  **83%** (kho cũ 90% / 78%); bộ 10 câu 8/10 và 6/10.
+- Nội dung bản sửa: Mobile project document structure v1.3 tách *Lưu ở đâu* theo
   thư mục cấp 1, nên phần 4. Data & Insights đứng riêng; Bets and Roadmapping phần 4 mang "ICE Score" trong tiêu đề
   (cột `tu_khoa` của manifest). prepare.py cũng thôi để frontmatter và H1 dính vào phần 1.
 

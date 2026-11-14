@@ -47,6 +47,8 @@ không còn trường đó, nên tóm tắt nằm trong chữ, không tốn slot
   - đẩy bản v3 sang `prj/lumo/9-arc/2-prd/prd-bet/paywall@v3.md`, với `is_latest = false` và
     `status = superseded`.
 - AI Search không có API sửa metadata, nên đổi `is_latest` nghĩa là đẩy lại file.
+- Bản cũ còn `draft` hoặc `review` thì **thay thẳng** ở cùng key, không lưu trữ: chưa ai dựa vào nó như bản chốt.
+  Chỉ bản đã `final` mới chuyển sang `9-arc/…@v<cũ>` (2026-11-14).
 - Tài liệu không có version thì **không đẩy**. Ghi `?` vào `hoi_lai` và hỏi anh Thiện.
 
 ## Không bao giờ đưa lên

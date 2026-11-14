@@ -58,7 +58,10 @@
    "id": "en-07",
    "lang": "en",
    "q": "ICE score for bets",
-   "doc": "Bets and Roadmapping v2",
+   "doc": [
+    "Bets and Roadmapping v2",
+    "Bet Quality Bar"
+   ],
    "section": null,
    "baseline": "hit"
   },
@@ -99,7 +102,10 @@
    "id": "vi-04",
    "lang": "vi",
    "q": "chấm điểm bet theo ICE",
-   "doc": "Bets and Roadmapping v2",
+   "doc": [
+    "Bets and Roadmapping v2",
+    "Bet Quality Bar"
+   ],
    "section": null,
    "baseline": "hit"
   },
