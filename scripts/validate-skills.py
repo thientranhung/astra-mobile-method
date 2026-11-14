@@ -463,16 +463,17 @@ def main(quiet: bool = False) -> int:
         "astra-mobile-project-kb": "astra-mobile-project-knowledge",
         "astra-mobile-kb-keeper": "astra-mobile-knowledge-keeper",
         "astraler-mobile-pm": "astra-mobile-method",
-        "astraler-mobile-team": "astra-mobile-team",
+        "astraler-mobile-team": "astraler-knowledge (astra-mobile-team was retired 2026-11-14)",
         "kb-template": "project-knowledge",
         "kb-tools.json": "knowledge-tools.json",
         "/kb-update": "/knowledge-update",
         "marketplace update astraler-pm": "marketplace update astra-mobile",
         "@astraler-pm": "@astra-mobile",
     }
-    # 2026-11-14: the knowledge skills moved to the astraler-knowledge plugin. Checked in the PM plugin only:
-    # astra-mobile-team still reads the old PM KB until it is retired or rewired.
-    retired_pm = {
+    # 2026-11-14: the knowledge skills moved to the astraler-knowledge plugin; astra-mobile-team was retired.
+    retired |= {
+        "astra-mobile-team": "astraler-knowledge (plugin)",
+        "astra-mobile-ask": "/astraler-knowledge-search",
         "astra-mobile-knowledge": "astraler-knowledge (MCP of the astraler-knowledge plugin)",
         "astra-mobile-knowledge-search": "/astraler-knowledge-search",
         "astra-mobile-project-knowledge": "/astraler-knowledge-project",
@@ -484,8 +485,7 @@ def main(quiet: bool = False) -> int:
         if not f.is_file() or f.suffix not in (".md", ".py", ".json", ".yaml") or "node_modules" in f.parts:
             continue
         for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            names = retired | (retired_pm if "astra-mobile-method" in f.relative_to(ROOT).parts else {})
-            for old, new in names.items():
+            for old, new in retired.items():
                 if re.search(rf"(?<![\w-]){re.escape(old)}(?![\w-])", line):
                     errors.append(f"{f.relative_to(ROOT)}:{i}: retired name `{old}`, now `{new}`")
 

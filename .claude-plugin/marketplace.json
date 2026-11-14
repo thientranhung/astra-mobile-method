@@ -4,7 +4,7 @@
     "name": "Astraler Technology"
   },
   "metadata": {
-    "description": "astra-mobile-method: Astraler's method for mobile Product Managers (skills, MCP tools, standards, two knowledge bases), and the read-only team plugin."
+    "description": "astra-mobile-method: Astraler's method for mobile Product Managers (skills, MCP tools, standards). Knowledge comes from the separate astraler-knowledge plugin."
   },
   "plugins": [
     {
@@ -25,19 +25,6 @@
         "retention",
         "activation",
         "confluence"
-      ]
-    },
-    {
-      "name": "astra-mobile-team",
-      "source": "./plugins/astra-mobile-team",
-      "description": "For developers, designers, backend and QA: ask the project knowledge base and the PM knowledge base, hand unanswered questions to the PM.",
-      "version": "0.3.0-alpha.1",
-      "category": "productivity",
-      "keywords": [
-        "mobile",
-        "knowledge",
-        "mcp",
-        "team"
       ]
     }
   ]

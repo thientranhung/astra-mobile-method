@@ -121,8 +121,8 @@ plugin đủ chức năng (commit `6f05aa6`).
   và MCP `astra-mobile-knowledge` trong `.mcp.json`. Các skill còn lại trỏ sang `astraler-knowledge`,
   `/astraler-knowledge-search` và `/astraler-knowledge-project`. PM cài plugin **astraler-knowledge** cạnh plugin này.
 - **Vẫn ở repo này:** dữ liệu `knowledge/ai-search/` và Worker `workers/knowledge-gateway/`.
-- **Chưa đổi:** plugin team `astra-mobile-team` vẫn đọc `pm.kb.astraler.com`. Chưa quyết nên bỏ hay nối lại, vì
-  `/astraler-knowledge-search` làm cùng việc đó.
+- **Plugin team `astra-mobile-team`: đã bỏ ngày 2026-11-14** (anh Thiện quyết). Dev, designer, QA cài plugin
+  astraler-knowledge rồi dùng `/astraler-knowledge-search`.
 - `knowledge/worker/` và `workers/project-knowledge/`: đóng băng, chưa xoá.
 
 ## Thứ tự làm

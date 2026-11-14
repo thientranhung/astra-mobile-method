@@ -11,7 +11,6 @@ It is **not** a typical application. Who works where is split by folder, not by 
 | Folder | What | Who |
 |---|---|---|
 | `plugins/astra-mobile-method/` | the PM plugin: 42 skills, 1 command, hook, standards, lenses, the bundled `astraler-pm-server` | plugin maintainer; PMs install it |
-| `plugins/astra-mobile-team/` | the team plugin: read-only `/astra-mobile-ask` for developers, designers, backend, QA | plugin maintainer |
 | `knowledge/` | the PM knowledge base: content (`content/upstream`, `content/standards`, `content/astraler`), sync, eval, images, its Worker. Open a session **in this folder** to get `/knowledge-update` | PM knowledge base admin |
 | `knowledge/ai-search/` | Astraler knowledge on Cloudflare AI Search (`knowledge.astraler.com`, instance `kb-mobile`): batches, manifests, the generated key tree. Worked with `/astraler-knowledge-ingest` (astraler-knowledge plugin), which finds this folder by its `brief.yaml` | knowledge admin |
 | `workers/knowledge-gateway/` | `astra-knowledge`: the MCP Worker in front of AI Search (binding, same tool names as the old PM KB). At `knowledge.astraler.com/mcp` since 2026-11-13 (workers.dev kept for testing) | knowledge admin |
@@ -195,8 +194,8 @@ session, with no re-run of `/astra-mobile-project-init`.
 
 - Astraler knowledge (MCP `astraler-knowledge`) is declared by the astraler-knowledge plugin, **not** in this
   plugin's `.mcp.json`. Don't add it here or tell PMs to `claude mcp add` it: a second declaration gives
-  duplicate tools. The team plugin `astra-mobile-team` still declares the old `astra-mobile-knowledge`
-  (pm.kb.astraler.com) until it is retired or rewired.
+  duplicate tools. The team plugin `astra-mobile-team` was retired on 2026-11-14:
+  developers, designers and QA install astraler-knowledge and use `/astraler-knowledge-search`.
 - `.mcp.json` declares only the plugin's own server (`astraler-pm`), `apple-docs`,
   `android-docs`, `figma-astraler-mcp`. Do not add Atlassian, Amplitude, Slack or other general connectors. Users add those themselves, and
   a second declaration gives a duplicate, frozen set of tools.
