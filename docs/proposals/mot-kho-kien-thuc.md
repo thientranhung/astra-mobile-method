@@ -14,18 +14,18 @@ và đã tạo instance cùng ngày.
   `@astraler.com`, để sau khi test xong. Địa chỉ `….search.ai.cloudflare.com` đã tắt ngày 2026-11-13.
 - **Mọi tài liệu bắt buộc có version.** Tài liệu cũ chưa có thì gán 1.0.
 - **Anh Thiện tự kéo tài liệu về và nạp** (Confluence, Jira, PDF, markdown), cùng Claude, trong
-  `knowledge/ai-search/`. Không viết bộ đồng bộ tự động.
+  `astraler-pm-knowledge-base: ai-search/`. Không viết bộ đồng bộ tự động.
 - Có thêm mục lục (`_map.md`) và bảng thuật ngữ của công ty (`co/_glossary.md`), kiểu wiki.
 
 ## Cấu trúc
 
 | Thứ | Ở đâu |
 |---|---|
-| Cấu hình đích, 5 trường metadata | `knowledge/ai-search/brief.yaml` |
-| Cây key (đường dẫn trên AI Search) | `knowledge/ai-search/kb-mobile/`, sinh ra bằng script, không sửa tay |
-| Mã ngắn cho thư mục SPARK | `knowledge/ai-search/slugs.yaml` |
-| Quy tắc biên tập, chia file, version | `knowledge/ai-search/rules.md` |
-| Lô tài liệu: manifest, tóm tắt, chỗ mơ hồ | `knowledge/ai-search/batches/<lô>/` |
+| Cấu hình đích, 5 trường metadata | `astraler-pm-knowledge-base: ai-search/brief.yaml` |
+| Cây key (đường dẫn trên AI Search) | `astraler-pm-knowledge-base: ai-search/kb-mobile/`, sinh ra bằng script, không sửa tay |
+| Mã ngắn cho thư mục SPARK | `astraler-pm-knowledge-base: ai-search/slugs.yaml` |
+| Quy tắc biên tập, chia file, version | `astraler-pm-knowledge-base: ai-search/rules.md` |
+| Lô tài liệu: manifest, tóm tắt, chỗ mơ hồ | `astraler-pm-knowledge-base: ai-search/batches/<lô>/` |
 | Cách làm (giới hạn, API, quy trình) | plugin astraler-knowledge: skill `/astraler-knowledge-ingest`, script ở `ingest/scripts/` |
 
 5 trường metadata: `version` (text), `is_latest` (boolean), `status` (text), `platform` (text),
@@ -125,10 +125,12 @@ plugin đủ chức năng (commit `6f05aa6`).
 - **astra-mobile-method:** đã gỡ 3 skill kho, agent keeper, `project-knowledge/` (`knowledge.py`), `knowledge-ingest/`
   và MCP `astra-mobile-knowledge` trong `.mcp.json`. Các skill còn lại trỏ sang `astraler-knowledge`,
   `/astraler-knowledge-search` và `/astraler-knowledge-project`. PM cài plugin **astraler-knowledge** cạnh plugin này.
-- **Vẫn ở repo này:** dữ liệu `knowledge/ai-search/` và Worker `workers/knowledge-gateway/`.
+- **Dữ liệu** (`knowledge/`, gồm `ai-search/`) chuyển về repo **astraler-pm-knowledge-base** ngày 2026-11-14, giữ
+  lịch sử; repo đó theo dõi upstream và chuẩn bị lô (`/pm-knowledge-update`). Worker `workers/knowledge-gateway/`
+  tạm ở lại astra-mobile-method.
 - **Plugin team `astra-mobile-team`: đã bỏ ngày 2026-11-14** (anh Thiện quyết). Dev, designer, QA cài plugin
   astraler-knowledge rồi dùng `/astraler-knowledge-search`.
-- `knowledge/worker/` và `workers/project-knowledge/`: đóng băng, chưa xoá.
+- Code Worker kho cũ (`knowledge/worker/`) đã gỡ (còn trong lịch sử git); `workers/project-knowledge/` đóng băng.
 
 ## Thứ tự làm
 

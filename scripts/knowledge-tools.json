@@ -1,5 +1,5 @@
 {
-  "source": "knowledge/worker/src/index.ts",
+  "source": "workers/knowledge-gateway/src/index.ts (same names as the retired PM KB Worker)",
   "tools": [
     "search_knowledge",
     "get_section",

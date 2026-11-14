@@ -11,15 +11,13 @@ It is **not** a typical application. Who works where is split by folder, not by 
 | Folder | What | Who |
 |---|---|---|
 | `plugins/astra-mobile-method/` | the PM plugin: 42 skills, 1 command, hook, standards, lenses, the bundled `astraler-pm-server` | plugin maintainer; PMs install it |
-| `knowledge/` | the PM knowledge base: content (`content/upstream`, `content/standards`, `content/astraler`), sync, eval, images, its Worker. Open a session **in this folder** to get `/knowledge-update` | PM knowledge base admin |
-| `knowledge/ai-search/` | Astraler knowledge on Cloudflare AI Search (`knowledge.astraler.com`, instance `kb-mobile`): batches, manifests, the generated key tree. Worked with `/astraler-knowledge-ingest` (astraler-knowledge plugin), which finds this folder by its `brief.yaml` | knowledge admin |
 | `workers/knowledge-gateway/` | `astra-knowledge`: the MCP Worker in front of AI Search (binding, same tool names as the old PM KB). At `knowledge.astraler.com/mcp` since 2026-11-13 (workers.dev kept for testing) | knowledge admin |
 | `workers/project-knowledge/` | the old per-project Worker; frozen since 2026-11-13 (only Lumo staging uses it), kept until the cut-over | |
 | `docs/` | research, proposals, design notes | |
 
-Imported with history (`git subtree add`) from `astraler-pm-knowledge-base` and `astraler-mobile-team`;
-this repo itself started as a clone of `astraler-mobile-pm`. The three old repos stay as they were until
-the cut-over.
+This repo started as a clone of `astraler-mobile-pm`. On 2026-11-13 `astraler-pm-knowledge-base` and
+`astraler-mobile-team` were merged in; on 2026-11-14 the knowledge content went back out to
+**`~/Documents/5.GITHUB/astraler-pm-knowledge-base`** (with its history) and the team plugin was retired.
 
 - **`astraler-pm-server/`** (inside the PM plugin): the Python FastMCP server, 27 tools (project
   context, A/B test, sprint, ASO, reviews, release notes, taxonomy xlsx, GA4, App Store Connect). Fork
@@ -28,14 +26,15 @@ the cut-over.
   `.claude/astraler-pm.json` and `ASTRALER_PM_*` variables keep their names (technical, not typed by PMs).
 - **One Astraler knowledge (2026-11-13, `docs/proposals/mot-kho-kien-thuc.md`).** Cloudflare AI Search,
   namespace `astraler`, instance `kb-mobile`, `https://knowledge.astraler.com`: company knowledge under `co/`,
-  each app under `prj/<slug>/`. Every document carries a version. The knowledge admin prepares and uploads
-  batches from `knowledge/ai-search/`; nothing uploads by itself.
+  each app under `prj/<slug>/`. Every document carries a version. The knowledge admin gathers PM knowledge and
+  prepares batches in the **astraler-pm-knowledge-base** repo (`/pm-knowledge-update` there: upstream, CPO
+  standards, Confluence/Jira/PDF), and uploads them with the astraler-knowledge plugin; nothing uploads by itself.
 - **The knowledge skills are not in this repo any more (2026-11-14).** Asking, building a project's knowledge
   and ingesting are the separate **astraler-knowledge** plugin (`~/Documents/2.DEV/2.PRIVATE/astraler-knowledge`):
   `/astraler-knowledge-init` (first run), `/astraler-knowledge-search`, `/astraler-knowledge-project` (update, status, ask, push; `knowledge.py`
   and the keeper agent live there), `/astraler-knowledge-ingest`, and the MCP `astraler-knowledge` →
   `knowledge.astraler.com/mcp`. PMs install it next to this plugin. Change those there, not here; this repo
-  keeps the data (`knowledge/ai-search/`) and the Worker. Never touch Spark's `kb/` (production).
+  keeps only the gateway Worker for now. Never touch Spark's `kb/` (production).
 - `scripts/knowledge-tools.json` lists the knowledge tool names (`search_knowledge`, `get_section`, `get_document`,
   `list_documents`) the validator checks skills against. The gateway kept the old PM KB's names.
 
@@ -45,7 +44,6 @@ python3 scripts/validate-skills.py --quiet
 (cd plugins/astra-mobile-method/astraler-pm-server && uv run --with pytest pytest -q)
 (cd workers/project-knowledge/worker && npx vitest run)
 (cd workers/knowledge-gateway && npx vitest run && npx tsc)
-(cd knowledge/worker && npx vitest run)
 ```
 
 ## Upstream (Hùng Hoàng's repos): port updates by hand
@@ -54,11 +52,11 @@ This repo forked two GitLab repos. They are not dependencies; changes are ported
 
 | Upstream | Feeds | Baseline we forked from |
 |---|---|---|
-| `gitlab.com/hunghoang/pm-assistant-mcp` | `astraler-pm-server/` (tools). Its knowledge docs feed `knowledge/content/upstream` | `76c074e` (v1.38.2) |
+| `gitlab.com/hunghoang/pm-assistant-mcp` | `astraler-pm-server/` (tools). Its knowledge docs are watched by astraler-pm-knowledge-base, not here | `76c074e` (v1.38.2) |
 | `gitlab.com/hunghoang/mobile-pm-toolkit` | skills, `standards/`, `setup/pm-assistant.md`, `CONNECTORS.md` | `b447deb` (plugin v1.6.8) |
 
 To check for updates: pull the clone, `git log --oneline <baseline>..HEAD`, `git diff <baseline>..HEAD --stat`.
-- **Knowledge doc changed:** run `/knowledge-update` in a session opened in `knowledge/`.
+- **Knowledge doc changed:** run `/pm-knowledge-update` in a session opened in `~/Documents/5.GITHUB/astraler-pm-knowledge-base`.
 - **Server tool changed:** port the change into `astraler-pm-server` by hand, keeping the package name
   `pm_assistant`. Storage stays in `pm_assistant/storage.py`. Run the tests.
 - **Skill text changed:** port it by hand, keeping the `astra-mobile-` prefix, the per-project JSON

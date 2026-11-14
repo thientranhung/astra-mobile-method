@@ -1,7 +1,0 @@
-.DS_Store
-node_modules/
-worker/.wrangler/
-instances/.wrangler/
-eval/results/
-__pycache__/
-ai-search/sources/

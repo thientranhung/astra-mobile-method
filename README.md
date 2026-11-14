@@ -22,7 +22,8 @@ Claude Code
     └── .mcp.json                  astraler-pm (above), apple-docs, android-docs, figma-astraler-mcp
 astraler-knowledge plugin (separate)       Astraler knowledge: search, project knowledge, ingest; MCP
                                           astraler-knowledge → knowledge.astraler.com, sign in once
-knowledge/ai-search/, workers/knowledge-gateway/   its data and Worker (knowledge admin)
+astraler-pm-knowledge-base (repo)          PM knowledge sources and batches (knowledge admin)
+workers/knowledge-gateway/                the Worker in front of AI Search
 ```
 
 - **Data** lives in `~/.claude-astraler-pm/`, one folder per project (`<slug>/project.json`), never in
