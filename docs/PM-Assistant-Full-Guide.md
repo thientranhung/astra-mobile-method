@@ -60,7 +60,7 @@ Bước 5 là chỗ nhiều run làm sai nhất. Xem mục 7.
 | 6. Spec & build | Làm gì, đo gì, hỏng kiểu gì | `/astra-mobile-write-bet`, `/astra-mobile-write-experiment`, `/astra-mobile-write-prd`, `/astra-mobile-pre-mortem`, `/astra-mobile-data-taxonomy`, `/astra-mobile-sprint-planning`, `/astra-mobile-roadmap-update` |
 | 7. Measure & iterate | Đã chạy thì sao | `/astra-mobile-weekly-report`, `/astra-mobile-metrics-review`, `/astra-mobile-metric-investigation`, `/astra-mobile-experiment-analysis`, `/astra-mobile-ab-test-analysis`, `/astra-mobile-activation-audit`, `/astra-mobile-retention-deep-dive`, `/astra-mobile-feature-health-check`, `/astra-mobile-diagnose-monetization`, `/astra-mobile-campaign-audit`, `/astra-mobile-app-review-analysis`, `/astra-mobile-aso-keywords`, `/astra-mobile-outcome-breakdown`, `/astra-mobile-release-notes`, `/astra-mobile-stakeholder-update` |
 
-Xuyên suốt: `/astra-mobile-project-init`, `/astra-mobile-knowledge-search`, `/astra-mobile-audit-skills`, `/astra-mobile-first-product-analysis`, `/astra-mobile-brainstorm`.
+Xuyên suốt: `/astra-mobile-project-init`, `/astraler-knowledge-search`, `/astra-mobile-audit-skills`, `/astra-mobile-first-product-analysis`, `/astra-mobile-brainstorm`.
 
 ---
 
@@ -326,7 +326,7 @@ Nâng cấp binary **không** tự đưa tài liệu mới vào index cá nhân,
 
 ## Dùng
 
-`/astra-mobile-knowledge-search <câu hỏi>` để tra trực tiếp. Các skill có ghi "Based on team playbook" tự gọi `search_knowledge` khi chạy.
+`/astraler-knowledge-search <câu hỏi>` để tra trực tiếp. Các skill có ghi "Based on team playbook" tự gọi `search_knowledge` khi chạy.
 
 ---
 
@@ -374,8 +374,8 @@ Tra bảng này trước. Cột phải là skill đúng cho việc đó; cột g
 | Đổi ưu tiên, dời timeline | `/astra-mobile-sprint-planning`, đó là một sprint | `/astra-mobile-roadmap-update` |
 | Nốt "What's New" cho store | `/astra-mobile-stakeholder-update` | `/astra-mobile-release-notes` |
 | Cập nhật cho sếp / team | `/astra-mobile-release-notes` | `/astra-mobile-stakeholder-update <audience>` |
-| Tra playbook của team | `/astra-mobile-audit-skills`, đó là so sánh | `/astra-mobile-knowledge-search` |
-| Skill có còn khớp playbook không | `/astra-mobile-knowledge-search`, chỉ tìm | `/astra-mobile-audit-skills <skill>` |
+| Tra playbook của team | `/astra-mobile-audit-skills`, đó là so sánh | `/astraler-knowledge-search` |
+| Skill có còn khớp playbook không | `/astraler-knowledge-search`, chỉ tìm | `/astra-mobile-audit-skills <skill>` |
 | Nghĩ to về một vấn đề, chưa cần output cố định | mọi skill | `/astra-mobile-brainstorm` |
 
 Nếu vẫn phân vân: mỗi skill có dòng **"không dùng khi"** ngay dưới tên, và skill nào chạy sai việc cũng sẽ tự chỉ sang skill đúng.
@@ -403,9 +403,9 @@ Ví dụ trên app thật: `Printer Setup Result` có `failure reason` nhưng 7,
 
 So một skill với playbook nó trích: acronym, công thức, ngưỡng, trục framework, bước bị bỏ. Chạy sau khi sửa skill hoặc trước release. Validator `scripts/validate-skills.py` kiểm wiring (tên tool, tham chiếu `/slash`, frontmatter, trường manifest); skill này kiểm nghĩa.
 
-### `/astra-mobile-knowledge-search <chủ đề>`
+### `/astraler-knowledge-search <chủ đề>`
 
-Tra knowledge base. Chỉ tìm, không so sánh; muốn so skill với playbook dùng `/astra-mobile-audit-skills`.
+Tra kho kiến thức Astraler (skill của plugin astraler-knowledge, cài cạnh plugin này). Chỉ tìm, không so sánh; muốn so skill với playbook dùng `/astra-mobile-audit-skills`.
 
 ### `/astra-mobile-first-product-analysis <app>`
 

@@ -45,7 +45,7 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 | Đổi ưu tiên roadmap | `/astra-mobile-roadmap-update` |
 | Sắp phát hành bản mới | `/astra-mobile-release-notes` |
 | Cần báo cáo cho sếp / team | `/astra-mobile-stakeholder-update` |
-| Muốn tra playbook của team | `/astra-mobile-knowledge-search` |
+| Muốn tra playbook của team | `/astraler-knowledge-search` |
 | Chưa rõ muốn gì, cần nghĩ cùng | `/astra-mobile-brainstorm` |
 
 ---
@@ -284,7 +284,7 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## Tra playbook của team
 
-**Gõ:** `/astra-mobile-knowledge-search cách đặt tên event`
+**Gõ:** `/astraler-knowledge-search cách đặt tên event`
 
 **Bạn nhận được:** đoạn liên quan trong 23 tài liệu của team, kèm tên tài liệu và mục.
 

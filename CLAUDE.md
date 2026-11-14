@@ -178,8 +178,6 @@ session, with no re-run of `/astra-mobile-project-init`.
 - **Review lenses are named by role, never by person** (`astra-mobile-ceo`, `-cpo`, `-da`). Skills cite
   sources by role and document title, not by name. A new lens is a skill plus an entry in
   `plugins/astra-mobile-method/lenses/registry.yaml`; `/astra-mobile-review-board` reads that list.
-- Never send project content to `pm.kb.astraler.com`: that is the old PM KB, and its next sync would delete it.
-  On AI Search a batch touches only its own keys (`prj/<slug>/…`); deleting needs the admin's yes.
 - The validator also scans `agents/` when the plugin has one. The old knowledge names (`astra-mobile-knowledge`,
   `/astra-mobile-project-knowledge`, …) are retired in the PM plugin.
   An unknown `/astra-mobile-…` reference is an error; other unknown `/slash` names are warnings,

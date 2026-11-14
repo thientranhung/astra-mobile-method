@@ -1,3 +1,5 @@
+> **2026-11-14:** mọi thứ về kho kiến thức đã rời repo này: dữ liệu ở `astraler-pm-knowledge-base`, plugin và Worker ở `astraler-knowledge-plugin`. Phần dưới là lịch sử.
+
 # Tiến độ chuyển sang Claude Code
 
 Cập nhật 2026-11-10. Thiết kế: [DESIGN.md](DESIGN.md). Repo gốc để đối chiếu:

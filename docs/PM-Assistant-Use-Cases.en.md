@@ -45,7 +45,7 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 | Change roadmap priorities | `/astra-mobile-roadmap-update` |
 | A release is coming | `/astra-mobile-release-notes` |
 | An update for leadership / the team | `/astra-mobile-stakeholder-update` |
-| Look something up in the team playbooks | `/astra-mobile-knowledge-search` |
+| Look something up in the team playbooks | `/astraler-knowledge-search` |
 | Not sure what you want yet | `/astra-mobile-brainstorm` |
 
 ---
@@ -284,7 +284,7 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## Look something up in the team playbooks
 
-**Type:** `/astra-mobile-knowledge-search how to name events`
+**Type:** `/astraler-knowledge-search how to name events`
 
 **You get:** the relevant passages from the team's 23 documents, with document and section names.
 

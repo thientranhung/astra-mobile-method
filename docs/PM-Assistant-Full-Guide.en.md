@@ -60,7 +60,7 @@ Step 5 is where most runs go wrong. See section 7.
 | 6. Spec & build | What to build, what to measure, how it fails | `/astra-mobile-write-bet`, `/astra-mobile-write-experiment`, `/astra-mobile-write-prd`, `/astra-mobile-pre-mortem`, `/astra-mobile-data-taxonomy`, `/astra-mobile-sprint-planning`, `/astra-mobile-roadmap-update` |
 | 7. Measure & iterate | Now that it runs | `/astra-mobile-weekly-report`, `/astra-mobile-metrics-review`, `/astra-mobile-metric-investigation`, `/astra-mobile-experiment-analysis`, `/astra-mobile-ab-test-analysis`, `/astra-mobile-activation-audit`, `/astra-mobile-retention-deep-dive`, `/astra-mobile-feature-health-check`, `/astra-mobile-diagnose-monetization`, `/astra-mobile-campaign-audit`, `/astra-mobile-app-review-analysis`, `/astra-mobile-aso-keywords`, `/astra-mobile-outcome-breakdown`, `/astra-mobile-release-notes`, `/astra-mobile-stakeholder-update` |
 
-Throughout: `/astra-mobile-project-init`, `/astra-mobile-knowledge-search`, `/astra-mobile-audit-skills`, `/astra-mobile-first-product-analysis`, `/astra-mobile-brainstorm`.
+Throughout: `/astra-mobile-project-init`, `/astraler-knowledge-search`, `/astra-mobile-audit-skills`, `/astra-mobile-first-product-analysis`, `/astra-mobile-brainstorm`.
 
 ---
 
@@ -326,7 +326,7 @@ Upgrading the binary does **not** put new documents into your personal index, be
 
 ## Using it
 
-`/astra-mobile-knowledge-search <question>` queries it directly. Skills marked "Based on team playbook" call `search_knowledge` as they run.
+`/astraler-knowledge-search <question>` queries it directly. Skills marked "Based on team playbook" call `search_knowledge` as they run.
 
 ---
 
@@ -374,8 +374,8 @@ Read this table first. The right column is the skill for the job; the middle col
 | Reprioritise, move a timeline | `/astra-mobile-sprint-planning`; that is one sprint | `/astra-mobile-roadmap-update` |
 | Store "What's New" copy | `/astra-mobile-stakeholder-update` | `/astra-mobile-release-notes` |
 | An update for leadership / team | `/astra-mobile-release-notes` | `/astra-mobile-stakeholder-update <audience>` |
-| Look something up in the team playbooks | `/astra-mobile-audit-skills`; that compares | `/astra-mobile-knowledge-search` |
-| Does a skill still match its playbook | `/astra-mobile-knowledge-search`; retrieval only | `/astra-mobile-audit-skills <skill>` |
+| Look something up in the team playbooks | `/astra-mobile-audit-skills`; that compares | `/astraler-knowledge-search` |
+| Does a skill still match its playbook | `/astraler-knowledge-search`; retrieval only | `/astra-mobile-audit-skills <skill>` |
 | Think out loud, no fixed output | every skill | `/astra-mobile-brainstorm` |
 
 Still unsure: every skill carries a **"when not to use"** line under its name, and a skill run on the wrong job points to the right one.
@@ -403,9 +403,9 @@ From a live app: `Printer Setup Result` has `failure reason`, and 7,307 of 7,343
 
 Compares a skill with the playbook it cites: acronyms, formulas, thresholds, framework axes, dropped steps. Run after editing a skill or before a release. The validator `scripts/validate-skills.py` checks wiring (tool names, `/slash` references, frontmatter, manifest fields); this skill checks meaning.
 
-### `/astra-mobile-knowledge-search <topic>`
+### `/astraler-knowledge-search <topic>`
 
-Queries the knowledge base. Retrieval only; to compare a skill with a playbook use `/astra-mobile-audit-skills`.
+Queries Astraler knowledge (a skill of the astraler-knowledge plugin, installed next to this one). Retrieval only; to compare a skill with a playbook use `/astra-mobile-audit-skills`.
 
 ### `/astra-mobile-first-product-analysis <app>`
 

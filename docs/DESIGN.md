@@ -146,4 +146,6 @@ lại.
 
 ## 9. Kho kiến thức trên Cloudflare (`astraler-pm-kb`)
 
+> **2026-11-14:** mọi thứ về kho kiến thức đã rời repo này: dữ liệu ở `astraler-pm-knowledge-base`, plugin và Worker ở `astraler-knowledge-plugin`. Phần dưới là lịch sử.
+
 Chuyển sang repo `astraler-pm-knowledge-base` ngày 2026-11-12 (`docs/DESIGN.md` bên đó). Lý do tách: `docs/proposals/refactor-3-repo.md`.
