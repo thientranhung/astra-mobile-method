@@ -63,5 +63,4 @@ application_default_credentials.json
 # bundled MCP server: never commit a venv
 plugins/*/astraler-pm-server/.venv/
 plugins/*/astraler-pm-server/**/__pycache__/
-workers/project-knowledge/worker/.wrangler/
 **/.wrangler/

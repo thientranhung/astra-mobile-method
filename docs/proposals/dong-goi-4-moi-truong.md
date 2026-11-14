@@ -33,7 +33,7 @@ Nguồn: `claude.com/docs/plugins/platform-support`, `claude.com/docs/cowork/gui
 
 ## Cây thư mục sau khi sửa
 
-> **Đã thay.** Cây dưới đây là bản phác cũ. Bản đã chốt và đã dựng (bước 1, 2026-11-12) nằm trong [actor-va-thu-muc.md](actor-va-thu-muc.md): `kb-template/` nằm trong gói PM, và có thêm gói `astraler-mobile-team`.
+> **Đã thay.** Cây dưới đây là bản phác cũ. Bản đã chốt và đã dựng (bước 1, 2026-11-12) nằm trong `actor-va-thu-muc.md` (nay ở `docs/history/` của repo astraler-knowledge-plugin): `kb-template/` nằm trong gói PM, và có thêm gói `astraler-mobile-team`.
 
 ```
 astraler-mobile-pm/
