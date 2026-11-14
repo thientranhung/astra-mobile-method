@@ -87,7 +87,7 @@ its environment in `~/.claude-astraler-pm/_runtime/venv`.
 The PM knowledge base and each app's knowledge come with a separate plugin. Install it for the same project:
 
 ```
-/plugin marketplace add /Users/tranthien/Documents/2.DEV/2.PRIVATE/astraler-knowledge
+/plugin marketplace add /Users/tranthien/Documents/2.DEV/2.PRIVATE/astraler-knowledge-plugin
 /plugin install astraler-knowledge@astraler-knowledge --scope project
 ```
 

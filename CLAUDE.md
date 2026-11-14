@@ -30,7 +30,7 @@ This repo started as a clone of `astraler-mobile-pm`. On 2026-11-13 `astraler-pm
   prepares batches in the **astraler-pm-knowledge-base** repo (`/pm-knowledge-update` there: upstream, CPO
   standards, Confluence/Jira/PDF), and uploads them with the astraler-knowledge plugin; nothing uploads by itself.
 - **The knowledge skills are not in this repo any more (2026-11-14).** Asking, building a project's knowledge
-  and ingesting are the separate **astraler-knowledge** plugin (`~/Documents/2.DEV/2.PRIVATE/astraler-knowledge`):
+  and ingesting are the separate **astraler-knowledge** plugin (`~/Documents/2.DEV/2.PRIVATE/astraler-knowledge-plugin`):
   `/astraler-knowledge-init` (first run), `/astraler-knowledge-search`, `/astraler-knowledge-project` (update, status, ask, push; `knowledge.py`
   and the keeper agent live there), `/astraler-knowledge-ingest`, and the MCP `astraler-knowledge` →
   `knowledge.astraler.com/mcp`. PMs install it next to this plugin. Change those there, not here; this repo
