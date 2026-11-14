@@ -502,7 +502,7 @@ folder has no `knowledge/` yet.
 
 1. **Build the markdown.** Look for the project's documents: the folder with the most `.md` files
    carrying a `status:` frontmatter (often `docs/` or `docs/<version>/`). Then follow
-   `/astraler-knowledge-project init` with that folder and the app's slug, and its first `update`. If the
+   `/astraler-knowledge-project init --source <folder> --project <slug>`, then its first `update`. If the
    slug already has `prj/<slug>/` in Astraler knowledge, init asks the PM whether it is the same app.
    No documents yet: create `knowledge/` anyway with `docs/` as the source; documents the skills write
    later go there (`standards/README.md` § Filing a document, step 6).
