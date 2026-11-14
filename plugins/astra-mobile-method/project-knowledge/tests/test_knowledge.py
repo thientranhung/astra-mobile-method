@@ -1,4 +1,5 @@
 """Run: uv run --with pytest --with pyyaml pytest -q plugins/astra-mobile-method/project-knowledge/tests"""
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -280,7 +281,8 @@ def test_new_name_and_legacy_kb_folder(tmp_path):
     (new / "docs").mkdir(parents=True)
     d = kb.init(new, "demo", ["docs"], "en", False)
     assert d.name == "knowledge" and (d / "knowledge.yaml").is_file()
-    assert "https://demo.knowledge.astraler.com" in (d / "knowledge.yaml").read_text(encoding="utf-8")
+    y = (d / "knowledge.yaml").read_text(encoding="utf-8")
+    assert "prefix: prj/demo/" in y and not re.search(r"(?m)^\s+url:", y)
     assert kb.load_config(new).kb == d.resolve()
 
     old = tmp_path / "old"
@@ -291,3 +293,24 @@ def test_new_name_and_legacy_kb_folder(tmp_path):
     cfg = kb.load_config(old)
     assert cfg.kb == d.resolve() and cfg.data["project"] == "legacy"
     assert kb.check(cfg).errors == []
+
+
+def test_export_batch_for_astraler_knowledge(tmp_path):
+    """`export` packs what a push would send into files/ + manifest.csv for knowledge/ai-search/."""
+    import csv
+    root, kbdir = _lumo(tmp_path)
+    cfg = kb.load_config(kbdir)
+    out = tmp_path / "out"
+    rows = kb.export(cfg, out, "lumo-20261113", "2026-11-13")
+    by = {r["nguon"].split(": ", 1)[1]: r for r in rows}
+    src = by["docs/prd.md"]
+    assert src["key"] == "prj/lumo/src/docs/prd.md" and src["status"] == "review"
+    assert src["hoi_lai"] == "thiếu version"          # the source has no `version:`: the admin must ask
+    assert src["file_goc"] == "ai-search/sources/lumo-20261113/files/docs/prd.md"
+    led = by["knowledge/decisions.md"]
+    assert led["key"] == "prj/lumo/kn/decisions.md" and led["version"] == "0.1.0" and led["hoi_lai"] == ""
+    assert (out / "files" / "docs" / "prd.md").is_file() and (out / "files" / "knowledge" / "issues.md").is_file()
+    head = (out / "manifest.csv").read_text(encoding="utf-8").splitlines()[0].split(",")
+    assert head == kb.MANIFEST_COLS
+    assert len(list(csv.DictReader(open(out / "manifest.csv", encoding="utf-8")))) == len(rows)
+    assert all(len(r["key"]) <= 128 for r in rows)

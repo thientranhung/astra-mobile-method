@@ -156,14 +156,15 @@ There are two knowledge bases, both read over MCP:
 
 - **The PM knowledge base** (`astra-mobile-knowledge`): how Astraler does product work. CPO standards, data playbooks,
   frameworks. Use it to decide *how* to analyse, write or decide. It never holds facts about one app.
-- **The project knowledge base** (`astra-<project>-knowledge`): what is true about this app. Its PRDs, decisions, open points,
-  taxonomy, answers to the team. The PM builds it from the project's documents with
-  `/astra-mobile-project-knowledge`; the team, designers (Figma) and other AI tools read it over MCP.
+- **The project knowledge base** (`knowledge/` in the project folder, published as `prj/<project>/` in Astraler knowledge,
+  `knowledge.astraler.com`): what is true about this app. Its PRDs, decisions, open points, taxonomy, answers to the
+  team. The PM builds it from the project's documents with `/astra-mobile-project-knowledge`; the knowledge admin
+  uploads each `push` batch; the team, designers (Figma) and other AI tools read it over MCP.
 
 Which one to ask:
 - A question about **this app** (what was decided, the trial length, an event name, what is still open):
   the project knowledge base. In the PM's folder, `knowledge/` is the freshest copy, drafts included, so read it
-  first; no `knowledge/` yet, call `search_knowledge` on `astra-<project>-knowledge`.
+  first; no `knowledge/` in this folder, say so: the plugin reads the published copy only after the cut-over.
 - A question about **how to work** (how to write a bet, measure retention, run an experiment): the PM
   knowledge base.
 - `/astra-mobile-knowledge-search` does both and keeps them apart; use it for any question.

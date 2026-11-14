@@ -10,8 +10,9 @@ canonical_lang: {{lang}}
 sources:                     # folders the keeper reads; `exclude` matches any path part
 {{sources}}
 
-publish:                     # this project's own KB Worker; the write token stays in the Keychain, never here
-  url: https://{{project}}.knowledge.astraler.com
+publish:                     # Astraler knowledge (Cloudflare AI Search, instance kb-mobile), folder prj/{{project}}/.
+  target: astraler-knowledge #   `knowledge.py export` packs a batch; the knowledge admin uploads it.
+  prefix: prj/{{project}}/   #   A `url:` line here means the project still has its own Worker (legacy, e.g. Lumo staging).
 
 translations: []             # e.g. - lang: vi / path: docs/v3/vi (kept for people, checked for drift, never pushed)
 

@@ -18,9 +18,9 @@ flowchart LR
    that is the next step, and nothing else is suggested until it is done.
 2. **The app.** No `.claude/astraler-pm.json` in this folder: the next step is
    `/astra-mobile-project-init <slug>`.
-3. **Project knowledge base.** The Tech lead creates it. Missing: say so in one line and give the
-   message for the Tech lead (`/astra-mobile-project-init` Step 9b), but carry on: the PM can work
-   without it, the team cannot read the work yet.
+3. **Project knowledge.** No `knowledge/` in this folder: say so in one line and point at
+   `/astra-mobile-project-knowledge`, but carry on: the PM can work without it, the team cannot read
+   the work until a `push` batch is uploaded to Astraler knowledge.
 
 ## The main flow
 

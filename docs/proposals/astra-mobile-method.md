@@ -12,7 +12,8 @@ Căn cứ: `docs/research/bmad-method.md`, `docs/research/mattpocock-skills.md`,
    **một** việc nên làm kế, vì sao, và gõ gì.
 2. **Một phương pháp, một repo.** Triết lý, kiến thức, cách phỏng vấn, hội đồng lăng kính,
    retrospective nằm cùng một chỗ với các skill, như BMAD. Cách viết skill gọn như Matt Pocock.
-3. **Hai lớp kiến thức trên Cloudflare (RAG):** kho kiến thức PM của công ty, và mỗi dự án một kho.
+3. **Một kho kiến thức Astraler trên Cloudflare AI Search** (`knowledge.astraler.com`): kiến thức chung và mọi dự án
+   trong cùng một instance, chia theo thư mục. Đổi ngày 2026-11-13, xem `mot-kho-kien-thuc.md`; trước đó là hai lớp, mỗi dự án một kho.
    Cả hai lớn dần.
 4. **Tên rõ ràng:** bỏ "kb", dùng "knowledge", kể cả trên Cloudflare.
 

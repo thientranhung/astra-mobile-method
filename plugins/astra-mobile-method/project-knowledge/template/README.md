@@ -3,8 +3,9 @@
 Built from the master template in the `astra-mobile-method` plugin. Project-specific settings are in
 `knowledge.yaml`. Kept by the `astra-mobile-knowledge-keeper` agent; the PM approves every change.
 
-This folder is the **authoring half**. It lives in git. The published copy on the team KB Worker is
-built from it and is never edited directly.
+This folder is the **authoring half**. It lives in git. The published copy is `prj/<project>/` in
+Astraler knowledge (`knowledge.astraler.com`, Cloudflare AI Search); it is built from this folder and
+never edited directly.
 
 ## Files
 
@@ -89,7 +90,10 @@ point. 4. No card: say "the KB does not have this yet" and add a row to `questio
 
 ## Publishing
 
-The project has its own project knowledge base (`publish.url` in `knowledge.yaml`). Pushed: cards, `decisions.md`, `open.md`, `answers.md`, `CHANGELOG.md` (entries `## <kb_version> · <date>`; the team's "what changed lately" reads them), every canonical source document, and open
+`/astra-mobile-project-knowledge push` runs `knowledge.py export`, which packs a batch in
+`knowledge-outbox/<project>-<date>/` in the project root (not committed) for the knowledge admin to upload to `prj/<project>/` in
+Astraler knowledge. Every document in it needs a version: sources carry `version:` in their frontmatter,
+cards and ledgers take `kb_version`. Sent: cards, `decisions.md`, `open.md`, `answers.md`, `CHANGELOG.md` (entries `## <kb_version> · <date>`; the team's "what changed lately" reads them), every canonical source document, and open
 issues as warnings. A source no card cites yet goes out marked as not read, so an answer drawn
 from it says its contradictions were not checked. Kept here: translations, `CHANGELOG.md`, anything in `never_ingest`, and the
 "asked by" column of `questions.md`.

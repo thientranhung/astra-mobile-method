@@ -603,6 +603,63 @@ def documents(cfg: Config) -> list[dict]:
     return docs
 
 
+# ------------------------------------------------------------------ export (Astraler knowledge)
+# Since 2026-11-13 a project's knowledge goes to Astraler knowledge (Cloudflare AI Search, instance
+# kb-mobile, folder prj/<project>/), uploaded by the knowledge admin from the astra-mobile-method repo
+# (knowledge/ai-search/). `export` packs what a push would send into a batch the admin can prepare:
+# files/<path> plus manifest.csv in the columns of knowledge/ai-search/manifest.template.csv.
+MANIFEST_COLS = ["file_goc", "key", "tieu_de", "loai", "version", "is_latest", "status", "platform", "doc_date",
+                 "ngon_ngu", "nguon", "owner", "ngay_review", "tom_tat", "thay_cho", "loai_bo", "hoi_lai", "ghi_chu"]
+KIND_LABEL = {"card": "Card", "ledger": "Ledger", "source": "Tài liệu", "changelog": "Changelog", "warning": "Cảnh báo"}
+
+
+def key_slug(part: str) -> str:
+    import unicodedata
+    stem, dot, ext = part.rpartition(".") if part.endswith(".md") else (part, "", "")
+    s = unicodedata.normalize("NFKD", stem.replace("đ", "d").replace("Đ", "D"))
+    s = re.sub(r"[^a-z0-9]+", "-", "".join(c for c in s if not unicodedata.combining(c)).lower()).strip("-")
+    return (s or "x") + (".md" if dot else "")
+
+
+def export(cfg: Config, out: Path, batch: str, today: str) -> list[dict]:
+    """Write out/files/<path> and out/manifest.csv. Returns the manifest rows."""
+    import csv
+    project = cfg.data.get("project") or cfg.root.name
+    kb_version = str(cfg.data.get("kb_version") or "")
+    lang = str(cfg.data.get("canonical_lang") or "en")
+    rows = []
+    for d in documents(cfg):
+        path = d["path"]
+        dst = out / "files" / path
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(d["content"], encoding="utf-8")
+        fm, _, _ = split_frontmatter(d["content"])
+        parts = Path(path).parts
+        if d["kind"] == "source":
+            key = "/".join(["prj", project, "src", *[key_slug(x) for x in parts]])
+            note = "tài liệu nguồn: xếp lại vào cây SPARK theo slugs.yaml nếu là tài liệu chuẩn (PRD, bet…)"
+            if d.get("read") is False:
+                note += "; chưa card nào đọc"
+        else:
+            key = "/".join(["prj", project, "kn", *[key_slug(x) for x in parts[1:]]])
+            note = ""
+        version = str(fm.get("version") or (kb_version if d["kind"] != "source" else ""))
+        title = next((l[2:].strip() for l in d["content"].splitlines() if l.startswith("# ")), Path(path).stem)
+        rows.append({
+            "file_goc": f"ai-search/sources/{batch}/files/{path}", "key": key, "tieu_de": title,
+            "loai": KIND_LABEL.get(d["kind"], d["kind"]), "version": version, "is_latest": "true",
+            "status": d["maturity"] if d["maturity"] != "unknown" else "", "platform": str(fm.get("platform") or "both"),
+            "doc_date": str(fm.get("updated") or fm.get("date") or today), "ngon_ngu": lang,
+            "nguon": f"{project}: {path}", "owner": str(fm.get("owner") or ""), "ngay_review": "", "tom_tat": "",
+            "thay_cho": "", "loai_bo": "", "hoi_lai": "" if version else "thiếu version", "ghi_chu": note,
+        })
+    with open(out / "manifest.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=MANIFEST_COLS)
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
 class Remote:
     """The project KB Worker's write routes. `token` comes from env or the macOS Keychain, never from git."""
 
@@ -786,7 +843,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--source", action="append", default=[], help="source folder, relative to root (repeatable)")
     p.add_argument("--lang", default="en", help="canonical language; the team rule is en (default)")
     p.add_argument("--force", action="store_true", help="the folder exists: add only missing files, change nothing else")
-    p.add_argument("--publish-url", help="the project knowledge base address (default https://<project>.knowledge.astraler.com)")
+    p.add_argument("--publish-url", help="only for a project that still has its own project Worker (e.g. Lumo staging); default: none, the project goes to Astraler knowledge via `export`")
     p = sub.add_parser("check", help="lint knowledge/ and list citations whose source changed")
     p.add_argument("kb", nargs="?", default=".", help="the knowledge folder, or the project root (default: .)")
     p.add_argument("--json", action="store_true")
@@ -796,6 +853,10 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("push", help="publish changed parts to the project knowledge base")
     p.add_argument("kb", nargs="?", default=".", help="the knowledge folder, or the project root (default: .)")
     p.add_argument("--yes", action="store_true", help="really send; without it, compare with the Worker and stop")
+    p = sub.add_parser("export", help="pack what a push would send into a batch for Astraler knowledge (AI Search)")
+    p.add_argument("kb", nargs="?", default=".", help="the knowledge folder, or the project root (default: .)")
+    p.add_argument("--out", help="output folder (default: knowledge-outbox/<batch> in the project root, outside knowledge/)")
+    p.add_argument("--batch", help="batch name (default: <project>-<YYYYMMDD>)")
     p = sub.add_parser("pull-questions", help="append the team's open questions to questions.md")
     p.add_argument("kb", nargs="?", default=".", help="the knowledge folder, or the project root (default: .)")
     a = ap.parse_args(argv)
@@ -817,12 +878,36 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(h)
         return 0
+    if a.cmd == "export":
+        import datetime
+        cfg = load_config(Path(a.kb))
+        today = datetime.date.today().isoformat()
+        batch = a.batch or f"{cfg.data.get('project') or cfg.root.name}-{today.replace('-', '')}"
+        out = Path(a.out).resolve() if a.out else cfg.root / "knowledge-outbox" / batch
+        rep = check(cfg)
+        if rep.errors:
+            for e in rep.errors:
+                print(f"error: {e}", file=sys.stderr)
+            return 1
+        rows = export(cfg, out, batch, today)
+        missing = [r["file_goc"] for r in rows if r["hoi_lai"]]
+        print(f"exported {len(rows)} documents to {out}")
+        print(f"admin: copy {out} to knowledge/ai-search/sources/{batch}/ and manifest.csv to "
+              f"knowledge/ai-search/batches/{batch}/manifest.csv")
+        for m in missing:
+            print(f"  no version: {m}")
+        return 0
     if a.cmd == "init":
         kb = init(Path(a.root).resolve(), a.project, a.source or ["docs"], a.lang, a.force)
         if a.publish_url:
             y = cfg_file(kb)
-            y.write_text(re.sub(r"(?m)^(\s+url:\s*)\S+", lambda m: m.group(1) + a.publish_url.rstrip("/"),
-                                y.read_text(encoding="utf-8"), count=1), encoding="utf-8")
+            t = y.read_text(encoding="utf-8")
+            url = a.publish_url.rstrip("/")
+            if re.search(r"(?m)^\s+url:\s*\S+", t):
+                t = re.sub(r"(?m)^(\s+url:\s*)\S+", lambda m: m.group(1) + url, t, count=1)
+            else:
+                t = re.sub(r"(?m)^publish:.*$", lambda m: m.group(0) + f"\n  url: {url}", t, count=1)
+            y.write_text(t, encoding="utf-8")
         print(f"created {kb}")
         s = suggest(load_config(kb))
         if s["exclude"] or s["translations"]:

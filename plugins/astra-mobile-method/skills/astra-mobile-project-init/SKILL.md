@@ -1,6 +1,6 @@
 ---
 name: astra-mobile-project-init
-description: Set up an app in this folder, or refresh it. Asks the PM's language, checks the PM knowledge base sign-in, records the app (stage, Figma, analytics, team) in its manifest, points this folder at it, and connects the project knowledge base. Use when the PM starts on a new app or folder, says "init", "setup", "khai báo app", or when Figma, analytics or the team changed (refresh, fill). Ends by handing over to /astra-mobile-help.
+description: Set up an app in this folder, or refresh it. Asks the PM's language, checks the PM knowledge base sign-in, records the app (stage, Figma, analytics, team) in its manifest, points this folder at it, and builds the project's knowledge. Use when the PM starts on a new app or folder, says "init", "setup", "khai báo app", or when Figma, analytics or the team changed (refresh, fill). Ends by handing over to /astra-mobile-help.
 argument-hint: "<app-slug> [refresh | fill]"
 ---
 
@@ -491,42 +491,24 @@ tell the PM:
    One folder = one app. For a second app, use another folder.
 ```
 
-### Step 9b: Connect the project knowledge base (required)
+### Step 9b: Build the project's knowledge (required)
 
-Every project has its own project knowledge base: an MCP server named `astra-<slug>-knowledge`, at
-`https://<slug>.knowledge.astraler.com`. The team, designers and other tools read the project's knowledge
-from it. The PM does not create it; the **Tech lead** does (it is a Cloudflare instance). Run this
-step in first-time setup, and in `refresh` when the folder has no `knowledge/` yet.
+The project's knowledge is the folder `prj/<slug>/` in Astraler knowledge (`https://knowledge.astraler.com`,
+one Cloudflare AI Search for the company). Nothing has to be created or connected for it: no Tech lead
+step, no project Worker, no project key. Run this step in first-time setup, and in `refresh` when the
+folder has no `knowledge/` yet.
 
-1. **Is it connected?** Call `list_documents` on the `astra-<slug>-knowledge` server (its tools appear
-   as `mcp__astraler-<slug>-kb__…`).
-   - **Answers:** go to 3.
-   - **The server is not configured:** ask the PM whether the Tech lead has already sent the project knowledge base
-     address and keys. **Yes:** go to 2. **No:** the PM cannot build the project's knowledge yet.
-     Tell them, in their language, to ask the Tech lead, and give a message they can paste:
-
-     > Project <name> (`<slug>`) needs its project knowledge base. Please create `astra-<slug>-knowledge` and send me:
-     > the address, a write token for me, and a read key for the team.
-
-     Then one line on what comes after: when the Tech lead replies, run `/astra-mobile-project-knowledge`
-     and paste the address; it connects and builds from there. No terminal commands here, and no
-     second init. Finish the rest of setup, and list the project knowledge base as **missing,
-     waiting on the Tech lead** in the summary. Do not build `knowledge/` before it exists.
-   - **Configured but the call fails** (sign-in, 401, unreachable): say which, and ask the PM to
-     sign in through `/mcp` or check the address with the Tech lead.
-2. **Connect it.** Follow `/astra-mobile-project-knowledge` `connect` with the address: you add the MCP,
-   the PM stores the write token with the one command it gives, restarts, signs in through `/mcp`
-   and runs `/astra-mobile-project-knowledge`, which carries on from step 3.
-3. **Build the markdown underneath.** Look for the project's documents: the folder with the most
-   `.md` files carrying a `status:` frontmatter (often `docs/` or `docs/<version>/`). Then follow
-   `/astra-mobile-project-knowledge` `init` with that folder and the project knowledge base address, and its first `update`.
+1. **Build the markdown.** Look for the project's documents: the folder with the most `.md` files
+   carrying a `status:` frontmatter (often `docs/` or `docs/<version>/`). Then follow
+   `/astra-mobile-project-knowledge` `init` with that folder, and its first `update`.
    No documents yet: create `knowledge/` anyway with `docs/` as the source; documents the skills write
    later go there (`standards/README.md` § Filing a document, step 6).
-4. **Publish.** Show what the first `update` produced, then `push` once the PM approves.
+2. **Publish.** Show what the first `update` produced, then `push` once the PM approves. `push` packs a
+   batch for the knowledge admin, who uploads it.
 
 Explain it to the PM in plain words, without `knowledge/`, cards or hashes: the project's knowledge lives in
-markdown in the repo, gets checked and summarised, and is published to the project's KB for
-everyone who works on the app.
+markdown in the repo, gets checked and summarised, and the knowledge admin adds it to Astraler knowledge
+for everyone who works on the app.
 
 ### Step 10: Output summary
 
@@ -563,7 +545,7 @@ Do not suggest document skills from this skill. Print the setup status:
 ```
 Setup:
   1. PM knowledge base: connected
-  2. Project knowledge base: <connected, built from <folder> | waiting on the Tech lead: send the message above; when the address comes, run /astra-mobile-project-knowledge>
+  2. Project knowledge: <built from <folder>, N cards | no documents yet: knowledge/ is ready for them>
   3. Start a new session in this folder to load the settings (Step 9 wrote the pointer)
 ```
 

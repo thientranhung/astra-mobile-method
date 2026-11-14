@@ -28,9 +28,8 @@ Stop at the first one missing and make it the step.
    - An error: say which, and stop.
 2. **The app.** No `.claude/astraler-pm.json` in this folder: the step is
    `/astra-mobile-project-init <slug>`. Stop.
-3. **Project knowledge base.** Call `list_documents` on `astra-<slug>-knowledge`. Missing: one line
-   ("the team cannot read your work yet; the Tech lead creates it, see the message from setup") and
-   go on.
+3. **Project knowledge.** No `knowledge/` in this folder: one line ("your work is not in the project's
+   knowledge yet: `/astra-mobile-project-knowledge`") and go on. Nothing has to be created by anyone else.
 
 ## 3. Where the app is
 

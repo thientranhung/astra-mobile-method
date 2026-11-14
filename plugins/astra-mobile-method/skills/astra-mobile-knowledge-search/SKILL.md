@@ -7,8 +7,9 @@ argument-hint: "<question>"
 # Ask the knowledge bases
 
 > Two knowledge bases, read over MCP. **The PM knowledge base** (`astra-mobile-knowledge`): how
-> Astraler does product work. **The project knowledge base** (`astra-<slug>-knowledge`, and the
-> project's own `knowledge/` folder, or `kb/` in an older project): what is true about this app. Name
+> Astraler does product work. **The project knowledge base** (the
+> project's own `knowledge/` folder, or `kb/` in an older project; published as `prj/<slug>/` in Astraler
+> knowledge, `knowledge.astraler.com`): what is true about this app. Name
 > them in full in the answer, in the PM's language ("kho kiến thức PM", "kho kiến thức của dự án <app>").
 
 ## Usage
@@ -34,8 +35,10 @@ event names and ids as they are), then:
 
 - **Project knowledge base.** In the PM's folder, read `knowledge/` first: cards, `decisions.md`,
   `open.md`, `answers.md`, `issues.md`. It is the freshest copy, drafts included; follow
-  `/astra-mobile-project-knowledge` § ask for citing, maturity and stale sections. No folder: call
-  `search_knowledge` on `astra-<slug>-knowledge`. Neither connected: say so in one line.
+  `/astra-mobile-project-knowledge` § ask for citing, maturity and stale sections. No folder: the
+  published copy is `prj/<slug>/` in Astraler knowledge, which the plugin connects at the cut-over
+  (`docs/proposals/mot-kho-kien-thuc.md` in the plugin repo); until then, say in one line that this
+  folder has no project knowledge.
 - **PM knowledge base.** `search_knowledge` on `astra-mobile-knowledge`. Its tools may be named
   `mcp__plugin_astra-mobile-method_astra-mobile-knowledge__…` and may be deferred; look them up before
   deciding it is missing. Read deeper with `get_section <id>` (an `[IMAGE]` result also returns the

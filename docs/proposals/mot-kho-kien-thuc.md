@@ -1,0 +1,115 @@
+# Một kho kiến thức cho cả Astraler: Cloudflare AI Search (thay v3)
+
+Ngày 2026-11-13, bản 3. Thay `kb-api-v3.md` và mục tiêu 3 của `astra-mobile-method.md`. Bản 2 (Worker
+tự dựng, D1 + Vectorize, tool `knowledge_*`) nằm trong lịch sử git. Anh Thiện chọn Cloudflare AI Search
+và đã tạo instance cùng ngày.
+
+## Đã chốt (anh Thiện, 2026-11-13)
+
+- **Một kho kiến thức Astraler** ở `https://knowledge.astraler.com`: Cloudflare AI Search, tài khoản công ty,
+  namespace `astraler`.
+- **Instance `kb-mobile`** là mảng mobile: kiến thức chung (`co/`) và mọi dự án mobile (`prj/<slug>/`).
+  Mảng khác (phòng ban khác) sau này có instance riêng trong cùng namespace.
+- **Chưa phân quyền.** Endpoint đang mở, chưa có Access. Bật Cloudflare Access với Google, chỉ cho
+  `@astraler.com`, để sau khi test xong. Địa chỉ `….search.ai.cloudflare.com` đã tắt ngày 2026-11-13.
+- **Mọi tài liệu bắt buộc có version.** Tài liệu cũ chưa có thì gán 1.0.
+- **Anh Thiện tự kéo tài liệu về và nạp** (Confluence, Jira, PDF, markdown), cùng Claude, trong
+  `knowledge/ai-search/`. Không viết bộ đồng bộ tự động.
+- Có thêm mục lục (`_map.md`) và bảng thuật ngữ của công ty (`co/_glossary.md`), kiểu wiki.
+
+## Cấu trúc
+
+| Thứ | Ở đâu |
+|---|---|
+| Cấu hình đích, 5 trường metadata | `knowledge/ai-search/brief.yaml` |
+| Cây key (đường dẫn trên AI Search) | `knowledge/ai-search/kb-mobile/`, sinh ra bằng script, không sửa tay |
+| Mã ngắn cho thư mục SPARK | `knowledge/ai-search/slugs.yaml` |
+| Quy tắc biên tập, chia file, version | `knowledge/ai-search/rules.md` |
+| Lô tài liệu: manifest, tóm tắt, chỗ mơ hồ | `knowledge/ai-search/batches/<lô>/` |
+| Cách làm (giới hạn, API, quy trình) | skill plugin `/astra-mobile-knowledge-ingest`, script ở `plugins/astra-mobile-method/knowledge-ingest/scripts/` |
+
+5 trường metadata: `version` (text), `is_latest` (boolean), `status` (text), `platform` (text),
+`doc_date` (datetime). Phạm vi, dự án và loại tài liệu nằm trong đường dẫn, không tốn trường.
+
+## Ba lý do của v3, giờ thế nào
+
+1. **Tài liệu dự án lấn chỗ kết quả của playbook:** lọc theo khoảng `folder` (`prj/spark/`, `co/pm/`)
+   chạy trước khi truy xuất. Tool `search` của MCP có sẵn nhận `filters` (đã kiểm `tools/list` ngày
+   2026-11-13), nên client gọi được bộ lọc trực tiếp.
+2. **Sync xoá nhầm:** không còn sync xoá tự động. Mỗi lô chỉ đụng key của mình. Muốn xoá thì hỏi anh
+   Thiện, và chỉ xoá trong nhánh của lô đó.
+3. **Quyền đọc:** chưa làm. App nào cần bảo mật thì để ở instance riêng.
+
+## Dự án: từ thư mục dự án lên kho
+
+```mermaid
+flowchart LR
+  A[PM viết tài liệu trong thư mục dự án<br/>bằng plugin astra-mobile-method] --> B[/astra-mobile-project-knowledge update<br/>card, quyết định, điểm mở/]
+  B --> C[/astra-mobile-project-knowledge push<br/>= knowledge.py export/]
+  C --> D[knowledge-outbox/&lt;slug&gt;-&lt;ngày&gt;/<br/>files/ + manifest.csv]
+  D --> E[anh Thiện chép vào<br/>knowledge/ai-search/sources/ + batches/]
+  E --> F[tóm tắt, chia file, duyệt<br/>skill astra-mobile-knowledge-ingest]
+  F --> G[(kb-mobile: prj/&lt;slug&gt;/)]
+```
+
+Không còn Worker riêng cho từng dự án, không còn bước Tech lead tạo instance, không còn khoá đọc của dự án.
+`export` đặt second brain ở `prj/<slug>/kn/`, tài liệu nguồn ở `prj/<slug>/src/`. Tài liệu chuẩn (PRD,
+bet…) được dời vào cây SPARK khi chuẩn bị lô.
+
+## Worker đứng trước AI Search (anh Thiện chốt 2026-11-13)
+
+Theo tài liệu "AI Search kết hợp Workers RAG": AI Search lo nạp, chunk, embedding, tìm kiếm; một Worker
+(`workers/knowledge-gateway/`, tên `astra-knowledge`) là cửa MCP duy nhất cho client. Public endpoint và MCP có sẵn
+của AI Search **đã tắt** (2026-11-13); Worker gọi AI Search qua binding `ai_search_namespaces` (namespace `astraler`).
+
+- **Giữ đúng tên tool của kho cũ**, nên cut-over plugin chỉ là đổi URL:
+  - `search_knowledge` (thêm `scope`, `include_old_versions`): mỗi tài liệu tối đa 2 kết quả;
+  - `get_section`: một item theo key;
+  - `get_document`: mọi phần của tài liệu, theo thứ tự;
+  - `list_documents`: kèm version, status, ngày.
+- **Client tự viết câu trả lời** (Claude, Codex): Worker không gọi LLM, chỉ tốn phí search.
+- **Đăng nhập:** khoá team (Bearer, hoặc OAuth qua trang `/authorize`), Keychain `astra-knowledge-api-key`.
+  Cloudflare Access sau.
+- **Đang chạy ở** `https://astra-knowledge.minhuyendo.workers.dev/mcp`. `knowledge.astraler.com` chuyển sang Worker khi
+  anh duyệt.
+- **Reranking** (`bge-reranker-base`) đã thử và làm kém đi, nên để tắt.
+
+### Eval 2026-11-13 (`knowledge-ingest/scripts/eval41.py` của plugin, 41 câu của kho cũ)
+
+| Mức | Kho cũ (D1 + bge-m3) | AI Search lần đầu | Sau khi sửa cách soạn |
+|---|---|---|---|
+| Đúng tài liệu ở vị trí 1 | 90% | 79% | 84% (tiếng Anh 90%, tiếng Việt 76%) |
+| Đúng tài liệu trong top 5 | 100% | 97% | 100% |
+| Đúng mục ở vị trí 1 | 78% | 53% | 76% |
+| Đúng mục trong top 5 | 95% | 68% | 92% |
+
+**Sửa cách soạn gồm:**
+- tóm tắt chỉ ở phần 1;
+- tiêu đề phần ghi đủ mọi mục và mục con;
+- xlsx tách theo sheet;
+- Worker bỏ `_map.md` khỏi kết quả và giới hạn 2 kết quả mỗi tài liệu.
+
+**Đã thử nhưng không giúp:**
+- reranking: kém đi;
+- `bge-m3` chunk 512: đúng tài liệu ở vị trí 1 chỉ 68%, instance thử đã xoá;
+- chế độ từ khoá `or`: không đổi.
+
+**Còn trượt:** câu ICE (Bet Quality Bar đứng trên Bets and Roadmapping) và vài câu tiếng Việt ngắn. Bộ 6 câu thật:
+5/6 đúng tài liệu ở vị trí 1, 3/6 đúng mục ở vị trí 1, 5/6 trong top 2.
+
+## Chuyển đổi (cut-over), chưa làm
+
+Hiện plugin vẫn đọc kho cũ `pm.kb.astraler.com`. Chỉ chuyển khi anh Thiện thử MCP và thấy đủ dùng; eval41 hiện gần bằng kho cũ. Khi chuyển:
+- `.mcp.json` của hai plugin: đổi sang URL của Worker. Tên tool giữ nguyên, nên 35 file skill không phải sửa.
+- Plugin team `astra-mobile-ask`: đọc `prj/<slug>/` bằng tham số `scope`.
+- `knowledge/worker/` và `workers/project-knowledge/`: đóng băng, chưa xoá.
+
+## Thứ tự làm
+
+1. ~~Ghi 5 trường metadata, đẩy lô `upstream-76c074e` (144 file) và `_map.md`.~~ Xong 2026-11-13.
+2. ~~Dựng Worker `astra-knowledge` trên workers.dev, chạy eval.~~ Xong 2026-11-13: 6 câu mới 5/6, eval41 như bảng trên.
+3. Sửa ba nhóm câu trượt (xlsx theo sheet, câu ICE, câu ngắn), chạy lại eval41.
+4. Chạy thử trọn luồng dự án với Lumo (dự án giả): `push` → lô → đẩy lên `prj/lumo/`.
+5. Cut-over plugin (mục trên).
+6. Spark: chỉ đọc `kb/` và space SPARK, xuất lô, nạp vào `prj/spark/`.
+7. Bật Access.

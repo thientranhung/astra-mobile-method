@@ -11,7 +11,7 @@
       "name": "astra-mobile-method",
       "source": "./plugins/astra-mobile-method",
       "description": "Mobile PM workflow for Claude Code: discovery, triage, strategy (PSM), business case, personas, bets, PRD, plus sprint, A/B test, ASO, reviews, release notes, retention, activation, metrics. Documents follow the team standards in standards/registry.yaml and are filed into the app's Confluence space.",
-      "version": "3.0.0-alpha.1",
+      "version": "3.0.0-alpha.3",
       "category": "product-management",
       "keywords": [
         "mobile",

@@ -10,10 +10,12 @@ It is **not** a typical application. Who works where is split by folder, not by 
 
 | Folder | What | Who |
 |---|---|---|
-| `plugins/astra-mobile-method/` | the PM plugin: 42 skills, 1 command, the knowledge-keeper agent, hook, standards, lenses, the bundled `astraler-pm-server` | plugin maintainer; PMs install it |
+| `plugins/astra-mobile-method/` | the PM plugin: 43 skills, 1 command, the knowledge-keeper agent, hook, standards, lenses, the bundled `astraler-pm-server` | plugin maintainer; PMs install it |
 | `plugins/astra-mobile-team/` | the team plugin: read-only `/astra-mobile-ask` for developers, designers, backend, QA | plugin maintainer |
 | `knowledge/` | the PM knowledge base: content (`content/upstream`, `content/standards`, `content/astraler`), sync, eval, images, its Worker. Open a session **in this folder** to get `/knowledge-update` | PM knowledge base admin |
-| `workers/project-knowledge/` | the project knowledge base Worker; one Cloudflare instance per app | Tech lead |
+| `knowledge/ai-search/` | Astraler knowledge on Cloudflare AI Search (`knowledge.astraler.com`, instance `kb-mobile`): batches, manifests, the generated key tree. Skill `/astra-mobile-knowledge-ingest` (plugin), scripts in `plugins/astra-mobile-method/knowledge-ingest/scripts/` | knowledge admin |
+| `workers/knowledge-gateway/` | `astra-knowledge`: the MCP Worker in front of AI Search (binding, same tool names as the old PM KB). On workers.dev until `knowledge.astraler.com` moves to it | knowledge admin |
+| `workers/project-knowledge/` | the old per-project Worker; frozen since 2026-11-13 (only Lumo staging uses it), kept until the cut-over | |
 | `docs/` | research, proposals, design notes | |
 
 Imported with history (`git subtree add`) from `astraler-pm-knowledge-base` and `astraler-mobile-team`;
@@ -25,14 +27,18 @@ the cut-over.
   of `pm-assistant-mcp` 1.38.2 (Hùng Hoàng) without its Chroma/Docling knowledge base. The server name
   `astraler-pm`, package `pm_assistant`, data folder `~/.claude-astraler-pm/`, pointer
   `.claude/astraler-pm.json` and `ASTRALER_PM_*` variables keep their names (technical, not typed by PMs).
-- **The two knowledge bases.** The PM knowledge base (MCP `astra-mobile-knowledge`, declared in both
-  plugins' `.mcp.json`; Worker still `astraler-pm-kb` at `pm.kb.astraler.com` until its cut-over) holds
-  how Astraler works. Each app has a project knowledge base (MCP `astra-<app>-knowledge`, Worker from
-  `workers/project-knowledge/`) built from that project's `knowledge/` folder by
+- **One Astraler knowledge (2026-11-13, `docs/proposals/mot-kho-kien-thuc.md`).** Cloudflare AI Search,
+  namespace `astraler`, instance `kb-mobile`, `https://knowledge.astraler.com`: company knowledge under `co/`,
+  each app under `prj/<slug>/`. Every document carries a version. The knowledge admin prepares and uploads
+  batches from `knowledge/ai-search/`; nothing uploads by itself. **Until the cut-over** the plugins still
+  read the old PM knowledge base (MCP `astra-mobile-knowledge`, Worker `astraler-pm-kb` at
+  `pm.kb.astraler.com`), so its tools and `scripts/knowledge-tools.json` stay as they are.
+- **A project's knowledge** is built in that project's `knowledge/` folder by
   `/astra-mobile-project-knowledge` and the `astra-mobile-knowledge-keeper` agent, with
   `plugins/astra-mobile-method/project-knowledge/scripts/knowledge.py` as the one place section hashes
-  are computed. A project set up before 2026-11-13 has `kb/` and `kb.yaml`: the script and the hook read
-  both. Never touch Spark's `kb/` (production). Contract: `docs/proposals/kb-api-v3.md`.
+  are computed. `push` runs `knowledge.py export`, a batch for the knowledge admin; no project has its own
+  Worker any more. A project set up before 2026-11-13 has `kb/` and `kb.yaml`: the script and the hook read
+  both. Never touch Spark's `kb/` (production).
 - `scripts/knowledge-tools.json` is the PM knowledge base tool contract the validator checks names against
   (`node knowledge/scripts/export-tools.mjs > scripts/knowledge-tools.json`).
 
@@ -42,6 +48,7 @@ python3 scripts/validate-skills.py --quiet
 uv run --with pytest --with pyyaml pytest -q plugins/astra-mobile-method/project-knowledge/tests
 (cd plugins/astra-mobile-method/astraler-pm-server && uv run --with pytest pytest -q)
 (cd workers/project-knowledge/worker && npx vitest run)
+(cd workers/knowledge-gateway && npx vitest run && npx tsc)
 (cd knowledge/worker && npx vitest run)
 ```
 
@@ -180,10 +187,10 @@ session, with no re-run of `/astra-mobile-project-init`.
 - **Review lenses are named by role, never by person** (`astra-mobile-ceo`, `-cpo`, `-da`). Skills cite
   sources by role and document title, not by name. A new lens is a skill plus an entry in
   `plugins/astra-mobile-method/lenses/registry.yaml`; `/astra-mobile-review-board` reads that list.
-- `/astra-mobile-project-knowledge push` sends only to the project's own KB Worker (`publish.url`, contract:
-  `docs/proposals/kb-api-v3.md`), with that project's write token from the Keychain, and only after
-  the PM approves. Never send project content to `pm.kb.astraler.com`: that is the PM KB, and its
-  next sync would delete it.
+- `/astra-mobile-project-knowledge push` only writes a batch folder (`knowledge-outbox/`) in the project, after
+  the PM approves; uploading is the knowledge admin's step. Never send project content to `pm.kb.astraler.com`:
+  that is the old PM KB, and its next sync would delete it. On AI Search a batch touches only its own keys
+  (`prj/<slug>/…`); deleting needs the admin's yes.
 - The validator also scans `agents/` and `project-knowledge/template/README.md`.
   An unknown `/astra-mobile-…` reference is an error; other unknown `/slash` names are warnings,
   since they may come from a co-installed plugin. `--quiet` hides warnings.

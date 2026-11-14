@@ -1,7 +1,7 @@
 ---
 name: astra-mobile-project-knowledge
-description: Build and keep the project's second brain, its own knowledge base (the `knowledge/` folder in the project repo) from the master template. `init` creates knowledge/ for a project, `update` has the KB keeper agent read the sources and draft cards with section-level citations, `status` lists what changed in the sources and what is not read yet, `ask` answers from the project knowledge base first and the PM knowledge base second, `push` publishes the approved changes to the project's KB Worker for the team, designers and other MCP clients. Use when a PM starts a project KB, after editing PRDs or other project documents, or before telling the team the KB is ready.
-argument-hint: "[connect <address>] | init [--source <folder>] | update | status | ask <question> | push | questions"
+description: Build and keep the project's second brain, its own knowledge base (the `knowledge/` folder in the project repo) from the master template. `init` creates knowledge/ for a project, `update` has the KB keeper agent read the sources and draft cards with section-level citations, `status` lists what changed in the sources and what is not read yet, `ask` answers from the project knowledge base first and the PM knowledge base second, `push` packs the approved changes into a batch for Astraler knowledge (knowledge.astraler.com), which the knowledge admin uploads for the team, designers and other MCP clients. Use when a PM starts a project KB, after editing PRDs or other project documents, or before telling the team the KB is ready.
+argument-hint: "init [--source <folder>] | update | status | ask <question> | push"
 ---
 
 
@@ -12,29 +12,30 @@ argument-hint: "[connect <address>] | init [--source <folder>] | update | status
 > ids out of the PM's view unless they ask, or a decision needs one (an open point's id, a file to
 > review in the diff).
 
-> **Source.** The design (the PM knowledge base for how to work, one project knowledge base per app, read over MCP by the team), the master
-> template and the maturity codes are **(toolkit)**, approved by the KB admin on 2026-11-12. The
-> design notes are in the plugin repo under `docs/proposals/`.
+> **Source.** The master template and the maturity codes are **(toolkit)**, approved by the KB admin on
+> 2026-11-12. Since 2026-11-13 there is one Astraler knowledge (Cloudflare AI Search, instance
+> `kb-mobile`, `https://knowledge.astraler.com`); each project is the folder `prj/<slug>/` in it, and
+> no project has its own Worker any more. Design: `docs/proposals/mot-kho-kien-thuc.md` in the plugin repo.
 >
 > If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 The project KB has two halves. The **authoring half** is `knowledge/` in the project's git repo: cards,
 decisions, open points, answers, questions, issues. The keeper agent drafts, the PM approves.
-The **published half** is the project's own KB Worker (`https://<slug>.knowledge.astraler.com`, separate
-from the company PM KB), built from `knowledge/`. Developers, designers and backend read the published half.
+The **published half** is `prj/<slug>/` in Astraler knowledge, built from `knowledge/`. The PM does not
+upload it: `push` packs a batch, and the knowledge admin (anh Thiện) prepares and uploads it from the
+`astra-mobile-method` repo (`knowledge/ai-search/`, skill `/astra-mobile-knowledge-ingest`). Developers, designers
+and backend read the published half.
 
 ## Usage
 
 ```
-/astra-mobile-project-knowledge                            # no argument: do the next step (connect, build, or status)
-/astra-mobile-project-knowledge connect <address>          # connect the project knowledge base the Tech lead created
+/astra-mobile-project-knowledge                            # no argument: do the next step (build, or status)
 /astra-mobile-project-knowledge init                       # create knowledge/ in this project from the master template
 /astra-mobile-project-knowledge init --source docs/v3      # same, naming the source folder
 /astra-mobile-project-knowledge update                     # keeper reads new and changed sources, drafts cards
 /astra-mobile-project-knowledge status                     # what changed, what is not read, ledger errors
 /astra-mobile-project-knowledge ask <question>             # answer from knowledge/, then the PM knowledge base
-/astra-mobile-project-knowledge push                       # publish the changed parts for the team, after the PM approves
-/astra-mobile-project-knowledge questions                  # bring the team's unanswered questions into knowledge/questions.md
+/astra-mobile-project-knowledge push                       # pack a batch for Astraler knowledge, after the PM approves
 ```
 
 ## Paths
@@ -54,34 +55,15 @@ Resolve the script path once and reuse it. Every hash in `knowledge/` comes from
 The PM should not have to know the subcommands. With no argument, find where the project is and do
 the next thing, saying in one line what that is:
 
-1. `astra-<slug>-knowledge` is not configured → **connect** (ask for the address the Tech lead sent;
-   none yet → give the message for the Tech lead from `/astra-mobile-project-init` Step 9b, stop).
-2. Configured but the call fails → say which (sign-in, 401, unreachable) and how to fix it.
-3. Connected, no `knowledge/` → **init**, then the first **update**, then offer **push**.
-4. `knowledge/` exists → **status**, and offer **update** or **push** if it shows work to do.
+1. No `knowledge/` → **init**, then the first **update**, then offer **push**.
+2. `knowledge/` exists → **status**, and offer **update** or **push** if it shows work to do.
 
-### connect
-
-Input: the address the Tech lead sent (`https://<slug>.knowledge.astraler.com` or a `workers.dev` address).
-Keys never go through the chat; if the PM pastes one, tell them to rotate it with the Tech lead.
-
-1. Add the MCP yourself (the address is not a secret), from the project root:
-   `claude mcp add --scope local --transport http astra-<slug>-knowledge <address>/mcp`
-2. The write token is the PM's to store. Give them one command for a terminal, which prompts for it:
-   `security add-generic-password -s astra-<slug>-knowledge-token -a "$USER" -w`
-3. Tell them the rest in two lines: restart Claude Code, then `/mcp` → `astra-<slug>-knowledge` →
-   Authenticate with the read key; then run `/astra-mobile-project-knowledge` again and it builds the
-   project's knowledge from there. It is the same command, not a second setup.
+Nothing has to be created or connected first: no Tech lead step, no project Worker, no project key.
 
 ### init
 
 `/astra-mobile-project-init` runs this at the end of setup. Run it directly for an app set up
-before, or after connecting the project knowledge base and restarting.
-
-0. **The project knowledge base first.** Call `list_documents` on `astra-<slug>-knowledge`. Not configured: do
-   **connect**. Not reachable: say why and stop (the Tech lead creates it, `/astra-mobile-project-init` Step 9b). The markdown
-   is built only for a project that has somewhere to publish. Use the server's address as
-   `publish.url` in `knowledge/knowledge.yaml`.
+before.
 
 1. Work in the project root, the folder Claude Code runs from. Read the active app from
    `.claude/astraler-pm.json` and call `get_project_context` for it. Use its slug as the project
@@ -92,7 +74,7 @@ before, or after connecting the project knowledge base and restarting.
    the PM's call, made file by file.
 3. Find the source folder: the `--source` argument, otherwise ask the PM, suggesting the folder
    with the most `.md` files that carry a `status:` frontmatter. Then run
-   `knowledge.py init . --project <slug> --source <folder> --lang <vi|en> --publish-url <project knowledge base address>`.
+   `knowledge.py init . --project <slug> --source <folder> --lang <vi|en>`.
 4. `knowledge.py init` prints suggested `exclude` and `translations` entries: folders with no document
    that carries a status (images, diagrams), archived files grouped by prefix, and language
    folders such as `en/`. Show them to the PM by name and, once the PM agrees, write them into
@@ -139,19 +121,22 @@ of `open` rows in `questions.md` and of open points past their due date in `open
 2. Run `knowledge.py plan` and show what goes out: cards with maturity, the three ledgers, the
    canonical source documents, and open issues as warnings. Name the sources no card cites yet:
    they go out marked as not read. Suggest `update` first if the PM wants them checked.
-3. Run `knowledge.py push` (no `--yes`). It compares with the project's KB Worker and
-   lists what would be sent, deleted, and which team questions would be closed. It needs
-   `publish.url` in `knowledge/knowledge.yaml` and the project token from the KB admin, stored in the Keychain
-   as `astra-<slug>-knowledge-token`. Missing either: say which, and that the KB admin provides it.
-4. **Ask the PM to approve.** Publishing is outward-facing: the whole team reads it. Only after a
-   clear yes, run `knowledge.py push --yes` and report what was sent.
+3. **Ask the PM to approve.** What goes out is read by the whole team. Only after a clear yes, run
+   `knowledge.py export`. It writes `knowledge-outbox/<slug>-<date>/` in the project root with `files/` and `manifest.csv`
+   (keys under `prj/<slug>/`, version, status, date). Do not commit `knowledge-outbox/`.
+4. **Every document needs a version** (Astraler knowledge refuses one without). `export` lists the
+   sources with no `version:` in their frontmatter: ask the PM for each, add it to the source's
+   frontmatter, and export again. Cards and ledgers take `kb_version` from `knowledge.yaml`; bump it
+   (and add a `CHANGELOG.md` entry) when something changed since the last push.
+5. Tell the PM, in one line each: the folder to hand to the knowledge admin, and that the admin prepares
+   and uploads it from the `astra-mobile-method` repo (`knowledge/ai-search/`), after which the team
+   finds it on `knowledge.astraler.com` under `prj/<slug>/`. If the PM is the admin and that repo is on
+   this machine, offer to copy the folder to `knowledge/ai-search/sources/<batch>/` and the manifest to
+   `knowledge/ai-search/batches/<batch>/manifest.csv` there; the rest is done in a session opened in
+   that repo's `knowledge/` folder.
 
-### questions
-
-Run `knowledge.py pull-questions`. It appends the team's open questions (asked through `ask_pm`) to
-`knowledge/questions.md`, once each, with channel `MCP #<id>`. Show them to the PM. When the PM answers
-one, add the answer to `answers.md` and set the question to `answered → A-…`; the next `push`
-closes it on the Worker, and the asker can find the answer by asking again.
+A project that still has its own Worker (a `url:` under `publish:` in `knowledge.yaml`, such as Lumo
+staging) can still use `knowledge.py push` and `pull-questions`. New projects never get one.
 
 ## Rules
 
