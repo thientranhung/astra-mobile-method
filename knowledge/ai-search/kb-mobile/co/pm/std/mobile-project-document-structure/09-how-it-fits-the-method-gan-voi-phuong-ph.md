@@ -1,6 +1,6 @@
 # Mobile project document structure (the SPARK space) — How it fits the method (Gắn với phương pháp)
 
-> **Chuẩn · Công ty · v1.2 · review · 2026-11-13 · phần 9/14**
+> **Chuẩn · Công ty · v1.3 · review · 2026-11-14 · phần 9/16**
 > Nguồn: Confluence SPARK (cây thư mục, đọc 2026-11-13) + standards/registry.yaml · Owner: anh Thiện
 
 ## How it fits the method (Gắn với phương pháp)

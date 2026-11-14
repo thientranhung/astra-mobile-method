@@ -1,6 +1,6 @@
-# Mobile project document structure (the SPARK space) — How the structure reads (toolkit's reading) › A feature's path through the folders (toolkit's reading); Gaps on 2026-11-13
+# Mobile project document structure (the SPARK space) — How the structure reads (toolkit's reading) › A feature's path through the folders (toolkit's reading); Gaps on 2026-11-14
 
-> **Chuẩn · Công ty · v1.2 · review · 2026-11-13 · phần 13/14**
+> **Chuẩn · Công ty · v1.3 · review · 2026-11-14 · phần 15/16**
 > Nguồn: Confluence SPARK (cây thư mục, đọc 2026-11-13) + standards/registry.yaml · Owner: anh Thiện
 
 ### A feature's path through the folders (toolkit's reading)
@@ -13,11 +13,11 @@
 5. Its effect shows up in **4.5 Analytics Reports** and the **1.3 Weekly Check-ins**. The end-of-quarter bet review
    (Hit / Partial / Miss) closes the loop back to **1.2 Bets**.
 
-## Gaps on 2026-11-13
+## Gaps on 2026-11-14
 
 - **No team template** for roadmap, weekly check-in, plans and reports, release, UA, monetization, ASO, store vitals,
   research and analytics reports. Only PRD, bet and experiment have CPO documents.
 - **No plugin skill and no document type** for 2.2 Dev Specs, 2.4 QA & Testing, 2.5 App Submission Checklist,
   3.3 Notification and 4.4 Marketing Reports.
-- **The plugin files an experiment by platform only** (4.1 or 4.2). The area subfolder (Onboarding, Paywall, …)
-  is not in `standards/registry.yaml` yet.
+- **Experiment area folders** (Onboarding, Paywall, Feature, Product Page, Ads) are in `standards/registry.yaml`
+  since 2026-11-14 (`areas` under the experiment entry), so the plugin files an experiment by platform, then area.

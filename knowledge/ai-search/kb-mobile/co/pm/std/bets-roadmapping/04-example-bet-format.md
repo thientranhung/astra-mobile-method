@@ -1,4 +1,4 @@
-# Bets and Roadmapping v2 — Example bet format; Why a rolling window, and why 1.5 months; Header (SMART and outcome-oriented); Narrative (1-2 paragraphs); Owner
+# Bets and Roadmapping v2 — Example bet format; Why a rolling window, and why 1.5 months; Header (SMART and outcome-oriented); Narrative (1-2 paragraphs); Owner; ICE Score
 
 > **Chuẩn CPO · Công ty · v2 · final · 2026-09-17 · phần 4/8**
 > Nguồn: CPO, Bets and Roadmapping v2 (Confluence PM), qua pm-assistant-mcp@76c074e (snapshot) · Owner: anh Thiện

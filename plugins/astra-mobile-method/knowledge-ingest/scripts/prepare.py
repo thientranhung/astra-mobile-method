@@ -176,6 +176,7 @@ def main(batch: str, tree: str = "kb-mobile") -> None:
             parts.append({"key": key, "tokens": "", **meta}); continue
         else:
             text = src.read_text(encoding="utf-8")
+        text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)   # frontmatter: version… đã nằm trong khối đầu file
         text = re.sub(r"\A\s*# [^\n]*\n", "", text)     # H1 được thay bằng khối đầu file
         hsize = ntok(header(r, "x" * 240, 1, 9))   # phần 1 mang tóm tắt: khối đầu dài nhất
         body_budget = BUDGET - hsize
@@ -193,6 +194,12 @@ def main(batch: str, tree: str = "kb-mobile") -> None:
         for i, (titles, body) in enumerate(gs, 1):
             names = [t for t in dict.fromkeys(titles) if t]
             subs = [h for h in re.findall(r"(?m)^#{2,4} (.+)$", body) if h not in names and not any(h in n for n in names)]
+            # tu_khoa (manifest, tuỳ chọn, cách nhau bằng ;): thuật ngữ nằm trong một mục nhưng không có trong
+            # heading nào, ví dụ "ICE Score" là một dòng in đậm của Bets and Roadmapping. Phần nào chứa thì tên phần
+            # mang nó; chữ của tài liệu không đổi (2026-11-14).
+            terms = [t.strip() for t in (r.get("tu_khoa") or "").split(";") if t.strip()]
+            subs += [t for t in terms if re.search(rf"\b{re.escape(t)}\b", body)       # nguyên cụm, đúng hoa thường:
+                     and not any(t.lower() in x.lower() for x in names + subs)]       # "ICE scoring" không tính
             label = "; ".join(names + subs)   # đủ mọi mục và mục con: tên mục là thứ tìm kiếm cần thấy
             if len(label) > 240:
                 label = label[:237] + "…"

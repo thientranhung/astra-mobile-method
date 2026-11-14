@@ -109,6 +109,9 @@ và "Bet Quality Bar" (file `standards/<type>/*.md`) không khớp. Sửa xong t
   "ICE Score"), nhưng tiêu đề phần không có chữ ICE nên phần 4 không vào top 8. Bet Quality Bar, check chặn số 7,
   chép lại đúng công thức đó.
 - st-01: hai phần của Experiments Template tên là "Mở đầu", nên không khớp mục "Hypothesis".
+- **Bản sửa đã soạn, chưa nạp (chờ anh duyệt):** Mobile project document structure v1.3 tách *Lưu ở đâu* theo
+  thư mục cấp 1, nên phần 4. Data & Insights đứng riêng; Bets and Roadmapping phần 4 mang "ICE Score" trong tiêu đề
+  (cột `tu_khoa` của manifest). prepare.py cũng thôi để frontmatter và H1 dính vào phần 1.
 
 ## Chuyển đổi (cut-over), chưa làm
 

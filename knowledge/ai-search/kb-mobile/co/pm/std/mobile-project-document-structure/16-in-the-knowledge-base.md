@@ -1,6 +1,6 @@
 # Mobile project document structure (the SPARK space) — In the knowledge base
 
-> **Chuẩn · Công ty · v1.2 · review · 2026-11-13 · phần 14/14**
+> **Chuẩn · Công ty · v1.3 · review · 2026-11-14 · phần 16/16**
 > Nguồn: Confluence SPARK (cây thư mục, đọc 2026-11-13) + standards/registry.yaml · Owner: anh Thiện
 
 ## In the knowledge base

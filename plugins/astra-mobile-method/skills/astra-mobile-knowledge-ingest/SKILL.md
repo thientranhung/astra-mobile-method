@@ -37,6 +37,9 @@ Keychain `astra-knowledge-api-key`) and never printed or pasted into chat.
      `?` in `hoi_lai` and ask.
    - **`tom_tat`:** 2–3 sentences in Vietnamese, from the document only, with no numbers it does not contain. A
      Vietnamese summary on an English document is what lets Vietnamese questions find it.
+   - **`tu_khoa`** (optional, `;`-separated): a term the answer hangs on that sits in a list item or bold label, not
+     in any heading, e.g. `ICE Score` in Bets and Roadmapping. `prepare.py` adds it to the title of the part that
+     contains it (whole phrase, same case). The text is not changed. Use it only for a measured miss in eval.
    - **Contradictions or missing references inside a document** go to `batches/<batch>/mo-ho.md`. Never fix the
      content. `hoi_lai` is only for things that block the upload.
    - Reading many documents to write summaries: spread them over a few subagents, read-only, each returning JSON.

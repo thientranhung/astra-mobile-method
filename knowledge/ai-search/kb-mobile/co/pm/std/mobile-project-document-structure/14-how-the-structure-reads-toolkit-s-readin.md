@@ -1,6 +1,6 @@
 # Mobile project document structure (the SPARK space) — How the structure reads (toolkit's reading)
 
-> **Chuẩn · Công ty · v1.2 · review · 2026-11-13 · phần 12/14**
+> **Chuẩn · Công ty · v1.3 · review · 2026-11-14 · phần 14/16**
 > Nguồn: Confluence SPARK (cây thư mục, đọc 2026-11-13) + standards/registry.yaml · Owner: anh Thiện
 
 ## How the structure reads (toolkit's reading)

@@ -1,6 +1,6 @@
 # Mobile project document structure (the SPARK space) — Playbooks to read for each folder (Đọc playbook nào trước khi viết)
 
-> **Chuẩn · Công ty · v1.2 · review · 2026-11-13 · phần 8/14**
+> **Chuẩn · Công ty · v1.3 · review · 2026-11-14 · phần 8/16**
 > Nguồn: Confluence SPARK (cây thư mục, đọc 2026-11-13) + standards/registry.yaml · Owner: anh Thiện
 
 | Folder | Read first (knowledge base path) |
