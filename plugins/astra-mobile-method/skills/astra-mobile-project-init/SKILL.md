@@ -69,7 +69,7 @@ may be named `mcp__plugin_astraler-knowledge_astraler-knowledge__…` and may be
 - **Nothing at all:** the astraler-knowledge plugin is not installed. Stop and tell the PM to install it for
   this project (`/plugin install astraler-knowledge@astraler-knowledge --scope project`), then restart.
 - **Only an authenticate tool:** stop here. Tell the PM, in their language, to run `/astraler-knowledge-init`,
-  which walks through signing in once (`/mcp` → `astraler-knowledge` → Authenticate, team key). No key: give them a
+  which checks the sign-in and says how; the PM authenticates once themselves (`/mcp` → `astraler-knowledge` → Authenticate, team key). No key: give them a
   message for the PM lead ("I need the team key for Astraler knowledge, astraler-knowledge").
   When they say it is done, check again. Still missing: the sign-in loads at the next start; tell them
   to restart Claude Code and run `/astra-mobile-project-init <slug>` again (it starts from Step 0).

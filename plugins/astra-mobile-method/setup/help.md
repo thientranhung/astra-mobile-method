@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 1. **PM knowledge base.** Without it the skills do not know how Astraler works. It comes with the
-   astraler-knowledge plugin, installed next to this one; the PM signs in once with `/astraler-knowledge-init`
+   astraler-knowledge plugin, installed next to this one; `/astraler-knowledge-init` checks the sign-in and says how; the PM authenticates once
    (`/mcp` → `astraler-knowledge` → Authenticate, team key). Missing: that is the next step (install the plugin, or
    sign in), and nothing else is suggested until it is done.
 2. **The app.** No `.claude/astraler-pm.json` in this folder: the next step is

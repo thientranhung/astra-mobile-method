@@ -24,7 +24,7 @@ Stop at the first one missing and make it the step.
    (ToolSearch "astraler-knowledge") before deciding they are missing.
    - Answers: go on.
    - Nothing at all: the step is installing the astraler-knowledge plugin for this project. Stop.
-   - Only an authenticate tool: the step is `/astraler-knowledge-init`, which signs in (`/mcp` →
+   - Only an authenticate tool: the step is `/astraler-knowledge-init`, which checks the sign-in and says how (the PM clicks `/mcp` →
      `astraler-knowledge` → Authenticate, team key from the PM lead). Stop.
    - An error: say which, and stop.
 2. **The app.** No `.claude/astraler-pm.json` in this folder: the step is
