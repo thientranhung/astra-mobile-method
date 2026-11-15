@@ -482,7 +482,9 @@ def main(quiet: bool = False) -> int:
         "pm.kb.astraler.com": "knowledge.astraler.com",
     }
     # 3.0.0: the setup command got a name PMs can guess.
-    retired |= {"astra-mobile-project-init": "/astra-mobile-setup"}
+    retired |= {"astra-mobile-project-init": "/astra-mobile-setup",
+                "marketplace update astra-mobile": "marketplace update astraler-plugins",
+                "astra-mobile-method@astra-mobile": "astra-mobile-method@astraler-plugins"}
     for f in sorted((ROOT / "plugins").rglob("*")):
         if not f.is_file() or f.suffix not in (".md", ".py", ".json", ".yaml") or "node_modules" in f.parts:
             continue

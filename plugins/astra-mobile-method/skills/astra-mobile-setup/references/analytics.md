@@ -4,7 +4,7 @@
 
 ## Analytics in the Step 3 wizard
 
-**Analytics** — for a pre-launch stage, ask once as optional and move on: there is nothing to
+**Analytics** — for a pre-launch stage, don't ask (see [ANALYTICS-SETUP.md](../../../ANALYTICS-SETUP.md)); record what the PM offers. There is nothing to
 measure yet, and `fill` adds it when the project exists. For `launch` and `growth`: technically
 optional, but **the analytics skills degrade without it**. Skipping here is the single most common reason a later skill asks the PM for something the manifest was supposed to hold. Say so when the PM tries to skip, and offer `fill` mode for later rather than treating it as settled.
 

@@ -112,8 +112,10 @@ The manifest is the single source of truth for this app — no separate `team-co
 **Stage** — ask this right after the app's identity, because it decides what the rest of the wizard
 expects. Offer the list from `setup/stages.json` with one line each:
 `discovery` (stages 1-2) · `strategy` (3-5) · `definition` (6-7, PRD) · `design` · `build` · `launch` · `growth` (live app).
-- **Before `launch`**, missing Figma, analytics or a tracker is normal. Ask for them as optional,
-  accept "not yet" without a warning, and don't tell the PM that skills degrade.
+- **Before `launch`**, missing Figma, analytics or a tracker is normal. Figma is asked once as
+  optional (below). Analytics is not asked at all, per [ANALYTICS-SETUP.md](../../ANALYTICS-SETUP.md);
+  record it only if the PM offers it. Accept "not yet" without a warning, and don't tell the PM that
+  skills degrade.
 - **Waiting on** (optional): anything the project is blocked on outside the team, such as "Figma
   from the designer". Record `what`, `who`, `since` (today if unsure) and `expected` if the PM
   knows it. The session hook shows it every session and flags it once it is overdue.
@@ -121,7 +123,7 @@ expects. Offer the list from `setup/stages.json` with one line each:
 **Figma, analytics and the App Store key** each have their own reference file, read only on their branch:
 
 - **Figma** — ask once whether the team has Figma files yet. If yes, read [references/figma.md](references/figma.md) for the two layouts (Mode A, Mode B) and the URLs to collect. If not, skip: the manifest saves without flows and `refresh` adds them later. Before `launch`, "not yet" is the expected answer.
-- **Analytics** — for a pre-launch stage, ask once as optional and move on: there is nothing to measure yet, and `fill` adds it when the project exists. At `launch` and `growth`, or whenever the PM offers an Amplitude id, read [references/analytics.md](references/analytics.md): which ids to collect, revenue instrumentation, tracking migration, the currency test and the static fallback figures.
+- **Analytics** — for a pre-launch stage, don't ask: there is nothing to measure yet, and `fill` adds it when the project exists. At `launch` and `growth`, or when no stage is set, or whenever the PM offers an Amplitude id, read [references/analytics.md](references/analytics.md): which ids to collect, revenue instrumentation, tracking migration, the currency test and the static fallback figures.
 - **App Store Connect key** (iOS apps) — read [references/app-store-connect.md](references/app-store-connect.md) in every mode, including `refresh` and `fill`, because the key is per machine, not per app.
 
 **Team & delivery**
@@ -161,6 +163,8 @@ Group questions into the 5 sections above so the PM can answer in batches rather
 **Fill mode only.** Read [references/refresh-fill.md](references/refresh-fill.md) and follow its Step 3f (list the gaps, discover before asking, ask for the rest, save through Step 7). For the revenue, currency and Key Event gaps it uses [references/analytics.md](references/analytics.md).
 
 ### Steps 4-6: Figma discovery and the Key Event
+
+**Refresh mode: first read [references/refresh-fill.md](references/refresh-fill.md) § Refresh semantics**, before any discovery or saving. It says what a refresh keeps (missing or stale flows, `stage`, `waiting_on`, PM notes); `save_project_context` with `overwrite=True` loses whatever you did not carry over.
 
 **Create and refresh mode only** — fill mode reached Step 7 already and must not enter here. Steps 4 to 5b (parse the Figma URLs, discover flows, cache screen details) are in [references/figma.md](references/figma.md); skip them when no Figma URL was given. Step 6 (identify the Key Event and verify the event exists) is in [references/analytics.md](references/analytics.md); skip it when there is no analytics project yet.
 

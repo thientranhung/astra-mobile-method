@@ -5,7 +5,7 @@ Skills that query live data call `get_project_context` first. When it renders
 links here.
 
 **Before `launch`, this is expected.** If the session hook says the app is pre-launch (discovery,
-strategy, define, design, build), do not ask for an analytics id and do not call it a gap. Say in
+strategy, definition, design, build), do not ask for an analytics id and do not call it a gap. Say in
 one line that there is no live data yet, and work with what exists: the PRD's success metrics, the
 taxonomy, research, benchmarks in Astraler knowledge.
 

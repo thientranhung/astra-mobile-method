@@ -1,6 +1,6 @@
 # Setup: fill and refresh
 
-> Part of `/astra-mobile-setup`. Read it in `fill` mode (Step 3f, then Step 8f) and in `refresh` mode (Step 8). Create mode never needs it.
+> Part of `/astra-mobile-setup`. Read it in `fill` mode (Step 3f, then Step 8f) and in `refresh` mode (§ Refresh semantics before discovery, then Step 8 after saving). Create mode never needs it.
 
 ### Step 3f: Fill mode — enumerate the gaps, then ask only for those
 

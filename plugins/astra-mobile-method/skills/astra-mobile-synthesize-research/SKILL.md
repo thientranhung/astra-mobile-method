@@ -112,13 +112,15 @@ What the research did not answer:
 - Areas needing further investigation
 - Suggested follow-up research methods
 
-### 5. Review and Extend
+### 5. Next step
 
-After generating the synthesis:
-- Ask if any findings need more detail or different framing
-- Offer to generate specific artifacts: persona documents, opportunity maps, research presentations
-- Offer to create follow-up research plans for open questions
-- Offer to draft product implications (how findings should influence the roadmap)
+One next step, by what the synthesis found:
+
+- Distinct user segments → `/astra-mobile-user-persona` (see Persona Development below).
+- Several problem spaces worth comparing → `/astra-mobile-opportunity-map`, which also sizes them.
+- One problem clearly ahead → `/astra-mobile-triage-brief`.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Persona Development from Research
 

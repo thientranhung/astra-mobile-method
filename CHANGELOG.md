@@ -37,7 +37,8 @@ shared marketplace, and Astraler knowledge comes from its own plugin.
   then gives one next step. Setup ends by handing over to it.
 - **Stages.** Each app has a stage, from discovery through growth. The session start says what the
   stage is for and which skills fit it. Before launch, missing Figma, analytics or tracker is
-  expected, and no skill asks for it.
+  expected: no skill flags it as a gap or asks for analytics, and setup asks for Figma
+  only as optional.
 - **`/astra-mobile-retro`** for a retrospective after a big piece of work.
 - Stage documents (triage brief, opportunity map, strategy canvas, business case, personas,
   pre-mortem, research synthesis) are saved with a `status`. The guide reads it.
@@ -46,7 +47,7 @@ shared marketplace, and Astraler knowledge comes from its own plugin.
 ### Changed
 
 - Skills are shorter: about 600 lines of generic text inherited from the Anthropic plugin are
-  gone. Each skill ends with one next step instead of a menu.
+  gone. Each PM skill ends with one next step instead of a menu.
 - `/astra-mobile-setup` and `/astra-mobile-data-taxonomy` load only the part a run needs (Figma,
   analytics, App Store Connect, refresh/fill; one taxonomy mode at a time).
 - Ten analytics skills share one rule for a missing analytics setup (`ANALYTICS-SETUP.md`), and
