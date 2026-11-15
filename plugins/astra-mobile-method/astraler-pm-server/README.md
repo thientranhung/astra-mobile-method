@@ -72,8 +72,8 @@ Restart Claude Desktop (Cmd+Q → reopen). 32 tools available in main chat.
 Install the plugin — its `.mcp.json` already references the `pm-assistant` command:
 
 ```
-/plugin marketplace add git@gitlab.com:hunghoang/mobile-pm-toolkit.git
-/plugin install astra-mobile-method@astra-mobile
+/plugin marketplace add thientranhung/astraler-plugins
+/plugin install astra-mobile-method@astraler-plugins --scope local
 ```
 
 Plugin spawns `pm-assistant` stdio, same 32 tools work in any Cowork Project.

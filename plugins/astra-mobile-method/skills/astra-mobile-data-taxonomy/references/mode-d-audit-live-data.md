@@ -117,9 +117,11 @@ has been recorded yet._
 [Checked and fine — so the next audit can see what was already confirmed]
 ```
 
-**Step 7 — Follow Up**
+**Step 7 — Next step**, by what the audit found:
 
 - Value variants → merge in the analytics tool, then re-run any analysis that filtered on the affected property
 - Property added mid-flight → record it in `analytics.migration.notes` via `/astra-mobile-setup <slug> fill`, so every later skill knows the data before that date cannot be split on it
 - Declared but never fired → `/astra-mobile-sprint-planning`, it is engineering work
 - A break that is neither migration nor release → `/astra-mobile-metric-investigation`
+
+Otherwise: ask `/astra-mobile-help`.

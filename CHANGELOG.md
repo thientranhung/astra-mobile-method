@@ -17,6 +17,9 @@ shared marketplace, and Astraler knowledge comes from its own plugin.
   /plugin marketplace add thientranhung/astraler-plugins
   /plugin install astra-mobile-method@astraler-plugins --scope local
   ```
+  If you tested a 3.0.0 alpha from `astra-mobile-method@astra-mobile`, run
+  `/plugin uninstall astra-mobile-method@astra-mobile` and `/plugin marketplace remove astra-mobile`
+  first: that marketplace is for maintainers' local testing now.
   Your app manifests in `~/.claude-astraler-pm/` and the `.claude/astraler-pm.json` pointer in each
   folder are kept. You don't need to set the app up again.
 - **`/astra-mobile-project-init` is now `/astra-mobile-setup`.** The modes are the same:

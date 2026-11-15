@@ -467,8 +467,8 @@ def main(quiet: bool = False) -> int:
         "kb-template": "project-knowledge",
         "kb-tools.json": "knowledge-tools.json",
         "/kb-update": "/knowledge-update",
-        "marketplace update astraler-pm": "marketplace update astra-mobile",
-        "@astraler-pm": "@astra-mobile",
+        "marketplace update astraler-pm": "marketplace update astraler-plugins",
+        "@astraler-pm": "@astraler-plugins",
     }
     # 2026-11-14: the knowledge skills moved to the astraler-knowledge plugin; astra-mobile-team was retired.
     retired |= {

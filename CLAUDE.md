@@ -169,8 +169,8 @@ A release bumps the version in **three** places in lockstep:
 Then a `CHANGELOG.md` section, and the tag `astra-mobile-method--vX.Y.Z` made with
 `claude plugin tag --push` from `plugins/astra-mobile-method` (dependency ranges resolve against
 `<name>--v<version>` tags, not `vX.Y.Z`), then `gh release create`. Full steps: root `README.md`
-§ Releasing. The dependency on `astraler-knowledge` (`^0.3.0`, in `plugin.json`) is tightened only
-after testing against its newer release.
+§ Releasing. The dependency on `astraler-knowledge` is `>=0.3.0` in `plugin.json` (not `^0.3.0`: on 0.x a
+caret locks the minor). Narrow it only if a newer astraler-knowledge breaks a skill.
 
 Use conventional-commit style with a version note, e.g. `feat(standards): … (v2.0.1)`.
 
@@ -211,7 +211,7 @@ session, with no re-run of `/astra-mobile-setup`.
 - Skills call each other as `/astra-mobile-write-prd` etc. That works: verified 2026-11-10 with Claude Code
   2.1.322. The skill list shows `astra-mobile-method:astra-mobile-write-prd`, and the bare `/astra-mobile-write-prd` still
   resolves when no other plugin has the same name.
-- Test a change without installing: `claude --plugin-dir plugins/astra-mobile-method`.
+- Test a change without installing: `claude --plugin-dir <astraler-knowledge checkout>/plugins/astraler-knowledge --plugin-dir plugins/astra-mobile-method` (see Commands; without the first flag the plugin fails its dependency check).
   `claude plugin validate .` and `claude plugin validate plugins/astra-mobile-method` check the
   manifests.
 - `docs/PM-Assistant-*.md` and `docs/GA4-*.md` are carried over from the Desktop version and
