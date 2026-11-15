@@ -28,11 +28,7 @@ Review and analyze product metrics, identify trends, and surface actionable insi
 
 Call `get_project_context` first — it supplies the analytics handles you need (`analytics.amplitude.project_id`, `analytics.ga4.property_id`, `analytics.bigquery.dataset`), the `team.north_star`, and `metrics_targets` to compare against. Don't ask the PM for IDs or targets the manifest already has.
 
-**If the manifest has no analytics section** — `get_project_context` renders `_(no analytics configured)_` — don't just ask and move on. Asking works for this session and leaves the next one identical.
-
-1. Ask for only the id this skill needs (the Amplitude project id), not the whole set
-2. Offer to persist it with `save_project_context` so it is asked once, not every session
-3. If the PM declines or is unsure, proceed with the value they give for this run, and tell them `/astra-mobile-setup <slug> fill` fixes it permanently without re-running Figma discovery
+**If the manifest has no analytics section**, follow [ANALYTICS-SETUP.md](../../ANALYTICS-SETUP.md). This skill needs the Amplitude project id.
 
 Team uses **Amplitude**. Add via Settings → Connectors: `https://mcp.amplitude.com/mcp` (EU: `https://mcp.eu.amplitude.com/mcp`), OAuth login. Respects your Amplitude permissions.
 

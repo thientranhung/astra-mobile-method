@@ -36,11 +36,7 @@ Comprehensive experiment evaluation for mobile apps.
 
 Call `get_project_context` first — it supplies `analytics.amplitude.project_id` (which project to query). Don't ask the PM for anything the manifest already holds.
 
-**If the manifest has no analytics section** — `get_project_context` renders `_(no analytics configured)_` — don't just ask and move on. Asking works for this session and leaves the next one identical.
-
-1. Ask for only the id this skill needs (the Amplitude project id), not the whole set
-2. Offer to persist it with `save_project_context` so it is asked once, not every session
-3. If the PM declines or is unsure, proceed with the value they give for this run, and tell them `/astra-mobile-setup <slug> fill` fixes it permanently without re-running Figma discovery
+**If the manifest has no analytics section**, follow [ANALYTICS-SETUP.md](../../ANALYTICS-SETUP.md). This skill needs the Amplitude project id.
 
 If the team runs experiments via **Amplitude Experiment** (Settings → Connectors: `https://mcp.amplitude.com/mcp`), pull results directly.
 
@@ -330,13 +326,15 @@ Win or lose, every experiment generates knowledge:
 1. [Action items]
 ```
 
-## Follow Up
+## Next step
 
-- Create `~~project tracker` ticket for rollout or next experiment
-- Document in `~~knowledge base` — if the experiment has a page from `/astra-mobile-write-experiment`, write the result into its **Results** and **Learnings** sections
-- Update stakeholders via `/astra-mobile-stakeholder-update`
-- If onboarding change → re-evaluate with `/astra-mobile-activation-audit`
-- If paywall change → monitor revenue with `/astra-mobile-metrics-review`
+Write the result into the experiment page's **Results** and **Learnings** sections (`~~knowledge base`; the page from `/astra-mobile-write-experiment`, if there is one). Then offer one next step, by outcome:
+
+- Winner, rolling out → a `~~project tracker` ticket for the rollout; if it changed a paywall, watch revenue with `/astra-mobile-metrics-review`.
+- Loser or flat, with a new hypothesis → `/astra-mobile-write-experiment` for the next test.
+- Changed onboarding → `/astra-mobile-activation-audit` to re-check the funnel.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

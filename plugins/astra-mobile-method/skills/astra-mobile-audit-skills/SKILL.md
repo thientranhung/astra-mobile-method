@@ -2,6 +2,7 @@
 name: astra-mobile-audit-skills
 description: Check whether a skill still matches the playbook it cites — acronym expansions, formulas, thresholds, framework axes, and dropped steps — using the bundled knowledge base as the source of truth. Use after editing a skill, before a release, or on a schedule to catch semantic drift that the static validator cannot see.
 argument-hint: "<skill name, or 'all'>"
+disable-model-invocation: true
 ---
 
 # Audit Skills

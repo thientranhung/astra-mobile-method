@@ -39,11 +39,7 @@ Call `get_project_context` first. It supplies `analytics.amplitude.project_id` (
 
 **Measure ARPPU, churn and trial-to-paid — do not read them.** Every leak in Step 2 is sized in ARPPU, so it has to be the current one, for the period you are analysing, not a figure someone typed in months ago. Follow [MEASURING-REVENUE.md](../../MEASURING-REVENUE.md) before quantifying anything: it covers the currency trap, the gross/net split, the denominator overlap, and why the plan mix changes what ARPPU means. The static figures under `monetization` are the fallback for when there is nothing to query, and they are labelled as superseded in the manifest render when there is.
 
-**If the manifest has no analytics section** — `get_project_context` renders `_(no analytics configured)_` — don't just ask and move on. Asking works for this session and leaves the next one identical.
-
-1. Ask for only the id this skill needs (the Amplitude project id and the BigQuery dataset — revenue has no source of truth without the latter), not the whole set
-2. Offer to persist it with `save_project_context` so it is asked once, not every session
-3. If the PM declines or is unsure, proceed with the value they give for this run, and tell them `/astra-mobile-setup <slug> fill` fixes it permanently without re-running Figma discovery
+**If the manifest has no analytics section**, follow [ANALYTICS-SETUP.md](../../ANALYTICS-SETUP.md). This skill needs the Amplitude project id and the BigQuery dataset — revenue has no source of truth without the latter.
 
 Tools for this skill:
 - `query_amplitude_data(...)` → each funnel stage, segmented by platform and country

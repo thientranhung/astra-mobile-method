@@ -2,6 +2,7 @@
 name: astra-mobile-sync-standards
 description: Pull one team document from Confluence into the plugin's standards layer — template, rubric, filing folder — so every skill that drafts that document type follows it. Reads only the page URL given, shows the diff against the current snapshot, and writes only after the PM approves. Use when a team standard (PRD guideline, bets doc, experiment template, report template…) is published or revised, when adding a new document type, or to list which standards are synced, unverified or still empty.
 argument-hint: "<type> <Confluence page URL>  |  list  |  check <type>"
+disable-model-invocation: true
 ---
 
 # Sync Standards

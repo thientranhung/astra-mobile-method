@@ -43,11 +43,7 @@ Satisfaction is a separate question from usage: a feature can show heavy usage b
 
 Call `get_project_context` first. It supplies `analytics.amplitude.project_id` (which project to query) and the app's discovered `flows[]`, which is the default set of features to evaluate in Step 1. Don't ask the PM for anything the manifest already holds.
 
-**If the manifest has no analytics section** — `get_project_context` renders `_(no analytics configured)_` — don't just ask and move on. Asking works for this session and leaves the next one identical.
-
-1. Ask for only the id this skill needs (the Amplitude project id), not the whole set
-2. Offer to persist it with `save_project_context` so it is asked once, not every session
-3. If the PM declines or is unsure, proceed with the value they give for this run, and tell them `/astra-mobile-setup <slug> fill` fixes it permanently without re-running Figma discovery
+**If the manifest has no analytics section**, follow [ANALYTICS-SETUP.md](../../ANALYTICS-SETUP.md). This skill needs the Amplitude project id.
 
 Team uses **Amplitude** (add via Settings → Connectors: `https://mcp.amplitude.com/mcp`). Pull Adoption (A) and Retention (R) for each feature directly.
 

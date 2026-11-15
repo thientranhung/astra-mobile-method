@@ -259,13 +259,9 @@ Questions:
 [Prioritized action plan]
 ```
 
-## Follow Up
+## Next step
 
-- Share findings via `/astra-mobile-stakeholder-update`
-- Deep dive weakest areas: `/astra-mobile-retention-deep-dive`, `/astra-mobile-activation-audit`, `/astra-mobile-diagnose-acquisition`, `/astra-mobile-diagnose-monetization`
-- Set up monitoring: `/build-dashboard` (Anthropic data plugin), `/astra-mobile-weekly-report` for weekly tracking alerts, `/astra-mobile-metrics-review` for the recurring scorecard
-- Create improvement roadmap: `/astra-mobile-roadmap-update`
-- Investigate metric drops: `/astra-mobile-metric-investigation`
+Offer the one deep dive that matches the weakest area found: `/astra-mobile-retention-deep-dive`, `/astra-mobile-activation-audit`, `/astra-mobile-diagnose-acquisition` or `/astra-mobile-diagnose-monetization`. When no area clearly stands out, set up the recurring check with `/astra-mobile-weekly-report`. Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

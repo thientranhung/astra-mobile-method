@@ -45,7 +45,7 @@ Call `get_project_context`. You need:
 
 So: if `analytics.migration.status` is `in_progress`, **do not produce a week-over-week comparison whose earlier week starts before `client_plateau`.** Say so in the report header, name the earliest comparable week, and produce the current-week figures without deltas rather than deltas that are artefacts. If neither week is clear of the boundary, stop and say the report cannot be produced yet — a dashboard full of migration artefacts is worse than no dashboard, because it will be believed.
 
-If the manifest has no analytics section, ask only for the Amplitude project id, offer to persist it with `save_project_context`, and tell the PM that `/astra-mobile-setup <slug> fill` fixes it permanently.
+If the manifest has no analytics section, follow [ANALYTICS-SETUP.md](../../ANALYTICS-SETUP.md). This skill needs the Amplitude project id.
 
 ### Step 1 — Set the date range
 

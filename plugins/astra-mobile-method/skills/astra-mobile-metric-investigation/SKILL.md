@@ -41,11 +41,7 @@ Before starting, identify:
 
 Call `get_project_context` first — it supplies `analytics.amplitude.project_id` (which project to query), `analytics.bigquery.dataset` for the Q1/Q5 fallbacks, and `metrics_targets` to judge how far the metric has moved from target. Don't ask the PM for anything the manifest already holds.
 
-**If the manifest has no analytics section** — `get_project_context` renders `_(no analytics configured)_` — don't just ask and move on. Asking works for this session and leaves the next one identical.
-
-1. Ask for only the id this skill needs (the Amplitude project id, plus the BigQuery dataset if Q1 or Q5 need raw-event verification), not the whole set
-2. Offer to persist it with `save_project_context` so it is asked once, not every session
-3. If the PM declines or is unsure, proceed with the value they give for this run, and tell them `/astra-mobile-setup <slug> fill` fixes it permanently without re-running Figma discovery
+**If the manifest has no analytics section**, follow [ANALYTICS-SETUP.md](../../ANALYTICS-SETUP.md). This skill needs the Amplitude project id, plus the BigQuery dataset if Q1 or Q5 need raw-event verification.
 
 Team uses **Amplitude** (add via Settings → Connectors: `https://mcp.amplitude.com/mcp`). Faster than BigQuery for segmentation drill-down across all questions below.
 
@@ -316,14 +312,16 @@ Once root cause is identified:
 - [Alert thresholds to set]
 ```
 
-## Follow Up
+## Next step
 
-- Create `~~project tracker` tickets for fix actions
-- Set up monitoring alerts via `/build-dashboard` (Anthropic data plugin), or recurring checks via `/astra-mobile-weekly-report` — it flags events dropping >30% week-over-week
-- If product issue → write an A/B test for the fix with `/astra-mobile-write-experiment`
-- Update team via `/astra-mobile-stakeholder-update`
+Offer one next step, by what was found:
 
-- Cause found and the fix is agreed → `/astra-mobile-sprint-planning` to schedule it
+- Cause found and the fix is agreed → a `~~project tracker` ticket, then `/astra-mobile-sprint-planning` to schedule it.
+- A product fix whose effect is uncertain → `/astra-mobile-write-experiment` to test it.
+- No cause found yet → `/astra-mobile-weekly-report`, which flags events dropping more than 30% week over week, so the next drop is caught early.
+
+Otherwise: ask `/astra-mobile-help`.
+
 ## Tips
 
 - Always start with Q1 (data). Many "drops" are actually tracking issues.
