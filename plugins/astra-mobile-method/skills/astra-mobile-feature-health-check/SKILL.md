@@ -228,13 +228,15 @@ Column headers name each denominator on purpose — A, R and S are stage-relativ
 [Per-feature breakdown with reasoning]
 ```
 
-### Step 6: Follow Up
+### Step 6: Next step
 
-- Offer to create `~~project tracker` tickets for priority actions
-- Offer to search knowledge base for deeper TARS guidance: `search_knowledge("TARS framework")`
-- Suggest scheduling this as a quarterly review
+`search_knowledge("TARS framework")` gives deeper TARS guidance. Run this check again each quarter. One next step, by verdict:
 
-- Verdict is fix or invest → `/astra-mobile-write-prd`, then `/astra-mobile-sprint-planning`
+- Fix or invest → `/astra-mobile-write-prd`, then `/astra-mobile-sprint-planning`; offer `~~project tracker` tickets for the priority actions.
+- Retire or leave alone → say so in one line, with the number that decided it.
+
+Otherwise: ask `/astra-mobile-help`.
+
 ## Tips
 
 - Target scoping is a product decision, but the number shouldn't be: turn the audience into a cohort rule and count it (Step 1a). Not every feature is for 100% of users

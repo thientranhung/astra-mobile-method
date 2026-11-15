@@ -174,13 +174,15 @@ Save the result as a stage document, type `opportunity-map`, by [standards/READM
 *Next step: `/astra-mobile-triage-brief` for the top-ranked problem space*
 ```
 
-### Step 7: Follow Up
+### Step 7: Next step
 
-- Top problem space → `/astra-mobile-triage-brief` (Stage 2)
-- Deep competitor analysis → `/astra-mobile-competitive-brief`
-- ASO keyword details → `analyze_aso_keywords`
-- Review sentiment analysis → `analyze_app_reviews`
-- Full strategy → `/astra-mobile-growth-strategy-canvas` (Stages 3-5)
+One next step:
+
+- A top problem space stands out → `/astra-mobile-triage-brief` (Stage 2).
+- The map needs evidence first → `/astra-mobile-competitive-brief` (competitors), `analyze_aso_keywords` (keywords) or `analyze_app_reviews` (review sentiment).
+- Several spaces are worth it → `/astra-mobile-growth-strategy-canvas` for the full strategy (Stages 3-5).
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

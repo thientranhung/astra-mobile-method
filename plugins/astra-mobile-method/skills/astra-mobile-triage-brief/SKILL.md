@@ -144,13 +144,16 @@ Save the result as a stage document, type `triage-brief`, by [standards/README.m
 *If PROCEED → next step: `/astra-mobile-growth-strategy-canvas` (Stage 3-5) or deep-dive with `/astra-mobile-idea-evaluation`*
 ```
 
-### Step 5: Follow Up
+### Step 5: Next step
 
-- If PROCEED → `/astra-mobile-growth-strategy-canvas` for full PSM (Stages 3-5)
-- If PROCEED & high confidence → `/astra-mobile-lean-business-case` for Stage 4 gate
-- If INVESTIGATE → gather missing data, re-run `/astra-mobile-triage-brief`
-- If PARK → add to idea backlog, set reminder to revisit
-- For deeper evaluation → `/astra-mobile-idea-evaluation` (8-step pipeline)
+One next step, by decision:
+
+- PROCEED → `/astra-mobile-growth-strategy-canvas` for the full PSM (Stages 3-5); with high confidence, `/astra-mobile-lean-business-case` for the Stage 4 gate.
+- INVESTIGATE → gather the missing data, then re-run `/astra-mobile-triage-brief`; for a deeper evaluation, `/astra-mobile-idea-evaluation` (8-step pipeline).
+- PARK → add it to the idea backlog with a date to revisit.
+- KILL → record why in one line, so nobody re-raises it.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

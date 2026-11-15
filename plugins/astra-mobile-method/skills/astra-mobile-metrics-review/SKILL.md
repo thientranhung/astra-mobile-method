@@ -126,16 +126,17 @@ Specific next steps based on the analysis:
 - Events that affect comparability (outages, holidays, launches)
 - Metrics we should be tracking but are not yet
 
-### 5. Follow Up
+### 5. Next step
 
-After generating the review:
-- Ask if any metric needs deeper investigation
-- Offer to create a dashboard spec for ongoing monitoring
-- Offer to draft experiment proposals for areas of concern
-- Offer to set up a metrics review template for recurring use
+One next step, by what the review found:
 
-- A metric is off target and lifecycle messaging is meant to defend it → `/astra-mobile-campaign-audit`
-- Actions agreed → `/astra-mobile-sprint-planning` to schedule them, or `/astra-mobile-roadmap-update` if they displace existing work
+- A metric moved unexpectedly → `/astra-mobile-metric-investigation`.
+- A metric is off target and lifecycle messaging is meant to defend it → `/astra-mobile-campaign-audit`.
+- An area of concern needs a test → `/astra-mobile-write-experiment`.
+- Actions agreed → `/astra-mobile-sprint-planning` to schedule them, or `/astra-mobile-roadmap-update` if they displace existing work.
+
+Otherwise: ask `/astra-mobile-help`.
+
 ## Reference
 
 The definitions and frameworks this skill leans on — the North Star / L1 / L2 hierarchy, DAU/WAU/MAU, OKR practice, cadences, dashboard design — were carried inline here and made up two thirds of the file. They are now in `references/metrics-reference.md`, because a skill's job is the procedure above and a reader looking for Step 3 should not have to scroll past a textbook to reach it.

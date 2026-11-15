@@ -169,16 +169,17 @@ tax spread / differs by N%, which is a finding]. Or: not cross-checked, because 
 [Anything Step 1 found missing — these block re-measuring after the fix]
 ```
 
-### Step 7: Follow Up
+### Step 7: Next step
 
-- If the leak is trial→paid and users never activated: `/astra-mobile-activation-audit`
-- If a price or paywall change follows: write the experiment with `/astra-mobile-write-experiment`, read its results with `/astra-mobile-experiment-analysis`, and read ARPU as the decider
-- If instrumentation is missing: `/astra-mobile-data-taxonomy`
-- Recurring watch: `/astra-mobile-weekly-report` flags subscription events dropping week over week
-- `search_knowledge("subscription lifecycle events")` for the full event contract
+`search_knowledge("subscription lifecycle events")` gives the full event contract. One next step, by where the leak is:
 
-- Leak is at billing recovery or win-back → `/astra-mobile-campaign-audit` first. The playbook already specifies a campaign for most of these stages, and checking whether it runs costs a fraction of building anything
-- Finding is worth acting on → `/astra-mobile-sprint-planning` to fit it to real capacity, or `/astra-mobile-roadmap-update` if it competes with other bets
+- Billing recovery or win-back → `/astra-mobile-campaign-audit` first. The playbook already specifies a campaign for most of these stages, and checking whether it runs costs a fraction of building anything.
+- Trial→paid, and users never activated → `/astra-mobile-activation-audit`.
+- A price or paywall change follows → `/astra-mobile-write-experiment`, then read it with `/astra-mobile-experiment-analysis`, with ARPU as the decider.
+- Instrumentation is missing → `/astra-mobile-data-taxonomy`.
+
+Once a finding is worth acting on, `/astra-mobile-sprint-planning` fits it to real capacity, or `/astra-mobile-roadmap-update` if it competes with other bets. For a recurring watch, `/astra-mobile-weekly-report` flags subscription events dropping week over week. Otherwise: ask `/astra-mobile-help`.
+
 ## Tips
 
 - Diagnose the stage before the size. A 5-point gap at trial→paid usually outweighs a 30-point gap at a stage almost nobody reaches.

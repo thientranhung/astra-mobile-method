@@ -160,15 +160,17 @@ Conversion [rate] by market · constraint is [visibility / conversion]
 [Concentration, tracking gaps, or loops that don't close]
 ```
 
-### Step 7: Follow Up
+### Step 7: Next step
 
-- Visibility constrained → `/astra-mobile-aso-keywords`
-- Acquired users don't activate → `/astra-mobile-activation-audit` (the channel may be fine and onboarding broken)
-- Users activate but don't pay → `/astra-mobile-diagnose-monetization`
-- Competitor pressure on a channel → `/astra-mobile-competitive-brief`
-- Recurring watch → `/astra-mobile-metrics-review`
+One next step, by where the constraint is:
 
-- Retention or conversion campaign is the lever → `/astra-mobile-campaign-audit`
+- Visibility → `/astra-mobile-aso-keywords`.
+- Acquired users don't activate → `/astra-mobile-activation-audit` (the channel may be fine and onboarding broken).
+- Users activate but don't pay → `/astra-mobile-diagnose-monetization`.
+- A retention or conversion campaign is the lever → `/astra-mobile-campaign-audit`.
+
+Competitor pressure on a channel → `/astra-mobile-competitive-brief`. Recurring watch → `/astra-mobile-metrics-review`. Otherwise: ask `/astra-mobile-help`.
+
 ## Tips
 
 - Volume is the vanity number here. Rank channels by paying users, and the ordering usually changes.

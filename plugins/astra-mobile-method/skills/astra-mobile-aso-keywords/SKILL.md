@@ -92,12 +92,15 @@ Record the search baseline from step 1 *before* the change goes live, or there i
 - **Short-term** (1 month): A/B test title/subtitle variants, monitor rank changes
 - **Long-term** (quarterly): Full ASO review, market expansion, seasonal keywords
 
-### 6. Follow Up
+### 6. Next step
 
-- Offer to set up monthly ASO tracking
-- Suggest competitor listing analysis with `/astra-mobile-competitive-brief`
-- Recommend review analysis with `/astra-mobile-app-review-analysis` (reviews contain natural keywords)
-- If AppTweak is connected, suggest pulling fresh data for validation
+One next step, by what the analysis showed:
+
+- Competitors own the keywords you need → `/astra-mobile-competitive-brief` on their listings.
+- You need natural-language keywords → `/astra-mobile-app-review-analysis` (reviews contain the words users use).
+- If AppTweak is connected, pull fresh data to validate before changing the listing.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

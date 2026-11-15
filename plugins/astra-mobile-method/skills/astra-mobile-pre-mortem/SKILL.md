@@ -128,13 +128,15 @@ If [signal] is below [threshold] by [date], we [action]. [Name] decides.
 from rediscovering them as surprises]
 ```
 
-### Step 8: Follow Up
+### Step 8: Next step
 
-- Feed the preventable changes back into `/astra-mobile-write-prd` before build begins
-- Create tickets for instrumentation gaps: `/astra-mobile-data-taxonomy`
-- Set the tripwire alerts alongside `/astra-mobile-weekly-report`
-- Revisit this document at the post-mortem — comparing what you predicted against what happened is how the team's forecasting improves
-- Demand risk dominates the list → the decision may not be as settled as assumed; go back to `/astra-mobile-idea-evaluation`
+Revisit this document at the post-mortem: comparing what you predicted with what happened is how the team's forecasting improves. One next step:
+
+- Preventable changes found → feed them into `/astra-mobile-write-prd` before build begins.
+- Instrumentation gaps → `/astra-mobile-data-taxonomy`, and set the tripwire alerts alongside `/astra-mobile-weekly-report`.
+- Demand risk dominates the list → the decision may not be as settled as assumed; go back to `/astra-mobile-idea-evaluation`.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

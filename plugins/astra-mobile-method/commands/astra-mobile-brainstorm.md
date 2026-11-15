@@ -106,13 +106,15 @@ When the conversation reaches a natural stopping point — 2-3 strong directions
 
 Do not generate the summary unprompted mid-conversation. Only summarize when the PM signals they are ready to wrap up, or when the conversation has naturally run its course.
 
-### 5. Follow Up
+### 5. Next step
 
-After the session, offer:
-- "Want me to turn the top idea into a spec?" → `/astra-mobile-write-prd`
-- "Want me to map this into an opportunity solution tree?"
-- "Want me to draft a research plan to test the riskiest assumption?" → `/astra-mobile-synthesize-research`
-- "Want me to check how competitors approach this?" → `/astra-mobile-competitive-brief`
+After the session, offer one next step, by where it landed:
+
+- One idea is clearly ahead → "Want me to triage it?" → `/astra-mobile-triage-brief`; if it is already decided, `/astra-mobile-write-prd`.
+- Several problem spaces came up → `/astra-mobile-opportunity-map`.
+- The riskiest assumption is untested → `/astra-mobile-synthesize-research` for what research already says.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ---
 

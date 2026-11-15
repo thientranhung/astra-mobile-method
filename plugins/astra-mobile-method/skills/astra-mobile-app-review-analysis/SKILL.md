@@ -110,7 +110,7 @@ Replies are public, and Apple keeps **one** reply per review — posting again r
 
 If the tool answers 403, the key's role cannot reply — say so; the PM replies in App Store Connect instead.
 
-### 5. Follow Up
+### 5. Next step
 
 **First, write down what you measured, where the next skill will read it.** `get_project_context` shows `metrics_targets.app_store_rating`; if it is `NOT SET`, or older than the lookup you just did, write it with `update_project_context` in the manifest's own convention — a baseline, dated, with its source, never a target:
 
@@ -121,10 +121,13 @@ If the tool answers 403, the key's role cannot reply — say so; the PM replies 
 Anything else the reviews established about the app — a release that shipped, a reply template that upsells angry users, an ad experience the manifest does not record — goes into the manifest as a note or a `blocked_analyses[+]` entry, not into the assistant's private memory. *A real run measured the rating the manifest had been waiting for, recommended "tracking both, monthly", corrected a release note "in project memory", and left the manifest untouched. The next skill to open it still saw NOT SET.*
 
 
-- Offer to create `~~project tracker` tickets for top bugs and feature requests
-- Offer to draft App Store review responses (4a — one approval per reply)
-- Suggest a recurring review analysis cadence (weekly or per-release)
-- Compare with competitor reviews using `/astra-mobile-competitive-brief`
+Then one next step, by what the reviews showed:
+
+- Top bugs or feature requests → `~~project tracker` tickets for them.
+- Angry reviews that deserve an answer → draft App Store review responses (4a: one approval per reply).
+- Competitors are named in the reviews → `/astra-mobile-competitive-brief`, comparing their reviews.
+
+Re-run this weekly or per release. Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

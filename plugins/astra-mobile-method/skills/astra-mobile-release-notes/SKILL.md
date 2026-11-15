@@ -81,12 +81,15 @@ Apple only accepts a new what's new while that version is still editable — onc
 - Focus on 1-2 headline features
 - Include CTA: update now, leave a review
 
-### 5. Follow Up
+### 5. Next step
 
-- Offer to publish to Confluence (internal changelog)
-- Offer to create `~~project tracker` tickets for known issues
-- Suggest drafting App Store review responses for common feedback after update
-- Offer localized versions for different markets
+Offer to file the internal changelog in `~~knowledge base`. One next step:
+
+- Known issues ship with the release → `~~project tracker` tickets for them.
+- The update answers common complaints → draft App Store review responses for them (one approval per reply), using the analysis from `/astra-mobile-app-review-analysis`.
+- The app ships in several markets → localized versions of the notes.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

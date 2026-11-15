@@ -359,16 +359,15 @@ The full PSM output should follow this structure:
 3. [Third priority]
 ```
 
-### Step 6: Follow Up
+### Step 6: Next step
 
-- Use `search_knowledge("growth strategy")` for deeper framework details
-- Run `/astra-mobile-competitive-brief` for detailed competitor analysis
-- Run `analyze_aso_keywords` for keyword research table
-- Run `/astra-mobile-retention-deep-dive` for retention loop health
-- Run `/astra-mobile-lean-business-case` to create the investment memo (Stage 4 gate)
-- Use `/build-dashboard` (Anthropic data plugin) for a growth model tracking dashboard
-- Track it recurringly with `/astra-mobile-metrics-review` (scorecard) or `/astra-mobile-weekly-report` (weekly funnel + alerts)
-- Review quarterly with `/astra-mobile-roadmap-update`
+`search_knowledge("growth strategy")` gives deeper framework detail. One next step:
+
+- The canvas supports investing → `/astra-mobile-lean-business-case` for the investment memo (Stage 4 gate).
+- A weak area needs evidence first → `/astra-mobile-competitive-brief` (competitors), `analyze_aso_keywords` (keywords) or `/astra-mobile-retention-deep-dive` (retention loop).
+- The strategy is agreed → track it with `/astra-mobile-metrics-review` (scorecard) or `/astra-mobile-weekly-report` (weekly funnel and alerts), and review it each quarter with `/astra-mobile-roadmap-update`.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

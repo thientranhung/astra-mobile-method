@@ -136,12 +136,15 @@ Pouring acquisition into a leaking retention node buys a bigger leak. If retenti
 [Anything marked ~ — these weaken any conclusion resting on them]
 ```
 
-### Step 7: Follow Up
+### Step 7: Next step
 
-- Turn the top nodes into this quarter's bets: `/astra-mobile-roadmap-update` — the tree gives RICE its Reach
-- A node that's underperforming its benchmark: `/astra-mobile-diagnose-monetization`, `/astra-mobile-diagnose-acquisition`, `/astra-mobile-activation-audit`, or `/astra-mobile-retention-deep-dive` by which node it is
-- Track the tree over time with `/astra-mobile-metrics-review`
-- When a node moves unexpectedly: `/astra-mobile-metric-investigation`
+One next step, by what the tree shows:
+
+- Top nodes are clear → `/astra-mobile-roadmap-update` to turn them into this quarter's bets; the tree gives RICE its Reach.
+- A node underperforms its benchmark → the matching diagnosis: `/astra-mobile-diagnose-monetization`, `/astra-mobile-diagnose-acquisition`, `/astra-mobile-activation-audit` or `/astra-mobile-retention-deep-dive`, by which node it is.
+- A node moved unexpectedly → `/astra-mobile-metric-investigation`.
+
+To track the tree over time, use `/astra-mobile-metrics-review`. Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

@@ -1,7 +1,7 @@
 # Mode B: New App Taxonomy
 
 > Read from `/astra-mobile-data-taxonomy` (SKILL.md § Workflow). The Template Structure, Naming Rules,
-> Event Categories and Follow Up in SKILL.md apply here too.
+> Event Categories, the Amplitude QA and Next step in SKILL.md apply here too.
 
 **Trigger:** `new app` mode
 

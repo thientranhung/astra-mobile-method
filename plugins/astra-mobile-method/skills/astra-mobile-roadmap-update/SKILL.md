@@ -94,12 +94,14 @@ If this is an update to an existing roadmap, summarize what changed:
 - Timeline shifts
 - Status changes
 
-### 4. Follow Up
+### 4. Next step
 
-After generating the roadmap:
-- Offer to format for a specific audience (executive summary, engineering detail, customer-facing)
-- Offer to draft communication about roadmap changes
-- If project management tool is connected, offer to update ticket statuses
+One next step:
+
+- The roadmap changed and people need to hear it → `/astra-mobile-stakeholder-update`, for the audience that asked.
+- Items moved into Now → `/astra-mobile-sprint-planning`; if `~~project tracker` is connected, offer to update the ticket statuses.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Prioritization
 

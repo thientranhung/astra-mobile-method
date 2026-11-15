@@ -213,13 +213,15 @@ Save the result as a stage document, type `lean-business-case`, by [standards/RE
 *This business case is a living document. Revisit after first 30 days of launch data.*
 ```
 
-### Step 8: Follow Up
+### Step 8: Next step
 
-- If GO → `/astra-mobile-write-bet` if this belongs in the quarterly pipeline, then `/astra-mobile-write-prd` to start the PRD
-- If CONDITIONAL → Design validation experiment, revisit in 2 weeks
-- If NO-GO → Document learnings, archive for future reference
-- Use `/astra-mobile-growth-strategy-canvas` to build full PSM if not done
-- Run `/astra-mobile-competitive-brief` to deepen competitor analysis
+One next step, by decision:
+
+- GO → `/astra-mobile-write-bet` if this belongs in the quarterly pipeline, then `/astra-mobile-write-prd` to start the PRD.
+- CONDITIONAL → design the validation experiment with `/astra-mobile-write-experiment`, and revisit in 2 weeks.
+- NO-GO → record the learnings, and archive the case for future reference.
+
+If the full PSM is not done yet, `/astra-mobile-growth-strategy-canvas` comes first. Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

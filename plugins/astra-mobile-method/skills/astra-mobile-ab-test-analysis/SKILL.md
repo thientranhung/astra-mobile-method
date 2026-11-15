@@ -112,13 +112,15 @@ State both numbers in the output. "No significant difference" without the detect
 
 **Direction is not a result.** When a difference misses significance, whether it points up or down is noise — the same test re-run would as readily point the other way. Splitting the two "not significant" rows by *power* rather than by *direction* is the entire point of this table: it separates "we looked and there is nothing" from "we could not have seen it", which are opposite instructions to the team.
 
-### 5. Follow Up
+### 5. Next step
 
-After the recommendation:
-- Offer to create a `~~project tracker` ticket for rollout or follow-up test
-- Offer to document the test result in `~~knowledge base`
-- Suggest next experiment based on learnings
-- If ITERATE: help refine the hypothesis and test design
+After the recommendation, offer the `~~project tracker` ticket for the rollout or follow-up test, and record the result in `~~knowledge base`. Then one next step, by verdict:
+
+- SHIP → the rollout ticket; watch the decider metric with `/astra-mobile-metrics-review`.
+- ITERATE → refine the hypothesis and design with `/astra-mobile-write-experiment`.
+- A deeper read is needed (segments, guardrails, novelty) → `/astra-mobile-experiment-analysis`.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

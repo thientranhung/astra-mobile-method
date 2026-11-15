@@ -188,13 +188,16 @@ Hold the window length constant week to week. A 17-day window compared against a
 1. [Entity or group, what it costs, what to do]
 ```
 
-### Step 6: Follow Up
+### Step 6: Next step
 
-- An entity at zero → engineering, not messaging. `/astra-mobile-write-prd` then `/astra-mobile-sprint-planning`
-- A fix that needs justifying → `/astra-mobile-lean-business-case`, with the failed-attempt count as Reach
-- New value variants → `/astra-mobile-data-taxonomy` Mode D
-- Failures cluster by OS version or region rather than by device → `/astra-mobile-metric-investigation`
-- Nothing changed and nothing is broken → say so in one line. A weekly report that manufactures a finding every week trains people to ignore it
+If nothing changed and nothing is broken, say so in one line. A weekly report that manufactures a finding every week trains people to ignore it. Otherwise, one next step:
+
+- An entity at zero → engineering, not messaging: `/astra-mobile-write-prd`, then `/astra-mobile-sprint-planning`.
+- A fix that needs justifying → `/astra-mobile-lean-business-case`, with the failed-attempt count as Reach.
+- New value variants → `/astra-mobile-data-taxonomy` Mode D.
+- Failures cluster by OS version or region rather than by device → `/astra-mobile-metric-investigation`.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

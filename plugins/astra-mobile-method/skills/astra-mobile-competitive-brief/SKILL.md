@@ -106,14 +106,15 @@ Tie the analysis back to product strategy:
 - How should we adjust positioning or messaging?
 - What should we monitor going forward?
 
-### 4. Follow Up
+### 4. Next step
 
-After generating the brief:
-- Ask if the user wants to dive deeper on any section
-- Offer to create a one-page summary for executives
-- Offer to create sales battle cards for competitive deals
-- Offer to draft a "how to win against [competitor]" guide
-- Offer to set up a monitoring plan for competitive moves
+One next step, by what the brief is for:
+
+- It feeds a strategy → `/astra-mobile-growth-strategy-canvas`.
+- It feeds the store listing → `/astra-mobile-aso-keywords`.
+- It feeds a decision on one idea → `/astra-mobile-triage-brief`.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Output Format
 

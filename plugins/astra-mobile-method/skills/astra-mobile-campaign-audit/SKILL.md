@@ -203,13 +203,15 @@ Retention campaigns beat conversion campaigns at equal size: they act on users w
 1. [Campaign, what it costs to switch on, what it is worth]
 ```
 
-### Step 8: Follow Up
+### Step 8: Next step
 
-- Highest-value gap is a retention campaign → it is usually configuration, not engineering; check that before it enters a roadmap
-- Blocked on a missing event → `/astra-mobile-data-taxonomy`, and re-run this after the event ships
-- Running but under KPI → `/astra-mobile-experiment-analysis` on the message and timing
-- A campaign whose qualifying population is tiny → deprioritise it regardless of how broken it is, and say so, so nobody re-raises it
-- Re-run quarterly. Campaigns fail silently and stay failed
+A campaign whose qualifying population is tiny gets deprioritised however broken it is. Say so, so nobody re-raises it. Re-run this audit each quarter: campaigns fail silently and stay failed. One next step:
+
+- Highest-value gap is a retention campaign → it is usually configuration, not engineering; check that before it enters a roadmap.
+- Blocked on a missing event → `/astra-mobile-data-taxonomy`, and re-run this after the event ships.
+- Running but under KPI → `/astra-mobile-experiment-analysis` on the message and timing.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 

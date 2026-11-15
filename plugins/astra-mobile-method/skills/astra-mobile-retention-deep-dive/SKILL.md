@@ -197,14 +197,16 @@ Forgettable Zone: [%] of users
 3. [Third priority]
 ```
 
-### Step 6: Follow Up
+### Step 6: Next step
 
-- Use `search_knowledge("retention cohort")` for deeper framework guidance
-- Offer to query BigQuery for actual frequency/cohort data
-- Connect with `/astra-mobile-activation-audit` — retention problems often start at activation
-- Create `~~project tracker` tickets for retention improvement initiatives
+`search_knowledge("retention cohort")` gives deeper framework guidance. One next step, by where retention breaks:
 
-- Retention lever is messaging rather than product → `/astra-mobile-campaign-audit`
+- Early (first days) → `/astra-mobile-activation-audit`; retention problems often start at activation.
+- The lever is messaging rather than product → `/astra-mobile-campaign-audit`.
+- A product initiative is agreed → `~~project tracker` tickets for it, then `/astra-mobile-sprint-planning`.
+
+If the frequency or cohort numbers were estimated, offer to query BigQuery for the actual data first. Otherwise: ask `/astra-mobile-help`.
+
 ## Tips
 
 - The biggest retention mistake: measuring the wrong action at the wrong frequency

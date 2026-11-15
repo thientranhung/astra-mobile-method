@@ -201,19 +201,17 @@ Leave `Baseline` as "no baseline" rather than filling it from memory. A first me
 3. [Third priority]
 ```
 
-### Step 6: Follow Up
+### Step 6: Next step
 
-- Use `search_knowledge("activation")` for deeper framework details
-- Run `/astra-mobile-ab-test-analysis` after implementing changes
-- Connect with `/astra-mobile-retention-deep-dive` — activation feeds retention
-- If users activate but never pay, the leak is downstream: `/astra-mobile-diagnose-monetization`
-- If whole acquisition channels never activate, the leak is upstream: `/astra-mobile-diagnose-acquisition`
-- Create `~~project tracker` tickets for interventions
-- Set up an activation metrics dashboard with `/build-dashboard` (Anthropic data plugin)
-- Track the funnel week to week with `/astra-mobile-weekly-report` (Key Event health card + activation rate)
+`search_knowledge("activation")` gives deeper framework detail. One next step, by where the leak is:
 
-- A drop-off has a campaign in the playbook → `/astra-mobile-campaign-audit` to check it is actually firing before designing a new intervention
-- Intervention agreed → `/astra-mobile-write-prd`, then `/astra-mobile-sprint-planning`
+- A drop-off has a campaign in the playbook → `/astra-mobile-campaign-audit` to check it is actually firing before designing a new intervention.
+- Intervention agreed → `/astra-mobile-write-prd`, then `/astra-mobile-sprint-planning`; test it with `/astra-mobile-write-experiment`.
+- Users activate but never pay → the leak is downstream: `/astra-mobile-diagnose-monetization`.
+- Whole acquisition channels never activate → the leak is upstream: `/astra-mobile-diagnose-acquisition`.
+
+Track the funnel week to week with `/astra-mobile-weekly-report` (Key Event health card and activation rate). Otherwise: ask `/astra-mobile-help`.
+
 ## Tips
 
 - Fix Setup before Aha, fix Aha before Habit — go in order

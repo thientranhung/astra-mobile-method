@@ -187,13 +187,15 @@ Save the result as a stage document, type `user-persona`, by [standards/README.m
 *Next step: Use these personas to create user flows and wireframes in Figma/Miro*
 ```
 
-### Step 6: Follow Up
+### Step 6: Next step
 
-- Feed personas into UX flow design (Figma)
-- Use `/design-critique` (Anthropic design plugin) to validate wireframes against persona needs
-- Use `/astra-mobile-activation-audit` to design onboarding per persona
-- Use `/astra-mobile-retention-deep-dive` to analyze retention by persona segment
-- Reference personas in `/astra-mobile-write-prd` for user stories
+Feed the personas into the UX flows in `~~design`, and reference them in the PRD's user stories. One next step:
+
+- A feature is being specified → `/astra-mobile-write-prd`, citing the persona.
+- Onboarding should differ by persona → `/astra-mobile-activation-audit`.
+- Retention differs by segment → `/astra-mobile-retention-deep-dive`, segmented by persona.
+
+Otherwise: ask `/astra-mobile-help`.
 
 ## Tips
 
