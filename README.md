@@ -39,7 +39,7 @@ astraler-pm-knowledge-base (repo)          PM knowledge sources and batches (kno
 - Python 3 on `PATH` (the session hook runs with `python3`)
 - Node.js 18+, optional: used by `apple-docs` and `android-docs`. Without it, platform-doc lookups
   are skipped.
-- Go, optional: used by `figma-astraler-mcp`. Without it, `/astra-mobile-project-init` and `/astra-mobile-data-taxonomy` lose
+- Go, optional: used by `figma-astraler-mcp`. Without it, `/astra-mobile-setup` and `/astra-mobile-data-taxonomy` lose
   live Figma discovery.
 
 ### 2. GA4 (optional)
@@ -74,7 +74,7 @@ claude plugin install astra-mobile-method@astra-mobile --scope local     # only 
 instead to share the setting with everyone who opens that folder (`.claude/settings.json`).
 If the plugin is ever installed for the whole machine (`--scope user`), it still stays quiet in
 folders that are not mobile PM projects: the session hook loads the PM rules only where
-`.claude/astraler-pm.json` exists (written by `/astra-mobile-project-init`).
+`.claude/astraler-pm.json` exists (written by `/astra-mobile-setup`).
 
 Every command starts with `/astra-mobile-`: type that and press Tab to see them all.
 
@@ -104,13 +104,13 @@ Confluence matters most: without it, documents are saved locally under `./pm-doc
 ## First use, per app
 
 1. Open Claude Code in the folder you work on that app from.
-2. Run `/astra-mobile-project-init <slug>`. The wizard collects Figma files, analytics IDs, team, OKRs and
+2. Run `/astra-mobile-setup <slug>`. The wizard collects Figma files, analytics IDs, team, OKRs and
    metric targets, and saves the manifest to `~/.claude-astraler-pm/<slug>/project.json`.
    It also writes `.claude/astraler-pm.json` in the current folder, which names the active app.
 3. From then on the session hook loads the PM rules and the active app at the start of every
    session, and skills read the manifest with `get_project_context` instead of asking again.
 
-Re-run `/astra-mobile-project-init <slug> refresh` when Figma or the analytics setup changes.
+Re-run `/astra-mobile-setup <slug> refresh` when Figma or the analytics setup changes.
 
 ## Team document standards
 
@@ -152,7 +152,7 @@ of it, and the duplicate skills collide.
 |---|---|
 | `astraler-pm` tools missing | `which uv` (step 1); `/mcp` shows server status. Delete `~/.claude-astraler-pm/_runtime/venv` to force a rebuild |
 | Knowledge search fails | astraler-knowledge plugin installed? Then `/astraler-knowledge-init` (checks the sign-in and says how; you authenticate in `/mcp` with the team key) |
-| Skills ask for the app every time | No `.claude/astraler-pm.json` in this folder: run `/astra-mobile-project-init <slug>` here |
+| Skills ask for the app every time | No `.claude/astraler-pm.json` in this folder: run `/astra-mobile-setup <slug>` here |
 | A document was saved to `pm-docs/` instead of Confluence | The Atlassian connector isn't connected, or the target folder wasn't found. The skill names which |
 
 ## License

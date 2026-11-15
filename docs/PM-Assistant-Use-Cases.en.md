@@ -296,7 +296,7 @@ How to type: open the app's Project, type `/` followed by the command, then a se
 
 ## A brand-new app, nothing set up
 
-Type `/astra-mobile-project-init <short-name>` (for example `smart-printer`) **together with a technical teammate** for 15 minutes: the assistant asks for the app's name, Figma link, analytics ids, team. Done once; every other command then knows the app. To add one piece of information later, `/astra-mobile-project-init <app-name> fill` asks only for what is still empty.
+Type `/astra-mobile-setup <short-name>` (for example `smart-printer`) **together with a technical teammate** for 15 minutes: the assistant asks for the app's name, Figma link, analytics ids, team. Done once; every other command then knows the app. To add one piece of information later, `/astra-mobile-setup <app-name> fill` asks only for what is still empty.
 
 ---
 

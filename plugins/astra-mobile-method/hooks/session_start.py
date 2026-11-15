@@ -2,7 +2,7 @@
 """SessionStart hook: print the PM Assistant rules and the active app pointer.
 
 Claude Code adds a SessionStart hook's stdout to the session context. This replaces
-the Claude Desktop step where /astra-mobile-project-init made the PM paste a system prompt into
+the Claude Desktop step where /astra-mobile-setup made the PM paste a system prompt into
 Custom Instructions.
 
 Only the sections every session needs are injected, to keep the startup cost low;
@@ -49,7 +49,7 @@ LANGUAGES = {"vi": "Vietnamese", "en": "English"}
 
 
 def pm_language(pointer: Path) -> str | None:
-    """The PM's own working language, set by /astra-mobile-project-init (Step 0) in the pointer file."""
+    """The PM's own working language, set by /astra-mobile-setup (Step 0) in the pointer file."""
     try:
         code = json.loads(pointer.read_text(encoding="utf-8")).get("language")
     except (OSError, ValueError, AttributeError):
@@ -88,7 +88,7 @@ def stage_lines(slug: str) -> list[str]:
         stages = {}
     s = stages.get(stage or "", {})
     if not stage:
-        out.append("stage: not set (treated as growth, a live app). Set it with `/astra-mobile-project-init "
+        out.append("stage: not set (treated as growth, a live app). Set it with `/astra-mobile-setup "
                    f"{slug} fill` if the app has not launched yet.")
     elif s.get("pre_launch"):
         missing = ", ".join(s.get("not_yet") or []) or "live data"
@@ -127,7 +127,7 @@ def main() -> None:
         print("[astra-mobile-method] This folder is not set up for an app yet (no .claude/astraler-pm.json), "
               "so the PM rules are not loaded. If the user is a PM starting out here, or asks how to begin, "
               "call the astra-mobile-help skill: it checks the PM knowledge base sign-in first, then sets up "
-              "the app with /astra-mobile-project-init.")
+              "the app with /astra-mobile-setup.")
         return
     try:
         body = sections(PROMPT.read_text(encoding="utf-8"))

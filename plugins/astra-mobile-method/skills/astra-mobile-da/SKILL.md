@@ -19,7 +19,7 @@ A document is argued on its numbers. A number that cannot be traced, a compariso
 ## Usage
 
 ```
-/astra-mobile-da <document>        # a Confluence page URL, or the pasted text
+/astra-mobile-da <document>        # a ~~knowledge base page URL, or the pasted text
 ```
 
 ## When to Use

@@ -232,7 +232,7 @@ unsure; MANDATORY RULE 9 may be meant to cover it.
      and `apple-docs` and `android-docs` also failed to connect. A new PM may see three MCP errors
      on their first launch. I have not tested a fresh machine.
 2. **First session, before init.** The hook prints one line: "This folder is not a mobile PM
-   project … run `/astra-mobile-project-init <slug>`" (`session_start.py:177`). No rules, no
+   project … run `/astra-mobile-setup <slug>`" (`session_start.py:177`). No rules, no
    stages, no welcome. The PM has to invent a "slug". A natural "tôi mới, bắt đầu sao?" depends on
    init's description, which has no "Use when" and opens with manifest and Figma jargon (§1).
 3. **Init (603 lines).**
@@ -271,7 +271,7 @@ Rename the names people type (these are the user's request):
 - Agent `astra-mobile-kb-keeper` → `astra-mobile-knowledge-keeper`.
 
 References to update, 13 files: the skill folder and its frontmatter, `agents/`, and these files:
-- `README.md`, `setup/pm-assistant.md` (3), `skills/astra-mobile-project-init` (5),
+- `README.md`, `setup/pm-assistant.md` (3), `skills/astra-mobile-setup` (5),
   `skills/astra-mobile-knowledge-search` (2), `standards/README.md`, `kb-template/template/README.md`
 - `CLAUDE.md` (2), `docs/proposals/` (4 files)
 
@@ -312,7 +312,7 @@ Other user-facing names that are unclear:
 | 2 | Fix the stage map: take `idea-evaluation` out of strategy, give growth an `exit` and on-ramps (metric drop, reviews, revenue flat, status ask), add an `anytime` group and per-stage required documents and gates. The validator fails when a user-facing skill is in no group. | §2, §3. Matt §7.9 (machine check for router coverage). | `setup/stages.json`, `scripts/validate-skills.py` | low |
 | 3 | The hook names one command: help next to init in non-PM folders, and one "ask `/astra-mobile-help` anytime" line in PM folders. Move or delete WELCOME and QUICK COMMANDS, which are never injected. | §5. BMAD: few entry points; menu only on request (§6). | `hooks/session_start.py:177`, `setup/pm-assistant.md:204-279` | low |
 | 4 | Stage documents save with a `status:`: `triage-brief`, `opportunity-map`, `growth-strategy-canvas`, `lean-business-case`, `user-persona`, `pre-mortem`, `synthesize-research` file through Filing step 5 or 6. One status map in `standards/README.md` (PRD Drafting/Ready for dev/Handed off; bet Now/Next/Future; draft/review/final for the rest); the CPO's literal names stay. | BMAD reads state from artifacts (§2, §8). Without this, help and init's "What to do next" are blind at discovery and strategy (§1, §5). | 7 skills, `standards/README.md`, `registry.yaml` | medium: keep the save prompt to one line |
-| 5 | Split `project-init`: a core of about 150 lines (language, the PM knowledge base as a **gate**, slug, stage, identity, pointer, hand-off to help). Figma, analytics/revenue, the App Store Connect key and the project knowledge base connection become reference files read only on their branch or in `fill`. | 603 lines, about 11.4k tokens. Matt's setup: explore first, one question per section (§4, §7.3). BMAD: load only what a run needs (§7). | `skills/astra-mobile-project-init/` + 4 references | **medium-high**: the first skill every PM runs; test on Lumo, not Spark |
+| 5 | Split `project-init`: a core of about 150 lines (language, the PM knowledge base as a **gate**, slug, stage, identity, pointer, hand-off to help). Figma, analytics/revenue, the App Store Connect key and the project knowledge base connection become reference files read only on their branch or in `fill`. | 603 lines, about 11.4k tokens. Matt's setup: explore first, one question per section (§4, §7.3). BMAD: load only what a run needs (§7). | `skills/astra-mobile-setup/` + 4 references | **medium-high**: the first skill every PM runs; test on Lumo, not Spark |
 | 6 | Rename `project-kb` → `project-knowledge` and `kb-keeper` → `knowledge-keeper`, with a retired-names list in the validator. | User request; §6. BMAD `retired.toml`. | the 13 files in §6 | low-medium: installed users' habits |
 | 7 | Fix wrong routing (→ `write-experiment`) at `pm-assistant.md:225`, `diagnose-monetization:179`, `metric-investigation:323`. Delete `weekly-report:321-323`, which contradicts the language rule. | §3, §4 | 4 files | none |
 | **P2** | | | | |

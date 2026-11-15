@@ -1,5 +1,5 @@
 ---
-name: astra-mobile-project-init
+name: astra-mobile-setup
 description: Set up an app in this folder, or refresh it. Asks the PM's language, checks the PM knowledge base sign-in, records the app (stage, Figma, analytics, team) in its manifest, points this folder at it, and builds the project's knowledge. Use when the PM starts on a new app or folder, says "init", "setup", "khai báo app", or when Figma, analytics or the team changed (refresh, fill). Ends by handing over to /astra-mobile-help.
 argument-hint: "<app-slug> [refresh | fill]"
 ---
@@ -17,12 +17,12 @@ argument-hint: "<app-slug> [refresh | fill]"
 ## Usage
 
 ```
-/astra-mobile-project-init <app-slug>          # first-time setup for an app
-/astra-mobile-project-init <app-slug> refresh  # re-run Figma discovery, preserve PM notes
-/astra-mobile-project-init <app-slug> fill      # fill only what's missing — no Figma calls
+/astra-mobile-setup <app-slug>          # first-time setup for an app
+/astra-mobile-setup <app-slug> refresh  # re-run Figma discovery, preserve PM notes
+/astra-mobile-setup <app-slug> fill      # fill only what's missing — no Figma calls
 ```
 
-Examples: `/astra-mobile-project-init tanning-app`, `/astra-mobile-project-init dmv refresh`, `/astra-mobile-project-init dmv fill`
+Examples: `/astra-mobile-setup tanning-app`, `/astra-mobile-setup dmv refresh`, `/astra-mobile-setup dmv fill`
 
 **`fill` mode** exists because analytics IDs usually arrive after the Figma work is done, and re-running discovery to add one number is a waste. It loads the manifest, lists every empty field that a downstream skill depends on, asks only for those, and saves. No `get_metadata`, no `get_design_context`, no re-selection of flows.
 
@@ -72,7 +72,7 @@ may be named `mcp__plugin_astraler-knowledge_astraler-knowledge__…` and may be
   which checks the sign-in and says how; the PM authenticates once themselves (`/mcp` → `astraler-knowledge` → Authenticate, team key). No key: give them a
   message for the PM lead ("I need the team key for Astraler knowledge, astraler-knowledge").
   When they say it is done, check again. Still missing: the sign-in loads at the next start; tell them
-  to restart Claude Code and run `/astra-mobile-project-init <slug>` again (it starts from Step 0).
+  to restart Claude Code and run `/astra-mobile-setup <slug>` again (it starts from Step 0).
 - **An error** (unreachable, 5xx): say which, and stop. The PM lead or the knowledge base admin fixes it.
 
 ### Step 1: Confirm mode and slug
@@ -134,7 +134,7 @@ Ask PM which layout they use, then branch:
 - **Design system Figma URL** (label = `design-system`)
 - **Wireframes Figma URL** (label = `wireframes`)
 
-At least ONE URL is required for flow discovery. PM can also skip all Figma URLs — manifest will be saved without flows, they run `/astra-mobile-project-init <slug> refresh` later.
+At least ONE URL is required for flow discovery. PM can also skip all Figma URLs — manifest will be saved without flows, they run `/astra-mobile-setup <slug> refresh` later.
 
 **Analytics** — for a pre-launch stage, ask once as optional and move on: there is nothing to
 measure yet, and `fill` adds it when the project exists. For `launch` and `growth`: technically
@@ -535,7 +535,7 @@ stage says is not due yet: before `launch`, an empty Figma or analytics line is 
 rather than the example list.
 
 > Amplitude project id is not set — the nine analytics skills will ask you which
-> project to query every time. Run `/astra-mobile-project-init <slug> fill` when you have it.
+> project to query every time. Run `/astra-mobile-setup <slug> fill` when you have it.
 
 Same for an unresolved Key Event: if no flow has `is_key_event: true`, name the
 candidate flows and note that `/astra-mobile-weekly-report` will skip its Key Event card and
@@ -554,7 +554,7 @@ Setup:
 
 Then call the Skill tool with `astra-mobile-help`. It reads the stage map, the playbook and the
 project's documents, and gives the one next step. When Figma or the team changes later,
-`/astra-mobile-project-init <slug> refresh` records it.
+`/astra-mobile-setup <slug> refresh` records it.
 
 ## Refresh semantics
 

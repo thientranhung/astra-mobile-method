@@ -31,7 +31,7 @@ Snapshot: `~/Documents/5.GITHUB/_refs/skills` at commit `5863806`, plugin versio
 - **Size.** 27 promoted skills, 1,858 lines of `SKILL.md` plus 1,354 lines in sibling reference files
   (median SKILL.md ~70 lines; largest `pr` 170, `teach` 140). Three skills are 7 lines: `grill-me`,
   `grill-with-docs`, `wait-what`. For comparison, `our:skills` has 43 skills, 9,727 lines of `SKILL.md`, largest 603
-  (`astra-mobile-project-init`).
+  (`astra-mobile-setup`).
 - **Curation bar.** New skills are not accepted: "if you can compose the behaviour from existing skills, it
   doesn't get a new skill" (`.out-of-scope/new-skills.md:7-9`). Issues need an observed failure in a real session
   (`SCOPE.md:7-12`). Rejected ideas are kept as one file each in `.out-of-scope/` with prior requests listed.
@@ -209,8 +209,8 @@ Related: `retro/SKILL.md:37-44`: `CLAUDE.md`/`AGENTS.md` hold mostly navigation 
    router-from-summary bug is documented (`docs/engineering/ask-matt.md:59-61`).
 3. **Setup that explores first, leads with a recommended answer, one question per section, skips what it can
    infer, and writes pointer-only config** (`setup-matt-pocock-skills/SKILL.md:15-36,89-102`). Applies directly
-   to `astra-mobile-project-init` (603 lines today). Plus the hard/soft dependency split (ADR 0001): only skills
-   that produce wrong output without the manifest should say "run `/astra-mobile-project-init` first".
+   to `astra-mobile-setup` (603 lines today). Plus the hard/soft dependency split (ADR 0001): only skills
+   that produce wrong output without the manifest should say "run `/astra-mobile-setup` first".
 4. **One interview primitive** like `grilling` (recommended answer per question, frontier rounds, facts are the
    agent's job). 15 of our 43 skills have their own intake/questions heading (grep of `our:skills/*/SKILL.md`
    headings; contents not yet compared), so a shared model-invoked primitive may remove duplication. To verify.

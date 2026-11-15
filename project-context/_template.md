@@ -143,9 +143,9 @@ blocked_analyses:
     notes: "Needs a Print Completed / Print Failed pair with an error code."
 
 flows:
-  # Flows with nested `screens` cache — populated by /astra-mobile-project-init Step 5b.
+  # Flows with nested `screens` cache — populated by /astra-mobile-setup Step 5b.
   # Skills (/astra-mobile-data-taxonomy, /astra-mobile-user-persona, /astra-mobile-feature-health-check) read this
-  # cache to skip get_design_context calls. Re-fetch via /astra-mobile-project-init refresh.
+  # cache to skip get_design_context calls. Re-fetch via /astra-mobile-setup refresh.
   - page: Onboarding
     node_id: "42:156"
     category: ONBOARDING
@@ -192,7 +192,7 @@ flows:
 
 ## Notes
 
-Free-form PM notes go here. Preserved across `/astra-mobile-project-init refresh` runs.
+Free-form PM notes go here. Preserved across `/astra-mobile-setup refresh` runs.
 
 Examples of what belongs in Notes (not in frontmatter):
 - Aha moment definition and rationale

@@ -19,7 +19,7 @@ This lens does not add a new rubric. The CPO's rubrics already exist and are rep
 ## Usage
 
 ```
-/astra-mobile-cpo <document>        # a Confluence page URL, or the pasted text
+/astra-mobile-cpo <document>        # a ~~knowledge base page URL, or the pasted text
 ```
 
 ## When to Use

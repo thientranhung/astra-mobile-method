@@ -36,7 +36,7 @@ A taxonomy can pass Mode C completely while the data underneath is unusable — 
 - **Onboarding**: Understand the current tracking setup
 
 
-**When not to use:** to record app-level config like analytics ids and Figma files, use `/astra-mobile-project-init`. To read a live metric rather than design its event, use `/astra-mobile-metrics-review`.
+**When not to use:** to record app-level config like analytics ids and Figma files, use `/astra-mobile-setup`. To read a live metric rather than design its event, use `/astra-mobile-metrics-review`.
 
 ## Template Structure
 
@@ -135,9 +135,9 @@ Before any Figma work, read the **project context manifest** — it probably alr
 
 If the manifest has a matching flow (page name or category matches the PM's request), **use the stored `node_id` directly** and skip straight to Step 1d (per-screen detail). No need to re-run `get_metadata`.
 
-If the manifest is missing entirely: **stop and ask the PM to run `/astra-mobile-project-init <slug>` first**. Taxonomy output is noticeably worse without stored flows + analytics IDs + team info (can't cross-reference existing events, can't validate against BigQuery dataset, no persisted categories for future skills). Only fall back to ad-hoc Figma discovery (Step 1b) if the PM explicitly says "proceed without project context".
+If the manifest is missing entirely: **stop and ask the PM to run `/astra-mobile-setup <slug>` first**. Taxonomy output is noticeably worse without stored flows + analytics IDs + team info (can't cross-reference existing events, can't validate against BigQuery dataset, no persisted categories for future skills). Only fall back to ad-hoc Figma discovery (Step 1b) if the PM explicitly says "proceed without project context".
 
-If the manifest exists but the flow isn't in it: proceed with Step 1b-1c to discover just this feature, then suggest running `/astra-mobile-project-init <slug> refresh` after to persist the new flow.
+If the manifest exists but the flow isn't in it: proceed with Step 1b-1c to discover just this feature, then suggest running `/astra-mobile-setup <slug> refresh` after to persist the new flow.
 
 **1b. Parse the Figma URL** (only if PM provided a new link, not already in manifest). From `figma.com/design/<fileKey>/<fileName>?node-id=<nodeId>`:
 - Extract `fileKey`
@@ -163,9 +163,9 @@ The checklist MUST be populated from the `get_metadata` response — never list 
 
 **1d. Get screen details for each selected flow.**
 
-**Cache-first strategy** — check `flow.screens[]` in the manifest (populated by `/astra-mobile-project-init` Step 5b):
+**Cache-first strategy** — check `flow.screens[]` in the manifest (populated by `/astra-mobile-setup` Step 5b):
 
-- **If `flow.screens` is populated** (`screens_cached_at` set, list not empty) → **use cache**. Zero Figma call. Each cached screen already has `name`, `node_id`, `summary`, `user_actions` — everything Step 2 needs for event derivation. If cache is older than 30 days, surface a note ("Screen cache is X days old — run `/astra-mobile-project-init <slug> refresh` for latest") but proceed with cached data.
+- **If `flow.screens` is populated** (`screens_cached_at` set, list not empty) → **use cache**. Zero Figma call. Each cached screen already has `name`, `node_id`, `summary`, `user_actions` — everything Step 2 needs for event derivation. If cache is older than 30 days, surface a note ("Screen cache is X days old — run `/astra-mobile-setup <slug> refresh` for latest") but proceed with cached data.
 
 - **If `flow.screens` is empty** → fallback: call `mcp__figma-astraler-mcp__get_design_context` with that flow's `nodeId`, extract screens + user_actions, then **write back** to manifest via `save_project_context` so next run hits cache. Notify PM: "Cached N screens for flow X — future runs will be instant."
 
@@ -352,8 +352,8 @@ Call `get_project_context(slug=<active_app>)` first.
     `SIGNUP / SIGN IN`→`Auth`, `NOTIFICATIONS & PERMISSIONS`→`Notification`, `EXPERIMENTATION`→`Experiment`.
     **`MONETIZATION` is one-to-many** — a paywall screen is `Paywall`, a manage-subscription or billing
     screen is `Subscription`. Only the flow's content decides, so ask rather than guess.
-- **If manifest exists but has no flows** (empty table): the PM ran `/astra-mobile-project-init` without completing discovery. Tell them to run `/astra-mobile-project-init <slug> refresh` first, or fall back to manual `get_metadata` + checklist (same as Mode A Step 1c).
-- **If no manifest exists:** for a "new app taxonomy" workflow, **the right action is to run `/astra-mobile-project-init <slug>` first** — it does exactly the "ask Figma URL + discover flows + classify categories" dance and persists it. Tell the PM to run it, then come back to `/astra-mobile-data-taxonomy`. Only fall back to inline `get_metadata` discovery if the PM insists on skipping `/astra-mobile-project-init`.
+- **If manifest exists but has no flows** (empty table): the PM ran `/astra-mobile-setup` without completing discovery. Tell them to run `/astra-mobile-setup <slug> refresh` first, or fall back to manual `get_metadata` + checklist (same as Mode A Step 1c).
+- **If no manifest exists:** for a "new app taxonomy" workflow, **the right action is to run `/astra-mobile-setup <slug>` first** — it does exactly the "ask Figma URL + discover flows + classify categories" dance and persists it. Tell the PM to run it, then come back to `/astra-mobile-data-taxonomy`. Only fall back to inline `get_metadata` discovery if the PM insists on skipping `/astra-mobile-setup`.
 
 Rationale: Mode B is the widest-scope use of this skill; caching the discovery in the manifest means subsequent skills (user-persona, feature-health-check, etc.) all get the same flows for free.
 
@@ -523,7 +523,7 @@ has been recorded yet._
 **Step 7 — Follow Up**
 
 - Value variants → merge in the analytics tool, then re-run any analysis that filtered on the affected property
-- Property added mid-flight → record it in `analytics.migration.notes` via `/astra-mobile-project-init <slug> fill`, so every later skill knows the data before that date cannot be split on it
+- Property added mid-flight → record it in `analytics.migration.notes` via `/astra-mobile-setup <slug> fill`, so every later skill knows the data before that date cannot be split on it
 - Declared but never fired → `/astra-mobile-sprint-planning`, it is engineering work
 - A break that is neither migration nor release → `/astra-mobile-metric-investigation`
 

@@ -16,14 +16,14 @@ không biết hỏi kho kiến thức PM cái gì. Init xong thì dừng.
 | Bản đồ quy trình | 4 phase: Analysis → Planning → Solutioning → Implementation | "main flow" idea → ship, kèm on-ramp | các giai đoạn trong `stages.json`, nối với quy trình PRD và Bets của CPO |
 | Lệnh dẫn đường | `bmad-help`: xem dự án đã làm gì, chỉ bước kế | `ask-matt`: router chỉ skill hợp tình huống | **`/astra-mobile-help`** |
 | Cuối mỗi workflow | luôn chỉ bước kế | mỗi skill chỉ sang skill sau | mỗi skill tài liệu kết thúc bằng một dòng "bước kế" |
-| Cài đặt lần đầu | `workflow-init` | `setup-matt-pocock-skills` | `/astra-mobile-project-init` |
+| Cài đặt lần đầu | `workflow-init` | `setup-matt-pocock-skills` | `/astra-mobile-setup` |
 
 ## Thứ tự bắt buộc
 
 ```mermaid
 flowchart LR
   A["Cài plugin<br/>cho thư mục dự án"] --> B["Đăng nhập kho kiến thức PM<br/>/mcp → astraler-pm-kb"]
-  B --> C["/astra-mobile-project-init"]
+  B --> C["/astra-mobile-setup"]
   C --> D["Kho kiến thức dự án<br/>(Tech lead tạo)"]
   D --> E["Dựng kho từ tài liệu<br/>/astra-mobile-project-kb"]
   E --> F["Đi theo quy trình<br/>/astra-mobile-help"]

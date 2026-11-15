@@ -8,7 +8,7 @@
 
 1. Giới thiệu — hai mảnh, một câu lệnh chạy thế nào, 7 stage
 2. Cài đặt — binary, plugin, kiểm tra, cập nhật, GA4, App Store Connect
-3. Thiết lập từng app — Project, `/astra-mobile-project-init`, manifest và quy ước của nó
+3. Thiết lập từng app — Project, `/astra-mobile-setup`, manifest và quy ước của nó
 4. Connectors — category thay vì sản phẩm, quy tắc khi chưa kết nối
 5. Knowledge base — hai lớp, 23 tài liệu, đồng bộ
 6. Skills — bảng chọn skill theo tình huống, rồi 36 skill + 1 command theo stage
@@ -60,7 +60,7 @@ Bước 5 là chỗ nhiều run làm sai nhất. Xem mục 7.
 | 6. Spec & build | Làm gì, đo gì, hỏng kiểu gì | `/astra-mobile-write-bet`, `/astra-mobile-write-experiment`, `/astra-mobile-write-prd`, `/astra-mobile-pre-mortem`, `/astra-mobile-data-taxonomy`, `/astra-mobile-sprint-planning`, `/astra-mobile-roadmap-update` |
 | 7. Measure & iterate | Đã chạy thì sao | `/astra-mobile-weekly-report`, `/astra-mobile-metrics-review`, `/astra-mobile-metric-investigation`, `/astra-mobile-experiment-analysis`, `/astra-mobile-ab-test-analysis`, `/astra-mobile-activation-audit`, `/astra-mobile-retention-deep-dive`, `/astra-mobile-feature-health-check`, `/astra-mobile-diagnose-monetization`, `/astra-mobile-campaign-audit`, `/astra-mobile-app-review-analysis`, `/astra-mobile-aso-keywords`, `/astra-mobile-outcome-breakdown`, `/astra-mobile-release-notes`, `/astra-mobile-stakeholder-update` |
 
-Xuyên suốt: `/astra-mobile-project-init`, `/astraler-knowledge-search`, `/astra-mobile-audit-skills`, `/astra-mobile-first-product-analysis`, `/astra-mobile-brainstorm`.
+Xuyên suốt: `/astra-mobile-setup`, `/astraler-knowledge-search`, `/astra-mobile-audit-skills`, `/astra-mobile-first-product-analysis`, `/astra-mobile-brainstorm`.
 
 ---
 
@@ -105,7 +105,7 @@ Chỉ cần khi dùng GA4 tool. Acquisition đã chuyển sang `~~attribution`; 
 
 1. Nhận tin nhắn riêng (DM, 1Password) từ người quản lý key, gồm Key ID, Issuer ID, vendor number và file `AuthKey_<KeyID>.p8` đính kèm.
 2. Lưu file đính kèm. Để trong Downloads cũng được.
-3. Chạy `/astra-mobile-project-init <app>`, hoặc gõ "cài key App Store Connect" rồi dán nội dung tin nhắn. Claude tự gọi `configure_app_store_connect`, tool tự tìm file trong Downloads, Desktop hoặc Documents, kiểm tra với Apple rồi chép file vào `~/.claude-pm-data/` (chỉ bạn đọc được). Xong thì xoá file trong Downloads.
+3. Chạy `/astra-mobile-setup <app>`, hoặc gõ "cài key App Store Connect" rồi dán nội dung tin nhắn. Claude tự gọi `configure_app_store_connect`, tool tự tìm file trong Downloads, Desktop hoặc Documents, kiểm tra với Apple rồi chép file vào `~/.claude-pm-data/` (chỉ bạn đọc được). Xong thì xoá file trong Downloads.
 
 Không cần gõ lệnh Terminal hay đường dẫn file. Không dán nội dung file `.p8` vào chat.
 
@@ -188,7 +188,7 @@ Gõ `/` phải thấy các skill `mobile-pm`. Thiếu tool → restart chưa đ�
 > 3. Settings → Connectors: bật **Atlassian** và **Amplitude** (và Gmail, Google Calendar nếu dùng) nếu chưa bật. Plugin không còn mang các server này; ai trước đây chỉ dùng bản trong plugin sẽ không có tool Jira/Confluence/Amplitude cho tới khi bật.
 > 4. Bản này **không đổi** bundled knowledge base, nên không cần chat "sync knowledge base".
 > 5. Thoát hẳn Claude Desktop bằng **Cmd+Q** (đóng cửa sổ là chưa đủ), mở lại, và bắt đầu một **cuộc trò chuyện mới** — cuộc trò chuyện cũ vẫn thấy danh sách tool trước khi cập nhật.
-> 6. Chạy lại `/astra-mobile-project-init <slug>` — system prompt đã đổi ở 1.6.6 (thêm các tool App Store Connect mới).
+> 6. Chạy lại `/astra-mobile-setup <slug>` — system prompt đã đổi ở 1.6.6 (thêm các tool App Store Connect mới).
 
 ## Gỡ cài đặt
 
@@ -202,13 +202,13 @@ Plugin: Customize → Plugins → `mobile-pm` → Uninstall. Binary: `uv tool un
 
 Claude Desktop → Projects → New Project, đặt tên `<tên app> PM`. Mỗi Project = một app = một manifest. Custom Instructions của Project chứa system prompt và dòng `active_app: <slug>`, đó là cách mọi skill biết đang làm việc với app nào.
 
-## `/astra-mobile-project-init` — ba chế độ
+## `/astra-mobile-setup` — ba chế độ
 
 | Lệnh | Làm gì | Khi nào |
 |---|---|---|
-| `/astra-mobile-project-init <slug>` | Tạo mới: wizard hỏi app info, Figma, analytics id, team, khám phá flow từ Figma, chọn Key Event, ghi manifest | App mới |
-| `/astra-mobile-project-init <slug> refresh` | Chạy lại khám phá Figma, giữ ghi chú của PM | Figma đổi cấu trúc, thêm flow |
-| `/astra-mobile-project-init <slug> fill` | Chỉ hỏi các trường còn trống, không gọi Figma | Analytics id đến sau, thêm một giá trị |
+| `/astra-mobile-setup <slug>` | Tạo mới: wizard hỏi app info, Figma, analytics id, team, khám phá flow từ Figma, chọn Key Event, ghi manifest | App mới |
+| `/astra-mobile-setup <slug> refresh` | Chạy lại khám phá Figma, giữ ghi chú của PM | Figma đổi cấu trúc, thêm flow |
+| `/astra-mobile-setup <slug> fill` | Chỉ hỏi các trường còn trống, không gọi Figma | Analytics id đến sau, thêm một giá trị |
 
 Wizard luôn nói rõ chế độ trước khi làm. Chế độ tạo mới gặp manifest đã có sẽ dừng và hỏi, không ghi đè.
 
@@ -226,7 +226,7 @@ Wizard hỏi những gì:
 
 Wizard ghi file `~/Desktop/<slug>-pm-setup.md`, mở nó trong editor và copy sẵn vào clipboard. Vào Project → Customize → Custom Instructions → Cmd+V → Save. Dòng cuối phải là `active_app: <slug>`. Kiểm tra bằng cách hỏi **"Project hiện tại là gì?"**: Claude phải nêu đúng app và đọc được manifest.
 
-System prompt luôn là bản mới nhất bundled trong plugin. Sửa Custom Instructions bằng tay sẽ bị ghi đè ở lần `/astra-mobile-project-init` sau, nên đừng sửa ở đó.
+System prompt luôn là bản mới nhất bundled trong plugin. Sửa Custom Instructions bằng tay sẽ bị ghi đè ở lần `/astra-mobile-setup` sau, nên đừng sửa ở đó.
 
 ## Manifest chứa gì
 
@@ -338,8 +338,8 @@ Tra bảng này trước. Cột phải là skill đúng cho việc đó; cột g
 
 | Bạn đang cần | Đừng dùng | Gõ |
 |---|---|---|
-| Bắt đầu với một app chưa có manifest | bất kỳ skill nào khác, chúng sẽ hỏi lại id | `/astra-mobile-project-init <slug>` |
-| Thêm một analytics id đến muộn | `/astra-mobile-project-init <slug>` tạo mới, nó sẽ dừng | `/astra-mobile-project-init <slug> fill` |
+| Bắt đầu với một app chưa có manifest | bất kỳ skill nào khác, chúng sẽ hỏi lại id | `/astra-mobile-setup <slug>` |
+| Thêm một analytics id đến muộn | `/astra-mobile-setup <slug>` tạo mới, nó sẽ dừng | `/astra-mobile-setup <slug> fill` |
 | Số liệu tuần để gửi team | `/astra-mobile-metrics-review`, không ra file | `/astra-mobile-weekly-report` |
 | Scorecard so baseline, không cần file | `/astra-mobile-weekly-report`, dài | `/astra-mobile-metrics-review <tuần>` |
 | Một metric vừa sụt, vì sao | `/astra-mobile-metrics-review`, chỉ nhìn tổng | `/astra-mobile-metric-investigation <metric>` |
@@ -369,7 +369,7 @@ Tra bảng này trước. Cột phải là skill đúng cho việc đó; cột g
 | Viết PRD | `/astra-mobile-idea-evaluation`, quyết định đã xong | `/astra-mobile-write-prd` |
 | PRD có đủ chuẩn chưa | tự đọc lại | `/astra-mobile-write-prd review` |
 | Spec xong, trước khi build | `/astra-mobile-write-prd` lại | `/astra-mobile-pre-mortem` rồi `/astra-mobile-data-taxonomy` |
-| Event cho feature mới, hoặc audit dữ liệu | `/astra-mobile-project-init`, đó là config app | `/astra-mobile-data-taxonomy` |
+| Event cho feature mới, hoặc audit dữ liệu | `/astra-mobile-setup`, đó là config app | `/astra-mobile-data-taxonomy` |
 | Xếp sprint theo capacity | `/astra-mobile-roadmap-update`, đó là ưu tiên | `/astra-mobile-sprint-planning` |
 | Đổi ưu tiên, dời timeline | `/astra-mobile-sprint-planning`, đó là một sprint | `/astra-mobile-roadmap-update` |
 | Nốt "What's New" cho store | `/astra-mobile-stakeholder-update` | `/astra-mobile-release-notes` |
@@ -384,7 +384,7 @@ Mỗi skill dưới đây ghi: mục đích, khi nào không dùng (skill nào t
 
 ## Setup và bảo trì
 
-### `/astra-mobile-project-init <slug> [refresh|fill]`
+### `/astra-mobile-setup <slug> [refresh|fill]`
 
 Tạo hoặc cập nhật manifest của app. Xem mục 3. Không dùng để thiết kế event (`/astra-mobile-data-taxonomy`) hay kiểm tra skill (`/astra-mobile-audit-skills`).
 
@@ -627,7 +627,7 @@ Pre-mortem ra instrumentation bundle; data-taxonomy biến nó thành event và 
 | Triệu chứng | Nguyên nhân | Làm gì |
 |---|---|---|
 | Không thấy PM tool hoặc thiếu tool mới | Process MCP cũ còn chạy | Cmd+Q Desktop, mở lại. Kiểm tra bằng `pm-assistant` trong terminal: thấy banner FastMCP là OK |
-| Skill hỏi lại Amplitude id, Figma URL | Manifest thiếu trường | `/astra-mobile-project-init <slug> fill` |
+| Skill hỏi lại Amplitude id, Figma URL | Manifest thiếu trường | `/astra-mobile-setup <slug> fill` |
 | Claude không biết app hiện tại | Custom Instructions thiếu dòng `active_app` | Dán lại từ `~/Desktop/<slug>-pm-setup.md` |
 | "Sync knowledge base" không thấy tài liệu mới | Chưa `uv tool upgrade`, hoặc quên restart | Upgrade → restart → chat "sync knowledge base" |
 | `fetch_app_store_reviews` trả 403 | Key thiếu role, **hoặc** app không thuộc team của key | Gọi `configure_app_store_connect()` không tham số; nó nói rõ trường hợp nào |
@@ -666,7 +666,7 @@ Pre-mortem ra instrumentation bundle; data-taxonomy biến nó thành event và 
    → https://gitlab.com/hunghoang/mobile-pm-toolkit.git → Install mobile-pm
 3. Cmd+Q, mở lại
 4. Settings → Connectors: bật Amplitude, Atlassian, BigQuery, Figma, AppsFlyer nếu có
-5. New Project "<app> PM" → /astra-mobile-project-init <slug> → Cmd+V vào Custom Instructions → Save
+5. New Project "<app> PM" → /astra-mobile-setup <slug> → Cmd+V vào Custom Instructions → Save
 6. Chat "sync knowledge base"
 7. /astra-mobile-weekly-report
 ```

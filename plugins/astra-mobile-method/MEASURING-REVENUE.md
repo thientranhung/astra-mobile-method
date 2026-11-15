@@ -20,7 +20,7 @@ So: if `analytics.amplitude.revenue.events` is configured, compute the figure fo
 
 Nothing there? Two possibilities, and they need different responses:
 
-- **Revenue exists but isn't configured** — check for yourself with `get_amp_taxonomy(action="events", projectId)`. Subscription pipes emit recognisable names (`Subscription Renewed`, `Trial Converted`, `Introductory Offer Converted`). If you find them, measure anyway *and* tell the PM to run `/astra-mobile-project-init <slug> fill` so the next session doesn't rediscover it.
+- **Revenue exists but isn't configured** — check for yourself with `get_amp_taxonomy(action="events", projectId)`. Subscription pipes emit recognisable names (`Subscription Renewed`, `Trial Converted`, `Introductory Offer Converted`). If you find them, measure anyway *and* tell the PM to run `/astra-mobile-setup <slug> fill` so the next session doesn't rediscover it.
 - **Revenue genuinely isn't in analytics** — fall back to the static figures, and say which ones you used.
 
 **The event list is a claim about completeness, and it is usually wrong in one direction.**

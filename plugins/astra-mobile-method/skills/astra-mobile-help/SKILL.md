@@ -1,6 +1,6 @@
 ---
 name: astra-mobile-help
-description: The guide. Tells the PM where the app is, the one thing to do next, why (from the team playbook), and what to type; lists the skills that fit when asked. Use when the PM says "tôi mới", "bắt đầu thế nào", "giờ làm gì", "tiếp theo là gì", "what should I do next", "which skill", "có những skill nào", or seems lost; also at the end of /astra-mobile-project-init.
+description: The guide. Tells the PM where the app is, the one thing to do next, why (from the team playbook), and what to type; lists the skills that fit when asked. Use when the PM says "tôi mới", "bắt đầu thế nào", "giờ làm gì", "tiếp theo là gì", "what should I do next", "which skill", "có những skill nào", or seems lost; also at the end of /astra-mobile-setup.
 argument-hint: "[question, or 'skills']"
 ---
 
@@ -28,7 +28,7 @@ Stop at the first one missing and make it the step.
      `astraler-knowledge` → Authenticate, team key from the PM lead). Stop.
    - An error: say which, and stop.
 2. **The app.** No `.claude/astraler-pm.json` in this folder: the step is
-   `/astra-mobile-project-init <slug>`. Stop.
+   `/astra-mobile-setup <slug>`. Stop.
 3. **Project knowledge.** No `knowledge/` in this folder: one line ("your work is not in the project's
    knowledge yet: `/astraler-knowledge-init --project <slug>`") and go on. Nothing has to be created by anyone else.
 

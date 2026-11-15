@@ -90,7 +90,7 @@ More lenses (engineering lead, design, marketing…) are added through `lenses/r
 
 ### Reporting & setup (4)
 
-`/astra-mobile-weekly-report` · `/astra-mobile-project-init` · `/astra-mobile-audit-skills` ·
+`/astra-mobile-weekly-report` · `/astra-mobile-setup` · `/astra-mobile-audit-skills` ·
 `/astra-mobile-sync-standards` (pull a team document from Confluence into `standards/`)
 
 Asking the knowledge base and building the project's knowledge are in the **astraler-knowledge** plugin:
@@ -110,11 +110,11 @@ Asking the knowledge base and building the project's knowledge are in the **astr
 
 ## App context comes from the manifest, not from re-asking
 
-`/astra-mobile-project-init` writes one manifest per app (Figma files and flows, Amplitude / BigQuery / GA4
+`/astra-mobile-setup` writes one manifest per app (Figma files and flows, Amplitude / BigQuery / GA4
 IDs, team, OKRs, metric targets, monetization), and `.claude/astraler-pm.json` in the working
 folder to mark it as the active app. A `SessionStart` hook loads the PM rules and that app at the
 start of each session. Every other skill reads the manifest with `get_project_context` instead
-of asking the PM again. Run `/astra-mobile-project-init` once per app, and re-run it with `refresh` when Figma
+of asking the PM again. Run `/astra-mobile-setup` once per app, and re-run it with `refresh` when Figma
 or the analytics setup changes.
 
 ## Example: writing a bet, then its PRD

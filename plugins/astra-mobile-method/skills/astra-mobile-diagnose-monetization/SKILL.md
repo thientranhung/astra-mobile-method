@@ -43,7 +43,7 @@ Call `get_project_context` first. It supplies `analytics.amplitude.project_id` (
 
 1. Ask for only the id this skill needs (the Amplitude project id and the BigQuery dataset — revenue has no source of truth without the latter), not the whole set
 2. Offer to persist it with `save_project_context` so it is asked once, not every session
-3. If the PM declines or is unsure, proceed with the value they give for this run, and tell them `/astra-mobile-project-init <slug> fill` fixes it permanently without re-running Figma discovery
+3. If the PM declines or is unsure, proceed with the value they give for this run, and tell them `/astra-mobile-setup <slug> fill` fixes it permanently without re-running Figma discovery
 
 Tools for this skill:
 - `query_amplitude_data(...)` → each funnel stage, segmented by platform and country

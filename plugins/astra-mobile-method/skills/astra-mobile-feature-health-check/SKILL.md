@@ -47,7 +47,7 @@ Call `get_project_context` first. It supplies `analytics.amplitude.project_id` (
 
 1. Ask for only the id this skill needs (the Amplitude project id), not the whole set
 2. Offer to persist it with `save_project_context` so it is asked once, not every session
-3. If the PM declines or is unsure, proceed with the value they give for this run, and tell them `/astra-mobile-project-init <slug> fill` fixes it permanently without re-running Figma discovery
+3. If the PM declines or is unsure, proceed with the value they give for this run, and tell them `/astra-mobile-setup <slug> fill` fixes it permanently without re-running Figma discovery
 
 Team uses **Amplitude** (add via Settings → Connectors: `https://mcp.amplitude.com/mcp`). Pull Adoption (A) and Retention (R) for each feature directly.
 
@@ -74,7 +74,7 @@ Features in the manifest for <app>:
 Evaluate all, or pick a subset (e.g. "1,3,5")?
 ```
 
-Only ask the PM to name features by hand when the manifest is missing or `flows[]` is empty — then point them at `/astra-mobile-project-init <slug> refresh`.
+Only ask the PM to name features by hand when the manifest is missing or `flows[]` is empty — then point them at `/astra-mobile-setup <slug> refresh`.
 
 Then run Step 1a and Step 1b in that order for each selected feature — every TARS figure is measured *within* the target cohort, so the cohort has to exist before any number is read.
 

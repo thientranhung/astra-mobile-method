@@ -30,7 +30,7 @@ plugins/*/pm-assistant/
 # Claude Code per-user local settings (personal permissions)
 .claude/settings.local.json
 
-# Active-app pointer written by /astra-mobile-project-init into the PM's working folder.
+# Active-app pointer written by /astra-mobile-setup into the PM's working folder.
 # Per user and per folder, so never committed here.
 .claude/astraler-pm.json
 

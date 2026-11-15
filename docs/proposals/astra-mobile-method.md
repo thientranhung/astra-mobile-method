@@ -167,7 +167,7 @@ Chưa làm được: bản đo trên Lumo (cần anh đăng nhập `/mcp` bằng
 1. **Một repo là một quyền đọc:** ai cài plugin từ repo riêng tư này cũng đọc được `knowledge/content/`
    (có bản chụp tài liệu của anh Hùng), code Worker và cấu hình instance. Chấp nhận (đều là người
    trong công ty), hay để nội dung kho PM ở repo riêng?
-2. **Tên lệnh:** lệnh dẫn đường đang đặt `/astra-mobile-help`, cài đặt vẫn là `/astra-mobile-project-init`.
+2. **Tên lệnh:** lệnh dẫn đường đang đặt `/astra-mobile-help`, cài đặt vẫn là `/astra-mobile-setup`.
    Đổi thành `/astra-mobile` và `/astra-mobile-setup` không?
 3. **Tên kho kiến thức PM:** đang đặt `astra-mobile-knowledge`; hay bỏ "mobile" vì là kiến thức PM chung?
 4. **Chuyển kho PM đang chạy thật** sang tên mới (`knowledge.astraler.com`): mọi người đang dùng phải
