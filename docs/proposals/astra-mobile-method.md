@@ -162,7 +162,19 @@ Repo mới `thientranhung/astra-mobile-method` (riêng tư), thư mục `~/Docum
 Chưa làm được: bản đo trên Lumo (cần anh đăng nhập `/mcp` bằng key). Kịch bản mới:
 `~/Documents/2.DEV/kb-sandbox/lumo/KICH-BAN-TEST.md`.
 
-## Cần anh quyết
+## 2026-11-15: lên 3.0.0
+
+- Không chạy Lumo trước phát hành (anh quyết).
+- Kho kiến thức đã rời repo này từ 2026-11-14, nên câu 1, 3, 4 và 5 dưới đây không còn là việc ở đây.
+- Câu 2: đổi `/astra-mobile-project-init` thành `/astra-mobile-setup`. `/astra-mobile-help` giữ tên,
+  vì `/astra-mobile` trơn phá quy ước `astra-mobile-<name>` và trùng tên marketplace cũ.
+- Bước 7 đã làm: cắt chữ chung chung ở 4 skill, tách `setup` và `data-taxonomy` sang `references/`,
+  gộp khối analytics vào `ANALYTICS-SETUP.md` (có luật giai đoạn), mỗi skill một bước kế. Hai skill
+  bảo trì là `sync-standards` và `audit-skills` chỉ chạy khi gõ lệnh.
+- Phát hành qua marketplace chung `astraler-plugins`, có dependency `astraler-knowledge ^0.3.0`.
+  Các bước ghi trong `README.md` § Releasing, thay đổi ghi trong `CHANGELOG.md`.
+
+## Cần anh quyết (2026-11-13, đã cũ: xem mục trên)
 
 1. **Một repo là một quyền đọc:** ai cài plugin từ repo riêng tư này cũng đọc được `knowledge/content/`
    (có bản chụp tài liệu của anh Hùng), code Worker và cấu hình instance. Chấp nhận (đều là người

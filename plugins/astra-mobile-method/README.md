@@ -12,8 +12,8 @@ Anthropic `product-management` plugin alongside this one**, because the duplicat
 ## Installation
 
 ```bash
-claude plugin marketplace add thientranhung/astra-mobile-method   # once per machine
-cd ~/work/<app> && claude plugin install astra-mobile-method@astra-mobile --scope local
+claude plugin marketplace add thientranhung/astraler-plugins   # once per machine
+cd ~/work/<app> && claude plugin install astra-mobile-method@astraler-plugins --scope local
 ```
 
 Install it per mobile project folder (`--scope local` or `--scope project`), not for the whole
@@ -21,7 +21,7 @@ machine. Every command is prefixed `/astra-mobile-` so it never collides with ot
 
 The plugin brings its own MCP server (`astraler-pm-server/`, started with `uv`) for project context,
 calculations, App Store Connect and GA4. Only `uv` needs to be installed. Astraler knowledge (the PM knowledge base and
-each app's knowledge) comes with the separate **astraler-knowledge** plugin: install it for the same project and sign in once through `/mcp` with the team key. The repo root `README.md` has the full steps.
+each app's knowledge) comes with the separate **astraler-knowledge** plugin, which installs with this one as a dependency; sign in once through `/mcp` with the team key. The repo root `README.md` has the full steps.
 
 For work in the browser (store pages, competitor sites, dashboards without an API), the team uses
 [BrowserSkill](https://github.com/Tencent/BrowserSkill), also once per machine; the session hook

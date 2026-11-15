@@ -68,11 +68,14 @@ Then move the baseline in this table. Never push to the upstream repos.
 # frontmatter, and manifest field paths against the ProjectContext schema.
 python3 scripts/validate-skills.py      # tool names from astraler-pm-server source and scripts/knowledge-tools.json
 
-# Test the plugin locally, inside Claude Code:
-#   /plugin marketplace add /Users/tranthien/Documents/5.GITHUB/astra-mobile-method
-#   /plugin install astra-mobile-method@astra-mobile
-# After editing a skill: /plugin marketplace update astra-mobile, then restart the session.
+# Test the plugin locally, with its dependency (astraler-knowledge) loaded from its checkout:
+claude --plugin-dir ~/Documents/2.DEV/2.PRIVATE/astraler-knowledge-plugin/plugins/astraler-knowledge \
+       --plugin-dir plugins/astra-mobile-method
 ```
+
+PMs install from Astraler's shared marketplace `thientranhung/astraler-plugins`
+(`astra-mobile-method@astraler-plugins`). This repo's own marketplace `astra-mobile` is for local
+testing only: its bare `astraler-knowledge` dependency does not resolve there, so use `--plugin-dir`.
 
 The validator checks wiring. It cannot tell whether a skill still describes the playbook it cites.
 For that, run `/astra-mobile-audit-skills <name>` after editing a skill, or `/astra-mobile-audit-skills all` before a
@@ -157,9 +160,17 @@ Three rules when editing any of this:
 `astraler-pm-server/src/pm_assistant/models/schemas.py`.** Skipping the bump causes silent data loss. An older server sees a version it still
 supports, parses the file, drops every field it doesn't know, and writes that back.
 
-A release bumps the version in **both** of these in lockstep:
+A release bumps the version in **three** places in lockstep:
 - `plugins/astra-mobile-method/.claude-plugin/plugin.json` (`version`)
 - `.claude-plugin/marketplace.json` (the `astra-mobile-method` entry's `version`)
+- the `astra-mobile-method` entry in `~/Documents/2.DEV/2.PRIVATE/astraler-plugins` (edit only our
+  entry and README row; push only with the user's yes, and after this repo's tag is pushed)
+
+Then a `CHANGELOG.md` section, and the tag `astra-mobile-method--vX.Y.Z` made with
+`claude plugin tag --push` from `plugins/astra-mobile-method` (dependency ranges resolve against
+`<name>--v<version>` tags, not `vX.Y.Z`), then `gh release create`. Full steps: root `README.md`
+§ Releasing. The dependency on `astraler-knowledge` (`^0.3.0`, in `plugin.json`) is tightened only
+after testing against its newer release.
 
 Use conventional-commit style with a version note, e.g. `feat(standards): … (v2.0.1)`.
 

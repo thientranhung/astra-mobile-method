@@ -65,10 +65,14 @@ Add the marketplace once per machine, then **install the plugin only in your mob
 folders**, so it never loads in unrelated projects:
 
 ```bash
-claude plugin marketplace add thientranhung/astra-mobile-method   # once per machine
-cd ~/work/<app>                                                        # each mobile project folder
-claude plugin install astra-mobile-method@astra-mobile --scope local     # only this folder, only you
+claude plugin marketplace add thientranhung/astraler-plugins                # once per machine
+cd ~/work/<app>                                                             # each mobile project folder
+claude plugin install astra-mobile-method@astraler-plugins --scope local    # only this folder, only you
 ```
+
+`astraler-plugins` is Astraler's one marketplace; the repos are private, so you need a GitHub
+account with access (`gh auth login`). Installing astra-mobile-method also installs its dependency,
+the **astraler-knowledge** plugin (step 5).
 
 `--scope local` writes `.claude/settings.local.json` (personal, not committed). Use `--scope project`
 instead to share the setting with everyone who opens that folder (`.claude/settings.json`).
@@ -83,11 +87,11 @@ its environment in `~/.claude-astraler-pm/_runtime/venv`.
 
 ### 5. Astraler knowledge (the astraler-knowledge plugin)
 
-The PM knowledge base and each app's knowledge come with a separate plugin. Install it for the same project:
+The PM knowledge base and each app's knowledge come with a separate plugin, which step 4 installed
+as a dependency. If it is missing (for example after `claude plugin prune`), install it for the same folder:
 
 ```
-/plugin marketplace add /Users/tranthien/Documents/2.DEV/2.PRIVATE/astraler-knowledge-plugin
-/plugin install astraler-knowledge@astraler-knowledge --scope project
+/plugin install astraler-knowledge@astraler-plugins --scope local
 ```
 
 Then run `/astraler-knowledge-init`: it checks the sign-in and says how (you click `/mcp` → `astraler-knowledge` →
@@ -130,8 +134,24 @@ not the installed copy, which is overwritten on every update.
 
 | | Command |
 |---|---|
-| Update | `/plugin marketplace update astra-mobile`, then restart Claude Code |
-| Remove | `/plugin uninstall astra-mobile-method@astra-mobile` (your data in `~/.claude-astraler-pm/` stays) |
+| Update | `/plugin marketplace update astraler-plugins`, then `/plugin update astra-mobile-method@astraler-plugins` and `/reload-plugins` (or a new session). Auto-update is off by default for this marketplace; you can turn it on in `/plugin` → Marketplaces |
+| Remove | `/plugin uninstall astra-mobile-method@astraler-plugins` (your data in `~/.claude-astraler-pm/` stays) |
+| From 2.x | Uninstall the old plugin first: `/plugin uninstall astraler-mobile-pm@astraler-pm`, then `/plugin marketplace remove astraler-pm`, then install as above. Your manifests in `~/.claude-astraler-pm/` are kept. See [CHANGELOG.md](CHANGELOG.md) |
+
+### Releasing (maintainers)
+
+The steps Astraler's plugins share (2026-11-15):
+
+1. Bump `version` in `plugins/astra-mobile-method/.claude-plugin/plugin.json`, in this repo's
+   `.claude-plugin/marketplace.json` (local testing), and in the `astra-mobile-method` entry of
+   `thientranhung/astraler-plugins` (edit only that entry and its README row).
+2. Add a `## X.Y.Z · YYYY-MM-DD` section to `CHANGELOG.md`.
+3. Run the checks below, `claude plugin validate .` and `claude plugin validate plugins/astra-mobile-method`.
+4. Merge to `main` and push. The marketplace entry tracks the default branch.
+5. Tag from the plugin folder: `cd plugins/astra-mobile-method && claude plugin tag --push`
+   (it creates `astra-mobile-method--vX.Y.Z`, the name dependency ranges resolve against).
+6. `gh release create astra-mobile-method--vX.Y.Z --notes-file <that CHANGELOG section>`.
+7. Push the astraler-plugins entry last, then test a fresh install in a scratch folder.
 
 ## For maintainers
 
