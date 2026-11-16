@@ -1,6 +1,6 @@
 # Setup: analytics, revenue and the Key Event
 
-> Part of `/astra-mobile-setup`. Read it when the PM has an analytics project to record: in create or refresh mode at `launch` or `growth`, earlier only if the PM offers an Amplitude id, and in fill mode for the revenue, currency and Key Event gaps.
+> Part of `/astra-mobile-init`. Read it when the PM has an analytics project to record: in create or refresh mode at `launch` or `growth`, earlier only if the PM offers an Amplitude id, and in fill mode for the revenue, currency and Key Event gaps.
 
 ## Analytics in the Step 3 wizard
 

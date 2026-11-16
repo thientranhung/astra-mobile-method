@@ -17,8 +17,8 @@ Call `get_project_context(slug=<active_app>)` first.
     `SIGNUP / SIGN IN`→`Auth`, `NOTIFICATIONS & PERMISSIONS`→`Notification`, `EXPERIMENTATION`→`Experiment`.
     **`MONETIZATION` is one-to-many** — a paywall screen is `Paywall`, a manage-subscription or billing
     screen is `Subscription`. Only the flow's content decides, so ask rather than guess.
-- **If manifest exists but has no flows** (empty table): the PM ran `/astra-mobile-setup` without completing discovery. Tell them to run `/astra-mobile-setup <slug> refresh` first, or fall back to manual `get_metadata` + checklist (read Step 1c and 1c-list in [mode-a-new-feature.md](mode-a-new-feature.md) for that discovery).
-- **If no manifest exists:** for a "new app taxonomy" workflow, **the right action is to run `/astra-mobile-setup <slug>` first** — it does exactly the "ask Figma URL + discover flows + classify categories" dance and persists it. Tell the PM to run it, then come back to `/astra-mobile-data-taxonomy`. Only fall back to inline `get_metadata` discovery if the PM insists on skipping `/astra-mobile-setup`.
+- **If manifest exists but has no flows** (empty table): the PM ran `/astra-mobile-init` without completing discovery. Tell them to run `/astra-mobile-init <slug> refresh` first, or fall back to manual `get_metadata` + checklist (read Step 1c and 1c-list in [mode-a-new-feature.md](mode-a-new-feature.md) for that discovery).
+- **If no manifest exists:** for a "new app taxonomy" workflow, **the right action is to run `/astra-mobile-init <slug>` first** — it does exactly the "ask Figma URL + discover flows + classify categories" dance and persists it. Tell the PM to run it, then come back to `/astra-mobile-data-taxonomy`. Only fall back to inline `get_metadata` discovery if the PM insists on skipping `/astra-mobile-init`.
 
 Rationale: Mode B is the widest-scope use of this skill; caching the discovery in the manifest means subsequent skills (user-persona, feature-health-check, etc.) all get the same flows for free.
 

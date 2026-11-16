@@ -18,9 +18,9 @@ Before any Figma work, read the **project context manifest** — it probably alr
 
 If the manifest has a matching flow (page name or category matches the PM's request), **use the stored `node_id` directly** and skip straight to Step 1d (per-screen detail). No need to re-run `get_metadata`.
 
-If the manifest is missing entirely: **stop and ask the PM to run `/astra-mobile-setup <slug>` first**. Taxonomy output is noticeably worse without stored flows + analytics IDs + team info (can't cross-reference existing events, can't validate against BigQuery dataset, no persisted categories for future skills). Only fall back to ad-hoc Figma discovery (Step 1b) if the PM explicitly says "proceed without project context".
+If the manifest is missing entirely: **stop and ask the PM to run `/astra-mobile-init <slug>` first**. Taxonomy output is noticeably worse without stored flows + analytics IDs + team info (can't cross-reference existing events, can't validate against BigQuery dataset, no persisted categories for future skills). Only fall back to ad-hoc Figma discovery (Step 1b) if the PM explicitly says "proceed without project context".
 
-If the manifest exists but the flow isn't in it: proceed with Step 1b-1c to discover just this feature, then suggest running `/astra-mobile-setup <slug> refresh` after to persist the new flow.
+If the manifest exists but the flow isn't in it: proceed with Step 1b-1c to discover just this feature, then suggest running `/astra-mobile-init <slug> refresh` after to persist the new flow.
 
 **1b. Parse the Figma URL** (only if PM provided a new link, not already in manifest). From `figma.com/design/<fileKey>/<fileName>?node-id=<nodeId>`:
 - Extract `fileKey`
@@ -46,9 +46,9 @@ The checklist MUST be populated from the `get_metadata` response — never list 
 
 **1d. Get screen details for each selected flow.**
 
-**Cache-first strategy** — check `flow.screens[]` in the manifest (populated by `/astra-mobile-setup` Step 5b):
+**Cache-first strategy** — check `flow.screens[]` in the manifest (populated by `/astra-mobile-init` Step 5b):
 
-- **If `flow.screens` is populated** (`screens_cached_at` set, list not empty) → **use cache**. Zero Figma call. Each cached screen already has `name`, `node_id`, `summary`, `user_actions` — everything Step 2 needs for event derivation. If cache is older than 30 days, surface a note ("Screen cache is X days old — run `/astra-mobile-setup <slug> refresh` for latest") but proceed with cached data.
+- **If `flow.screens` is populated** (`screens_cached_at` set, list not empty) → **use cache**. Zero Figma call. Each cached screen already has `name`, `node_id`, `summary`, `user_actions` — everything Step 2 needs for event derivation. If cache is older than 30 days, surface a note ("Screen cache is X days old — run `/astra-mobile-init <slug> refresh` for latest") but proceed with cached data.
 
 - **If `flow.screens` is empty** → fallback: call `mcp__figma-astraler-mcp__get_design_context` with that flow's `nodeId`, extract screens + user_actions, then **write back** to manifest via `save_project_context` so next run hits cache. Notify PM: "Cached N screens for flow X — future runs will be instant."
 

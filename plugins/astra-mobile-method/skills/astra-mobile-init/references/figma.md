@@ -1,6 +1,6 @@
 # Setup: Figma
 
-> Part of `/astra-mobile-setup`. Read it in create or refresh mode when the PM has Figma files to record. Never in fill mode.
+> Part of `/astra-mobile-init`. Read it in create or refresh mode when the PM has Figma files to record. Never in fill mode.
 
 ## Figma in the Step 3 wizard
 
@@ -20,7 +20,7 @@ Ask PM which layout they use, then branch:
 - **Design system Figma URL** (label = `design-system`)
 - **Wireframes Figma URL** (label = `wireframes`)
 
-At least ONE URL is required for flow discovery. PM can also skip all Figma URLs — manifest will be saved without flows, they run `/astra-mobile-setup <slug> refresh` later.
+At least ONE URL is required for flow discovery. PM can also skip all Figma URLs — manifest will be saved without flows, they run `/astra-mobile-init <slug> refresh` later.
 
 ### Step 4: Parse each Figma URL
 

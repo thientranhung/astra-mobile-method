@@ -239,7 +239,7 @@ class ProjectAppInfo(BaseModel):
 
 
 class ProjectFigmaFile(BaseModel):
-    label: str = Field(description="Role tag written by /astra-mobile-setup: 'all-in-one', 'onboarding', "
+    label: str = Field(description="Role tag written by /astra-mobile-init: 'all-in-one', 'onboarding', "
                                    "'paywall', 'feature', 'design-system', 'wireframes', or a PM-chosen "
                                    "custom tag. The first four are flow-bearing; downstream skills discover "
                                    "flows from those and skip the rest. There is no 'production' label.")
@@ -463,7 +463,7 @@ class ProjectFlow(BaseModel):
     is_key_event: bool = Field(default=False, description="True if this flow contains the app's Key Event")
     key_event: list[KeyEventPart] = Field(default_factory=list, description="What to query for the Key Event, verified against get_events. A list because the behaviour is often reachable by more than one path: on one app a completed setup and an auto-discovered in-network connection are both 'connected a printer', and counting only the first undercounted it 4.4x. More than one entry means the union. Empty while the flag above is true means the Key Event is named but unqueryable — the render says so, loudly.")
     notes: str = Field(default="", description="Free-form notes from PM")
-    screens: list[FlowScreen] = Field(default_factory=list, description="Cached screen summaries — populated by /astra-mobile-setup to skip Figma fetches in downstream skills")
+    screens: list[FlowScreen] = Field(default_factory=list, description="Cached screen summaries — populated by /astra-mobile-init to skip Figma fetches in downstream skills")
     screens_cached_at: Optional[str] = Field(default=None, description="ISO date of last get_design_context fetch for this flow")
 
     @field_validator("status")

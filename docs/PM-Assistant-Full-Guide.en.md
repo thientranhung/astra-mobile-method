@@ -8,7 +8,7 @@
 
 1. Introduction — two pieces, how one command runs, the 7 stages
 2. Installation — binary, plugin, verification, updates, GA4, App Store Connect
-3. Setting up an app — Project, `/astra-mobile-setup`, the manifest and its conventions
+3. Setting up an app — Project, `/astra-mobile-init`, the manifest and its conventions
 4. Connectors — categories instead of products, the rule for a missing connector
 5. Knowledge base — two layers, 23 documents, syncing
 6. Skills — a situation → skill table, then 36 skills + 1 command by stage
@@ -60,7 +60,7 @@ Step 5 is where most runs go wrong. See section 7.
 | 6. Spec & build | What to build, what to measure, how it fails | `/astra-mobile-write-bet`, `/astra-mobile-write-experiment`, `/astra-mobile-write-prd`, `/astra-mobile-pre-mortem`, `/astra-mobile-data-taxonomy`, `/astra-mobile-sprint-planning`, `/astra-mobile-roadmap-update` |
 | 7. Measure & iterate | Now that it runs | `/astra-mobile-weekly-report`, `/astra-mobile-metrics-review`, `/astra-mobile-metric-investigation`, `/astra-mobile-experiment-analysis`, `/astra-mobile-ab-test-analysis`, `/astra-mobile-activation-audit`, `/astra-mobile-retention-deep-dive`, `/astra-mobile-feature-health-check`, `/astra-mobile-diagnose-monetization`, `/astra-mobile-campaign-audit`, `/astra-mobile-app-review-analysis`, `/astra-mobile-aso-keywords`, `/astra-mobile-outcome-breakdown`, `/astra-mobile-release-notes`, `/astra-mobile-stakeholder-update` |
 
-Throughout: `/astra-mobile-setup`, `/astra-knowledge-search`, `/astra-mobile-audit-skills`, `/astra-mobile-first-product-analysis`, `/astra-mobile-brainstorm`.
+Throughout: `/astra-mobile-init`, `/astra-knowledge-search`, `/astra-mobile-audit-skills`, `/astra-mobile-first-product-analysis`, `/astra-mobile-brainstorm`.
 
 ---
 
@@ -105,7 +105,7 @@ Do not hand a PM a full-permission Admin key. The team key (Sales and Reports + 
 
 1. Get a private message (DM, 1Password) from the person who manages the key, with the Key ID, Issuer ID, vendor number and the `AuthKey_<KeyID>.p8` file attached.
 2. Save the attached file. Downloads is fine.
-3. Run `/astra-mobile-setup <app>`, or type "set up the App Store Connect key" and paste the message text. Claude calls `configure_app_store_connect`; the tool finds the file in Downloads, Desktop or Documents, checks it with Apple, and copies it into `~/.claude-pm-data/` (readable only by you). Then delete the file from Downloads.
+3. Run `/astra-mobile-init <app>`, or type "set up the App Store Connect key" and paste the message text. Claude calls `configure_app_store_connect`; the tool finds the file in Downloads, Desktop or Documents, checks it with Apple, and copies it into `~/.claude-pm-data/` (readable only by you). Then delete the file from Downloads.
 
 No Terminal commands or file paths needed. Do not paste the contents of the `.p8` into chat.
 
@@ -188,7 +188,7 @@ Typing `/` should list the `mobile-pm` skills. Missing tools → the restart was
 > 3. Settings → Connectors: enable **Atlassian** and **Amplitude** (and Gmail, Google Calendar if you use them) if they aren't already. The plugin no longer carries these servers; anyone who relied on the plugin's copies has no Jira/Confluence/Amplitude tools until they do.
 > 4. This release does **not** change the bundled knowledge base, so "sync knowledge base" is not needed.
 > 5. Quit Claude Desktop with **Cmd+Q** (closing the window is not enough), reopen it, and start a **new conversation** — an older conversation still sees the tool list from before the update.
-> 6. Re-run `/astra-mobile-setup <slug>` — the system prompt changed in 1.6.6 (new App Store Connect tools).
+> 6. Re-run `/astra-mobile-init <slug>` — the system prompt changed in 1.6.6 (new App Store Connect tools).
 
 ## Uninstalling
 
@@ -202,13 +202,13 @@ Plugin: Customize → Plugins → `mobile-pm` → Uninstall. Binary: `uv tool un
 
 Claude Desktop → Projects → New Project, named `<app> PM`. One Project = one app = one manifest. The Project's Custom Instructions hold the system prompt and the line `active_app: <slug>`, which is how every skill knows which app it is working on.
 
-## `/astra-mobile-setup` — three modes
+## `/astra-mobile-init` — three modes
 
 | Command | Does | When |
 |---|---|---|
-| `/astra-mobile-setup <slug>` | Create: the wizard collects app info, Figma, analytics ids, team, discovers flows from Figma, picks the Key Event, writes the manifest | New app |
-| `/astra-mobile-setup <slug> refresh` | Re-runs Figma discovery, keeps the PM's notes | Figma restructured, new flows |
-| `/astra-mobile-setup <slug> fill` | Asks only for empty fields, no Figma calls | Analytics ids arrived later, one value to add |
+| `/astra-mobile-init <slug>` | Create: the wizard collects app info, Figma, analytics ids, team, discovers flows from Figma, picks the Key Event, writes the manifest | New app |
+| `/astra-mobile-init <slug> refresh` | Re-runs Figma discovery, keeps the PM's notes | Figma restructured, new flows |
+| `/astra-mobile-init <slug> fill` | Asks only for empty fields, no Figma calls | Analytics ids arrived later, one value to add |
 
 The wizard states the mode before doing anything. Create mode on an existing manifest stops and asks; it never overwrites.
 
@@ -226,7 +226,7 @@ What the wizard asks for:
 
 The wizard writes `~/Desktop/<slug>-pm-setup.md`, opens it in your editor and copies it to the clipboard. Project → Customize → Custom Instructions → Cmd+V → Save. The last line must be `active_app: <slug>`. Check by asking **"What is the current project?"**: Claude must name the app and read the manifest.
 
-The system prompt is always the latest one bundled in the plugin. Hand edits to Custom Instructions are overwritten by the next `/astra-mobile-setup`, so do not edit there.
+The system prompt is always the latest one bundled in the plugin. Hand edits to Custom Instructions are overwritten by the next `/astra-mobile-init`, so do not edit there.
 
 ## What the manifest holds
 
@@ -338,8 +338,8 @@ Read this table first. The right column is the skill for the job; the middle col
 
 | You need | Not this | Type |
 |---|---|---|
-| To start on an app with no manifest | any other skill; they will ask for ids | `/astra-mobile-setup <slug>` |
-| To add an analytics id that arrived late | `/astra-mobile-setup <slug>` in create mode; it will stop | `/astra-mobile-setup <slug> fill` |
+| To start on an app with no manifest | any other skill; they will ask for ids | `/astra-mobile-init <slug>` |
+| To add an analytics id that arrived late | `/astra-mobile-init <slug>` in create mode; it will stop | `/astra-mobile-init <slug> fill` |
 | Weekly numbers to send the team | `/astra-mobile-metrics-review`; no file | `/astra-mobile-weekly-report` |
 | A scorecard against baselines, no file needed | `/astra-mobile-weekly-report`; long | `/astra-mobile-metrics-review <week>` |
 | A metric just dropped, why | `/astra-mobile-metrics-review`; totals only | `/astra-mobile-metric-investigation <metric>` |
@@ -369,7 +369,7 @@ Read this table first. The right column is the skill for the job; the middle col
 | Write a PRD | `/astra-mobile-idea-evaluation`; the decision is made | `/astra-mobile-write-prd` |
 | Is this PRD good enough to hand off | reading it again yourself | `/astra-mobile-write-prd review` |
 | Spec done, before build | `/astra-mobile-write-prd` again | `/astra-mobile-pre-mortem` then `/astra-mobile-data-taxonomy` |
-| Events for a new feature, or a data audit | `/astra-mobile-setup`; that is app config | `/astra-mobile-data-taxonomy` |
+| Events for a new feature, or a data audit | `/astra-mobile-init`; that is app config | `/astra-mobile-data-taxonomy` |
 | Fit a sprint to capacity | `/astra-mobile-roadmap-update`; that is priority | `/astra-mobile-sprint-planning` |
 | Reprioritise, move a timeline | `/astra-mobile-sprint-planning`; that is one sprint | `/astra-mobile-roadmap-update` |
 | Store "What's New" copy | `/astra-mobile-stakeholder-update` | `/astra-mobile-release-notes` |
@@ -384,7 +384,7 @@ Each entry gives the purpose, when not to use it (and which skill instead), and 
 
 ## Setup and maintenance
 
-### `/astra-mobile-setup <slug> [refresh|fill]`
+### `/astra-mobile-init <slug> [refresh|fill]`
 
 Create or update the app's manifest. See section 3. Not for designing events (`/astra-mobile-data-taxonomy`) or checking skills (`/astra-mobile-audit-skills`).
 
@@ -627,7 +627,7 @@ The pre-mortem yields the instrumentation bundle; data-taxonomy turns it into co
 | Symptom | Cause | Do |
 |---|---|---|
 | PM tools missing, or a new tool absent | The old MCP process is still running | Cmd+Q Desktop and reopen. Check with `pm-assistant` in a terminal: the FastMCP banner means it works |
-| A skill asks for the Amplitude id or Figma URL again | Manifest field missing | `/astra-mobile-setup <slug> fill` |
+| A skill asks for the Amplitude id or Figma URL again | Manifest field missing | `/astra-mobile-init <slug> fill` |
 | Claude does not know the current app | Custom Instructions lack the `active_app` line | Paste again from `~/Desktop/<slug>-pm-setup.md` |
 | "Sync knowledge base" shows no new documents | No `uv tool upgrade`, or no restart | Upgrade → restart → chat "sync knowledge base" |
 | `fetch_app_store_reviews` returns 403 | The key's role cannot read reviews, **or** the app is not in the key's team | Call `configure_app_store_connect()` with no arguments; it says which |
@@ -666,7 +666,7 @@ The pre-mortem yields the instrumentation bundle; data-taxonomy turns it into co
    → https://gitlab.com/hunghoang/mobile-pm-toolkit.git → Install mobile-pm
 3. Cmd+Q, reopen
 4. Settings → Connectors: enable Amplitude, Atlassian, BigQuery, Figma, AppsFlyer if you have it
-5. New Project "<app> PM" → /astra-mobile-setup <slug> → Cmd+V into Custom Instructions → Save
+5. New Project "<app> PM" → /astra-mobile-init <slug> → Cmd+V into Custom Instructions → Save
 6. Chat "sync knowledge base"
 7. /astra-mobile-weekly-report
 ```

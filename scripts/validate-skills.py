@@ -404,7 +404,7 @@ def main(quiet: bool = False) -> int:
                         f"name {want} — a PM cannot ask for a mode they cannot see")
 
         # 5. a mode advertised in Usage must have a procedure behind it.
-        # /astra-mobile-setup documented a `fill` mode for four versions with no step
+        # /astra-mobile-init documented a `fill` mode for four versions with no step
         # implementing it: the model improvised each run, and one of those runs
         # asked the PM for values and then never called save_project_context.
         # Nothing errored — the manifest simply didn't change. A prose mention
@@ -482,12 +482,14 @@ def main(quiet: bool = False) -> int:
         "pm.kb.astraler.com": "knowledge.astraler.com",
     }
     # 3.0.0: the setup command got a name PMs can guess.
-    retired |= {"astra-mobile-project-init": "/astra-mobile-setup",
+    retired |= {"astra-mobile-project-init": "/astra-mobile-init",
                 "marketplace update astra-mobile": "marketplace update astraler-plugins",
                 "astra-mobile-method@astra-mobile": "astra-mobile-method@astraler-plugins",
                 # astraler-knowledge 0.4.0 renamed its skills (2026-11-16).
                 **{f"astraler-knowledge-{n}": f"astra-knowledge-{n}"
                    for n in ("init", "search", "project", "ingest", "keeper")}}
+    # 3.0.1: setup is `init`, like /astra-knowledge-init.
+    retired |= {"astra-mobile-setup": "/astra-mobile-init"}
     for f in sorted((ROOT / "plugins").rglob("*")):
         if not f.is_file() or f.suffix not in (".md", ".py", ".json", ".yaml") or "node_modules" in f.parts:
             continue

@@ -70,7 +70,7 @@ Features in the manifest for <app>:
 Evaluate all, or pick a subset (e.g. "1,3,5")?
 ```
 
-Only ask the PM to name features by hand when the manifest is missing or `flows[]` is empty — then point them at `/astra-mobile-setup <slug> refresh`.
+Only ask the PM to name features by hand when the manifest is missing or `flows[]` is empty — then point them at `/astra-mobile-init <slug> refresh`.
 
 Then run Step 1a and Step 1b in that order for each selected feature — every TARS figure is measured *within* the target cohort, so the cohort has to exist before any number is read.
 

@@ -107,8 +107,8 @@ trách, để dành cho tài liệu sau này.
 
 | Bên Desktop | Bên Claude Code |
 |---|---|
-| `/astra-mobile-setup` bước 9 xuất prompt để dán vào Custom Instructions | Hook `SessionStart` (`hooks/hooks.json`) in system prompt kèm `active_app:` vào đầu mỗi phiên. `pm-assistant.md` nặng 21 KB, khoảng 5k token mỗi phiên, nên chỉ nạp khối MANDATORY RULES và dẫn link tới phần còn lại |
-| Mỗi Desktop Project ứng với một app | App đang dùng ghi ở `.claude/astraler-pm.json` trong thư mục làm việc, do `/astra-mobile-setup` tạo |
+| `/astra-mobile-init` bước 9 xuất prompt để dán vào Custom Instructions | Hook `SessionStart` (`hooks/hooks.json`) in system prompt kèm `active_app:` vào đầu mỗi phiên. `pm-assistant.md` nặng 21 KB, khoảng 5k token mỗi phiên, nên chỉ nạp khối MANDATORY RULES và dẫn link tới phần còn lại |
+| Mỗi Desktop Project ứng với một app | App đang dùng ghi ở `.claude/astraler-pm.json` trong thư mục làm việc, do `/astra-mobile-init` tạo |
 | Bật connector trong Settings | Atlassian, Slack, Linear… dùng plugin Claude Code hoặc `claude mcp add`. `CONNECTORS.md` viết lại theo hướng đó |
 | `.mcp.json` khai 14 server | Chỉ giữ `pm-assistant`, `apple-docs`, `android-docs`, `figma-astraler-mcp` |
 | Lệnh `/astra-mobile-write-prd` | Lệnh `/astraler-mobile-pm:astra-mobile-write-prd`. Cập nhật các chỗ skill gọi nhau và cho `validate-skills.py` chấp nhận tiền tố |

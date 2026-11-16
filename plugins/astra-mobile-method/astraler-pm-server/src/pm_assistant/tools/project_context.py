@@ -246,7 +246,7 @@ def register_project_context_tools(mcp: FastMCP) -> None:
         if not slugs:
             return (
                 f"No projects yet in `{storage.data_root()}`.\n"
-                f"Run `/astra-mobile-setup <app>` to create the first one."
+                f"Run `/astra-mobile-init <app>` to create the first one."
             )
         files = [_manifest_path(x) for x in slugs]
         lines = [f"Available project contexts ({len(files)}):\n"]
@@ -271,7 +271,7 @@ def register_project_context_tools(mcp: FastMCP) -> None:
         it replaces ad-hoc re-reading of Figma, re-asking for BigQuery datasets, etc.
 
         If the slug is missing, returns an error message instructing the PM to run
-        `/astra-mobile-setup <slug>`. If staleness > 30 days, emits a staleness warning
+        `/astra-mobile-init <slug>`. If staleness > 30 days, emits a staleness warning
         in the output so the skill can proactively suggest `refresh`.
         """
         slug = input.slug.strip().lower()
@@ -283,7 +283,7 @@ def register_project_context_tools(mcp: FastMCP) -> None:
             return (
                 f"❌ No project context for slug '{slug}' at `{path}`.\n"
                 f"Available: call `list_project_contexts` to see what's there.\n"
-                f"Create it: run `/astra-mobile-setup {slug}`."
+                f"Create it: run `/astra-mobile-init {slug}`."
             )
         try:
             ctx = _parse_manifest_file(path)
@@ -296,7 +296,7 @@ def register_project_context_tools(mcp: FastMCP) -> None:
         if stale is not None and stale > 30:
             staleness_warning = (
                 f"\n\n⚠️  **Stale:** last Figma refresh was {stale} days ago. "
-                f"Suggest `/astra-mobile-setup {slug} refresh` before trusting node IDs."
+                f"Suggest `/astra-mobile-init {slug} refresh` before trusting node IDs."
             )
 
         figma_block = ""
@@ -493,7 +493,7 @@ def register_project_context_tools(mcp: FastMCP) -> None:
                 f"  - **{f.page}** [{f.category}] → `{f.node_id}`{key_mark}{stale_mark}"
                 + (f" — {f.notes}" if f.notes else "")
             )
-        flows_block = "\n".join(flow_rows) or "  _(no flows discovered — run `/astra-mobile-setup {slug} refresh`)_"
+        flows_block = "\n".join(flow_rows) or "  _(no flows discovered — run `/astra-mobile-init {slug} refresh`)_"
 
         if ctx.blocked_analyses:
             _ba = sorted(ctx.blocked_analyses, key=lambda b: (-b.hit_count, b.missing))
@@ -654,7 +654,7 @@ def register_project_context_tools(mcp: FastMCP) -> None:
             return f"❌ Invalid slug '{slug}'."
         path = _manifest_path(slug)
         if not path.exists():
-            return f"❌ No project context for '{slug}' at `{path}`. Run `/astra-mobile-setup {slug}`."
+            return f"❌ No project context for '{slug}' at `{path}`. Run `/astra-mobile-init {slug}`."
         try:
             ctx = _parse_manifest_file(path)
         except Exception as e:
@@ -779,7 +779,7 @@ def register_project_context_tools(mcp: FastMCP) -> None:
     def save_project_context(input: SaveProjectContextInput) -> str:
         """Save or update a project context manifest. Writes to `~/.claude-astraler-pm/<slug>/project.json`.
 
-        Use this from the `/astra-mobile-setup` skill after discovering Figma flows and collecting
+        Use this from the `/astra-mobile-init` skill after discovering Figma flows and collecting
         app info from the PM. Pass `overwrite=True` to replace an existing manifest.
 
         If the target file exists and `overwrite=False`, returns an error without touching

@@ -1,6 +1,6 @@
 # Setup: App Store Connect key
 
-> Part of `/astra-mobile-setup`. Read it for iOS apps in every mode, including `refresh` and `fill`: the key is per machine, not per app.
+> Part of `/astra-mobile-init`. Read it for iOS apps in every mode, including `refresh` and `fill`: the key is per machine, not per app.
 
 - **App Store Connect API key** (iOS apps; not stored in the manifest — one key per machine, for the whole team). Eleven tools use it: reviews and Apple's review summaries, the store funnel from Analytics Reports, Sales Reports, store text, review replies. Check it in every mode, including `refresh` and `fill`, because it is per machine, not per app:
   1. Call `configure_app_store_connect()` with no arguments, and read its answer. Decide from what it returns, never from the tool's listed parameters — a conversation that began before an update still shows the old list.

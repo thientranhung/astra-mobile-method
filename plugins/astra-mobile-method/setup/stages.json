@@ -147,13 +147,13 @@
         "astra-mobile-data-taxonomy",
         "astra-mobile-review-board",
         "astra-mobile-pre-mortem",
-        "astra-mobile-setup"
+        "astra-mobile-init"
       ],
       "not_yet": [
         "analytics",
         "tracker"
       ],
-      "exit": "Figma handed over; run /astra-mobile-setup <slug> refresh to record its files and flows.",
+      "exit": "Figma handed over; run /astra-mobile-init <slug> refresh to record its files and flows.",
       "documents": [
         {
           "what": "PRD Experience section with Figma links",
@@ -161,7 +161,7 @@
         },
         {
           "what": "Figma recorded in the project",
-          "skill": "astra-mobile-setup",
+          "skill": "astra-mobile-init",
           "exit": true
         }
       ],
@@ -373,7 +373,7 @@
     "astra-mobile-da",
     "astra-mobile-brainstorm",
     "astra-mobile-stakeholder-update",
-    "astra-mobile-setup"
+    "astra-mobile-init"
   ],
   "maintainers": [
     "astra-mobile-audit-skills",

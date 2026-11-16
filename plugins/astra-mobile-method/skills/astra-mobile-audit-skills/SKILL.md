@@ -107,7 +107,7 @@ Drift also happens between skills, with no playbook involved. After the per-skil
 - **Boundary claims.** Where skills say "use X instead for Y", does X exist and actually do Y?
 - **Duplicated frameworks.** The same framework rendered in two skills should render identically, or one should defer to the other.
 
-*Seen: `/astra-mobile-setup` wrote Figma labels `all-in-one|onboarding|paywall|feature` while `/astra-mobile-weekly-report` selected on a `production` label that was never written — the report's screen links silently produced nothing.*
+*Seen: `/astra-mobile-init` wrote Figma labels `all-in-one|onboarding|paywall|feature` while `/astra-mobile-weekly-report` selected on a `production` label that was never written — the report's screen links silently produced nothing.*
 
 ### Step 6: Output
 

@@ -1,6 +1,6 @@
 # Setup: the project's knowledge
 
-> Part of `/astra-mobile-setup`. Read it in first-time setup, and in `refresh` when the folder has no `knowledge/` yet.
+> Part of `/astra-mobile-init`. Read it in first-time setup, and in `refresh` when the folder has no `knowledge/` yet.
 
 ### Step 9b: Build the project's knowledge (required)
 

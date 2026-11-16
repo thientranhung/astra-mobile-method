@@ -108,7 +108,7 @@ create the experiment.
 **App context flows through the MCP, not the skills.** Per-app config (Figma file keys and
 flows, Amplitude/BigQuery/GA4 IDs, team, OKRs, metrics) is one manifest per project at
 `~/.claude-astraler-pm/<slug>/project.json`. It is plain JSON, with `"$schema"` pointing at
-`_shared/project.schema.json`. `/astra-mobile-setup` writes it via `save_project_context`, and other skills
+`_shared/project.schema.json`. `/astra-mobile-init` writes it via `save_project_context`, and other skills
 read it via `get_project_context`. The project folder has room for more files later (exports,
 snapshots, sqlite). `_shared/` holds account-wide config (the App Store Connect key pointer and its
 write audit log); slugs cannot start with `_`. On first start the server **copies** manifests and the
@@ -119,7 +119,7 @@ App Store config from the old `~/.claude-pm-data/` and never modifies that folde
 `launch`, a missing Figma, analytics project or tracker is expected, not a gap. Don't add prompts
 asking the PM for Figma URLs or analytics IDs.
 
-**The active app is per working folder.** `/astra-mobile-setup` writes `.claude/astraler-pm.json`
+**The active app is per working folder.** `/astra-mobile-init` writes `.claude/astraler-pm.json`
 (`active_app: <slug>`) in the folder Claude Code runs from. The `SessionStart` hook
 (`hooks/hooks.json` → `hooks/session_start.py`) prints the core rules from `setup/pm-assistant.md`
 plus that pointer into every session. This replaces Desktop's Custom Instructions paste.
@@ -179,7 +179,7 @@ Use conventional-commit style with a version note, e.g. `feat(standards): … (v
 The PM Assistant rules are in `plugins/astra-mobile-method/setup/pm-assistant.md`. The hook loads only
 the MANDATORY RULES, SKILL vs TOOL and KNOWLEDGE BASE sections (about 8 KB) and links the rest.
 If you rename those headings, update `hooks/session_start.py` too. Changes take effect at the next
-session, with no re-run of `/astra-mobile-setup`.
+session, with no re-run of `/astra-mobile-init`.
 
 ## Gotchas
 

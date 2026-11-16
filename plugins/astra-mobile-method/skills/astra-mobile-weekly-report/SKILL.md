@@ -39,7 +39,7 @@ Call `get_project_context`. You need:
 - `analytics.amplitude.revenue` — the revenue events and their gross/net properties
 - **`analytics.migration`** — see the guard below
 - `flows[]` — for flow labels and the Key Event card
-- `figma.files[]` — first flow-bearing file's `file_key` builds "inspect screen" links: `https://figma.com/design/<file_key>/?node-id=<node_id>`. Flow-bearing means the label *contains* `all-in-one`, `onboarding`, `paywall` or `feature`; match on containment, since `/astra-mobile-setup` merges duplicate-URL entries into labels like `onboarding+paywall`
+- `figma.files[]` — first flow-bearing file's `file_key` builds "inspect screen" links: `https://figma.com/design/<file_key>/?node-id=<node_id>`. Flow-bearing means the label *contains* `all-in-one`, `onboarding`, `paywall` or `feature`; match on containment, since `/astra-mobile-init` merges duplicate-URL entries into labels like `onboarding+paywall`
 
 **The migration guard — this report is where a migration does the most damage.** Step 5 flags any event dropping more than 30% week over week. During a tracking migration, every event still gaining coverage moves by more than that for reasons that have nothing to do with users, and the alert list fills with false positives until people stop reading it.
 
@@ -96,7 +96,7 @@ must not travel into a deck as engagement.
 
 **4c. Feature groups** — for each group from Step 2, unique users and events per user, split by segment. Premium-versus-free usage of the same feature is the most decision-relevant cut in this report: a feature only free users touch is an acquisition surface, one only premium users touch is a retention surface, and they are funded differently.
 
-**4d. Key Event** — if a flow carries `is_key_event: true`, its event's unique users and the activation rate (Key Event users ÷ active users). **Do not divide the Key Event by "active users"** — under the portfolio definition those are the same people, so the ratio is 1 by construction. The playbook's own metric is **install → first Key Event**, the install-to-Aha conversion rate; use that, or Key Event users over app openers if you want a within-app figure, and say which. Never divide by raw `_active`: the Key Event is client-side, so a denominator padded with users who never opened the app understates it by whatever the padding is. *On a real app the same week read 3.9% against `_active` and 8.6% against home-screen viewers, and neither was the playbook's metric.* If no flow is marked, emit one line — "No Key Event configured — run `/astra-mobile-setup <slug> refresh`" — and skip the card rather than substituting a proxy.
+**4d. Key Event** — if a flow carries `is_key_event: true`, its event's unique users and the activation rate (Key Event users ÷ active users). **Do not divide the Key Event by "active users"** — under the portfolio definition those are the same people, so the ratio is 1 by construction. The playbook's own metric is **install → first Key Event**, the install-to-Aha conversion rate; use that, or Key Event users over app openers if you want a within-app figure, and say which. Never divide by raw `_active`: the Key Event is client-side, so a denominator padded with users who never opened the app understates it by whatever the padding is. *On a real app the same week read 3.9% against `_active` and 8.6% against home-screen viewers, and neither was the playbook's metric.* If no flow is marked, emit one line — "No Key Event configured — run `/astra-mobile-init <slug> refresh`" — and skip the card rather than substituting a proxy.
 
 **4e. Revenue** — gross and net for the week, from the revenue events, plus paying users and ARPPU for the week. Follow MEASURING-REVENUE.md: same window on both sides of the division, and check the currency question before summing. For an iOS app, add one line from `fetch_app_store_sales_report` (report_type `SALES`, frequency `WEEKLY`, `app_id` set — without it the figure is the whole team's) as a cross-check, labelled "proceeds per Apple Sales Reports"; if it and the analytics figure disagree by more than store commission and sales tax explain, say so (MEASURING-REVENUE.md, *Cross-check*).
 
@@ -181,7 +181,7 @@ Populate all sections with real data:
 
 **Core sections (always included):**
 - Header: app name, Amplitude project id, date range, generation timestamp, manifest slug, and — when a migration is in progress — the boundary date and what it means for the deltas below
-- **Key Event Health card** — from flow with `is_key_event=true` in manifest. Shows Key Event count this week, WoW delta, and an activation rate **whose denominator is stated on the card** — never Key Event users over active users, which under the portfolio definition is the same population divided by itself. See Step 4d. If no Key Event is set, show a one-line "🟡 No Key Event configured — run `/astra-mobile-setup <slug> refresh`" and skip the card.
+- **Key Event Health card** — from flow with `is_key_event=true` in manifest. Shows Key Event count this week, WoW delta, and an activation rate **whose denominator is stated on the card** — never Key Event users over active users, which under the portfolio definition is the same population divided by itself. See Step 4d. If no Key Event is set, show a one-line "🟡 No Key Event configured — run `/astra-mobile-init <slug> refresh`" and skip the card.
 - Segment overview cards (free/trial/premium + WoW)
 - Segment comparison chart + Events-per-user chart
 - Feature funnel table — now labels each feature with its **flow page name** from manifest (e.g., `Paywall Viewed` → "Paywall" flow) and adds a ⭐ marker on features belonging to the Key Event flow
@@ -313,7 +313,7 @@ automation you cannot set up.
 - **No manifest**: ask only for the Amplitude project id, generate the report, then offer `save_project_context` so the next run does not ask again.
 - **No data returned for the period**: report "No data for this period" explicitly — never let an empty result render as a zero, which reads as a collapse.
 - **Comparison window crosses `client_plateau`**: do not emit deltas or alerts. Report current-week figures only, name the earliest comparable week, and say why.
-- **No revenue config**: skip the revenue and ARPPU sections and note that `/astra-mobile-setup <slug> fill` discovers them; do not substitute list prices.
+- **No revenue config**: skip the revenue and ARPPU sections and note that `/astra-mobile-init <slug> fill` discovers them; do not substitute list prices.
 - **No Key Event set**: emit the one-line notice and skip the card. Do not substitute a proxy event — a made-up Key Event silently redefines the activation rate the whole report is read against.
 
 ---

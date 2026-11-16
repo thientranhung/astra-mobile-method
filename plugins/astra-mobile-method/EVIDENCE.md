@@ -67,7 +67,7 @@ Two figures with different provenance never share a formatting style. If ARPPU w
 > already had it at four hits with that same skill named among them.*
 >
 > **A manifest loaded earlier in the session may be stale.** If anything could have written
-> to it since — `/astra-mobile-setup`, any skill calling `update_project_context`, another session —
+> to it since — `/astra-mobile-init`, any skill calling `update_project_context`, another session —
 > call `get_project_context` again rather than reusing the copy in context. Skipping "Step 0,
 > already loaded" is a real saving on a read-only session and a silent correctness bug on any
 > other, and the ledger is exactly the section that changes.

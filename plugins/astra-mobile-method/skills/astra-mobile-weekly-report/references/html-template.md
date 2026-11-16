@@ -609,6 +609,6 @@ If no Key Event is set in manifest, replace the entire `<!-- KEY EVENT HEALTH --
 
 ```html
 <div style="padding:14px 18px; background:#fbbf2415; border-left:3px solid #fbbf24; border-radius:8px; margin-bottom:24px; font-size:13px; color:#fbbf24;">
-  🟡 No Key Event configured — run <code>/astra-mobile-setup {{MANIFEST_SLUG}} refresh</code> to mark the Aha moment flow. Report will be more useful with activation tracking.
+  🟡 No Key Event configured — run <code>/astra-mobile-init {{MANIFEST_SLUG}} refresh</code> to mark the Aha moment flow. Report will be more useful with activation tracking.
 </div>
 ```

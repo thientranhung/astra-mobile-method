@@ -2,6 +2,11 @@
 
 Changes PMs can see. Maintainer-only changes are in the git log.
 
+## 3.0.1 · 2026-11-16
+
+- **`/astra-mobile-setup` is now `/astra-mobile-init`**, to match `/astra-knowledge-init`. The modes
+  are the same: `<app-slug>`, `refresh`, `fill`. Manifests and folder pointers are unchanged.
+
 ## 3.0.0 · 2026-11-15
 
 The plugin `astraler-mobile-pm` (2.x) is now **astra-mobile-method**. It installs from Astraler's

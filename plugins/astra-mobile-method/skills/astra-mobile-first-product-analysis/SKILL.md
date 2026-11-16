@@ -42,9 +42,9 @@ Before any analysis, call `get_project_context(slug=<active_app>)` (slug comes f
 - `team.north_star` — anchors the activation / engagement analysis
 - `staleness_days` — warn if > 30
 
-**If the manifest is missing:** stop and ask the PM to run `/astra-mobile-setup <slug>` first. First-product-analysis is cross-cutting (funnel + retention + monetization + Aha) and each section depends on knowing which Amplitude project, BigQuery dataset, and flow set to reference. Without it, every step degrades into "ask the PM for IDs" — unreliable and slow. Only proceed without context if the PM explicitly says "proceed without project context" (and accept the output will be generic).
+**If the manifest is missing:** stop and ask the PM to run `/astra-mobile-init <slug>` first. First-product-analysis is cross-cutting (funnel + retention + monetization + Aha) and each section depends on knowing which Amplitude project, BigQuery dataset, and flow set to reference. Without it, every step degrades into "ask the PM for IDs" — unreliable and slow. Only proceed without context if the PM explicitly says "proceed without project context" (and accept the output will be generic).
 
-**If the manifest exists but `staleness_days > 30`:** call out the stale date and ask whether to refresh via `/astra-mobile-setup <slug> refresh` before proceeding.
+**If the manifest exists but `staleness_days > 30`:** call out the stale date and ask whether to refresh via `/astra-mobile-init <slug> refresh` before proceeding.
 
 ### Step 0.5: Data Source (`~~product analytics` connector)
 

@@ -1,5 +1,5 @@
 ---
-name: astra-mobile-setup
+name: astra-mobile-init
 description: Set up an app in this folder, or refresh it. Asks the PM's language, checks the PM knowledge base sign-in, records the app (stage, Figma, analytics, team) in its manifest, points this folder at it, and builds the project's knowledge. Use when the PM starts on a new app or folder, says "init", "setup", "khai báo app", or when Figma, analytics or the team changed (refresh, fill). Ends by handing over to /astra-mobile-help.
 argument-hint: "<app-slug> [refresh | fill]"
 ---
@@ -17,12 +17,12 @@ argument-hint: "<app-slug> [refresh | fill]"
 ## Usage
 
 ```
-/astra-mobile-setup <app-slug>          # first-time setup for an app
-/astra-mobile-setup <app-slug> refresh  # re-run Figma discovery, preserve PM notes
-/astra-mobile-setup <app-slug> fill      # fill only what's missing — no Figma calls
+/astra-mobile-init <app-slug>          # first-time setup for an app
+/astra-mobile-init <app-slug> refresh  # re-run Figma discovery, preserve PM notes
+/astra-mobile-init <app-slug> fill      # fill only what's missing — no Figma calls
 ```
 
-Examples: `/astra-mobile-setup tanning-app`, `/astra-mobile-setup dmv refresh`, `/astra-mobile-setup dmv fill`
+Examples: `/astra-mobile-init tanning-app`, `/astra-mobile-init dmv refresh`, `/astra-mobile-init dmv fill`
 
 **`fill` mode** exists because analytics IDs usually arrive after the Figma work is done, and re-running discovery to add one number is a waste. It loads the manifest, lists every empty field that a downstream skill depends on, asks only for those, and saves. No `get_metadata`, no `get_design_context`, no re-selection of flows.
 
@@ -72,7 +72,7 @@ may be named `mcp__plugin_astraler-knowledge_astraler-knowledge__…` and may be
   which checks the sign-in and says how; the PM authenticates once themselves (`/mcp` → `astraler-knowledge` → Authenticate, team key). No key: give them a
   message for the PM lead ("I need the team key for Astraler knowledge, astraler-knowledge").
   When they say it is done, check again. Still missing: the sign-in loads at the next start; tell them
-  to restart Claude Code and run `/astra-mobile-setup <slug>` again (it starts from Step 0).
+  to restart Claude Code and run `/astra-mobile-init <slug>` again (it starts from Step 0).
 - **An error** (unreachable, 5xx): say which, and stop. The PM lead or the knowledge base admin fixes it.
 
 ### Step 1: Confirm mode and slug
@@ -289,7 +289,7 @@ stage says is not due yet: before `launch`, an empty Figma or analytics line is 
 rather than the example list.
 
 > Amplitude project id is not set — the analytics skills will ask you which
-> project to query every time. Run `/astra-mobile-setup <slug> fill` when you have it.
+> project to query every time. Run `/astra-mobile-init <slug> fill` when you have it.
 
 Same for an unresolved Key Event: if no flow has `is_key_event: true`, name the
 candidate flows and note that `/astra-mobile-weekly-report` will skip its Key Event card and
@@ -308,7 +308,7 @@ Setup:
 
 Then call the Skill tool with `astra-mobile-help`. It reads the stage map, the playbook and the
 project's documents, and gives the one next step. When Figma or the team changes later,
-`/astra-mobile-setup <slug> refresh` records it.
+`/astra-mobile-init <slug> refresh` records it.
 
 ## Tips
 

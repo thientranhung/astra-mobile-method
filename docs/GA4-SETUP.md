@@ -138,7 +138,7 @@ password:
 ## After setup — wire GA4 into the toolkit
 
 1. Ask *"list GA4 properties"* (or run the verify snippet) to see each app's `property_id`.
-2. Run `/astra-mobile-setup <slug>` per app and fill in **GA4 property id** → saved to
+2. Run `/astra-mobile-init <slug>` per app and fill in **GA4 property id** → saved to
    `analytics.ga4.property_id` in the app manifest. Every GA4 skill then reads it automatically.
 3. Run `/astra-mobile-weekly-report` → pick the app → get the HTML dashboard.
 

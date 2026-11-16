@@ -296,7 +296,7 @@ Cách gõ: mở Project của app, gõ dấu `/` rồi tên lệnh, kèm một c
 
 ## App mới, chưa có gì
 
-Gõ `/astra-mobile-setup <tên-rút-gọn>` (ví dụ `smart-printer`) **cùng với một người kỹ thuật** trong 15 phút: trợ lý hỏi tên app, link Figma, id analytics, đội ngũ. Làm một lần, các lệnh khác từ đó tự biết app. Sau này thêm một thông tin thì `/astra-mobile-setup <tên-app> fill`, nó chỉ hỏi phần còn trống.
+Gõ `/astra-mobile-init <tên-rút-gọn>` (ví dụ `smart-printer`) **cùng với một người kỹ thuật** trong 15 phút: trợ lý hỏi tên app, link Figma, id analytics, đội ngũ. Làm một lần, các lệnh khác từ đó tự biết app. Sau này thêm một thông tin thì `/astra-mobile-init <tên-app> fill`, nó chỉ hỏi phần còn trống.
 
 ---
 

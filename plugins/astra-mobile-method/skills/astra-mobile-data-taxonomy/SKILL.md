@@ -34,7 +34,7 @@ A taxonomy can pass Mode C completely while the data underneath is unusable — 
 - **Audit**: Review existing taxonomy for consistency and gaps
 - **Onboarding**: Understand the current tracking setup
 
-**When not to use:** to record app-level config like analytics ids and Figma files, use `/astra-mobile-setup`. To read a live metric rather than design its event, use `/astra-mobile-metrics-review`.
+**When not to use:** to record app-level config like analytics ids and Figma files, use `/astra-mobile-init`. To read a live metric rather than design its event, use `/astra-mobile-metrics-review`.
 
 ## Template Structure
 

@@ -33,10 +33,10 @@ CREATE_OR_FILE = re.compile(
 
 root = Path(__file__).resolve().parent.parent / "plugins/astra-mobile-method/skills"
 findings = []
-# astra-mobile-setup owns the manifest's figma:/analytics: blocks; its prose names those
+# astra-mobile-init owns the manifest's figma:/analytics: blocks; its prose names those
 # products because the schema does. Nothing else gets this exemption.
 for f in sorted(root.glob("*/SKILL.md")):
-    if f.parent.name == "astra-mobile-setup":
+    if f.parent.name == "astra-mobile-init":
         continue
     for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if PLACEHOLDER.search(line) or NEGATED.search(line) or SCHEMA.search(line):
