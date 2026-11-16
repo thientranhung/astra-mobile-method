@@ -94,7 +94,7 @@ as a dependency. If it is missing (for example after `claude plugin prune`), ins
 /plugin install astraler-knowledge@astraler-plugins --scope local
 ```
 
-Then run `/astraler-knowledge-init`: it checks the sign-in and says how (you click `/mcp` → `astraler-knowledge` →
+Then run `/astra-knowledge-init`: it checks the sign-in and says how (you click `/mcp` → `astraler-knowledge` →
 Authenticate yourself and paste the team key) and,
 for the app's owner, sets up the project's knowledge. Once is enough.
 
@@ -171,7 +171,7 @@ of it, and the duplicate skills collide.
 | Problem | Fix |
 |---|---|
 | `astraler-pm` tools missing | `which uv` (step 1); `/mcp` shows server status. Delete `~/.claude-astraler-pm/_runtime/venv` to force a rebuild |
-| Knowledge search fails | astraler-knowledge plugin installed? Then `/astraler-knowledge-init` (checks the sign-in and says how; you authenticate in `/mcp` with the team key) |
+| Knowledge search fails | astraler-knowledge plugin installed? Then `/astra-knowledge-init` (checks the sign-in and says how; you authenticate in `/mcp` with the team key) |
 | Skills ask for the app every time | No `.claude/astraler-pm.json` in this folder: run `/astra-mobile-setup <slug>` here |
 | A document was saved to `pm-docs/` instead of Confluence | The Atlassian connector isn't connected, or the target folder wasn't found. The skill names which |
 

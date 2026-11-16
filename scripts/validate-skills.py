@@ -101,7 +101,7 @@ EXTERNAL = {
 EXTERNAL_COMMANDS = {
     "design-critique", "ux-copy", "accessibility-review",   # design plugin
     "build-dashboard", "write-query", "analyze", "create-viz",  # data plugin
-    "astraler-knowledge-init", "astraler-knowledge-search", "astraler-knowledge-project", "astraler-knowledge-ingest",  # astraler-knowledge plugin
+    "astra-knowledge-init", "astra-knowledge-search", "astra-knowledge-project", "astra-knowledge-ingest",  # astraler-knowledge plugin
     "exit", "clear", "plugin", "mcp",                       # Claude Code built-ins
 }
 
@@ -473,18 +473,21 @@ def main(quiet: bool = False) -> int:
     # 2026-11-14: the knowledge skills moved to the astraler-knowledge plugin; astra-mobile-team was retired.
     retired |= {
         "astra-mobile-team": "astraler-knowledge (plugin)",
-        "astra-mobile-ask": "/astraler-knowledge-search",
+        "astra-mobile-ask": "/astra-knowledge-search",
         "astra-mobile-knowledge": "astraler-knowledge (MCP of the astraler-knowledge plugin)",
-        "astra-mobile-knowledge-search": "/astraler-knowledge-search",
-        "astra-mobile-project-knowledge": "/astraler-knowledge-project",
-        "astra-mobile-knowledge-ingest": "/astraler-knowledge-ingest",
-        "astra-mobile-knowledge-keeper": "astraler-knowledge-keeper",
+        "astra-mobile-knowledge-search": "/astra-knowledge-search",
+        "astra-mobile-project-knowledge": "/astra-knowledge-project",
+        "astra-mobile-knowledge-ingest": "/astra-knowledge-ingest",
+        "astra-mobile-knowledge-keeper": "astra-knowledge-keeper",
         "pm.kb.astraler.com": "knowledge.astraler.com",
     }
     # 3.0.0: the setup command got a name PMs can guess.
     retired |= {"astra-mobile-project-init": "/astra-mobile-setup",
                 "marketplace update astra-mobile": "marketplace update astraler-plugins",
-                "astra-mobile-method@astra-mobile": "astra-mobile-method@astraler-plugins"}
+                "astra-mobile-method@astra-mobile": "astra-mobile-method@astraler-plugins",
+                # astraler-knowledge 0.4.0 renamed its skills (2026-11-16).
+                **{f"astraler-knowledge-{n}": f"astra-knowledge-{n}"
+                   for n in ("init", "search", "project", "ingest", "keeper")}}
     for f in sorted((ROOT / "plugins").rglob("*")):
         if not f.is_file() or f.suffix not in (".md", ".py", ".json", ".yaml") or "node_modules" in f.parts:
             continue

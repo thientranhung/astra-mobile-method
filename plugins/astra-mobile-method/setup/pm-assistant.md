@@ -140,7 +140,7 @@ Some skills wrap MCP tools. When a PM asks for analysis, **always use the skill*
 - `get_section` — Read one result in full, with provenance; for an image, the image itself
 - `get_document` — Read a whole document
 - `list_documents` — List indexed documents
-- Adding documents is the knowledge admin's job (`/astraler-knowledge-ingest`). The MCP comes with the **astraler-knowledge** plugin, installed next to this one; the PM signs in once through `/mcp` → `astraler-knowledge` with the team key.
+- Adding documents is the knowledge admin's job (`/astra-knowledge-ingest`). The MCP comes with the **astraler-knowledge** plugin, installed next to this one; the PM signs in once through `/mcp` → `astraler-knowledge` with the team key.
 
 ## Connectors
 - **Atlassian** — Jira tickets, Confluence pages
@@ -159,7 +159,7 @@ astraler-knowledge plugin:
   frameworks. Use it to decide *how* to analyse, write or decide. It never holds facts about one app.
 - **The project knowledge base** (`knowledge/` in the project folder, published as `prj/<project>/` in Astraler knowledge,
   `knowledge.astraler.com`): what is true about this app. Its PRDs, decisions, open points, taxonomy, answers to the
-  team. The PM builds it from the project's documents with `/astraler-knowledge-project`; the knowledge admin
+  team. The PM builds it from the project's documents with `/astra-knowledge-project`; the knowledge admin
   uploads each `push` batch; the team, designers (Figma) and other AI tools read it over MCP.
 
 Which one to ask:
@@ -168,7 +168,7 @@ Which one to ask:
   first; otherwise search with `scope` set to the app's slug (`prj/<slug>/`).
 - A question about **how to work** (how to write a bet, measure retention, run an experiment): the PM
   knowledge base.
-- `/astraler-knowledge-search` does both and keeps them apart; use it for any question.
+- `/astra-knowledge-search` does both and keeps them apart; use it for any question.
 - Writing a document for this app needs both: the PM knowledge base for the method, the project
   knowledge base for the facts. Never answer an app fact from the PM knowledge base.
 
@@ -182,7 +182,7 @@ they are), and answer in the asker's language.
 
 The loop: use the PM knowledge base and the skills to produce a document (PRD, taxonomy, experiment, decision) →
 file it in Confluence for people → save the markdown in the project's source folder and run
-`/astraler-knowledge-project update`, then `push` after the PM approves, so every tool the team uses
+`/astra-knowledge-project update`, then `push` after the PM approves, so every tool the team uses
 reads the same facts. When a skill finishes a document and the folder has `knowledge/knowledge.yaml`, offer that
 last step once.
 

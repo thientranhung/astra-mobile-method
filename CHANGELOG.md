@@ -25,9 +25,9 @@ shared marketplace, and Astraler knowledge comes from its own plugin.
 - **`/astra-mobile-project-init` is now `/astra-mobile-setup`.** The modes are the same:
   `<app-slug>`, `refresh`, `fill`.
 - **Knowledge comes from the astraler-knowledge plugin.** It installs with this plugin as a
-  dependency (0.3.0 or later). Ask questions with `/astraler-knowledge-search`. Build or update an
-  app's knowledge with `/astraler-knowledge-project`. The knowledge base is now
-  `knowledge.astraler.com`. Run `/astraler-knowledge-init` once, and sign in through `/mcp` if it asks.
+  dependency (0.4.0 or later). Ask questions with `/astra-knowledge-search`. Build or update an
+  app's knowledge with `/astra-knowledge-project`. The knowledge base is now
+  `knowledge.astraler.com`. Run `/astra-knowledge-init` once, and sign in through `/mcp` if it asks.
 - **The team plugin `astraler-mobile-team` was retired.** Developers, designers and QA install
   `astraler-knowledge` instead.
 

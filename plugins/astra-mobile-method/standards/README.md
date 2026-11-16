@@ -46,7 +46,7 @@ entry has `subfolders`, which key applies.
 6. **Into the project knowledge base.** If the working folder has `knowledge/knowledge.yaml` (or `kb/kb.yaml` in an older project), also save an **English** markdown version (everything pushed to the KB is English;
    the Confluence page can stay in the language the PM chose), with a `status:`
    frontmatter (`draft`, `review` or `final`, as the PM says), under the first folder in its
-   `sources` (`<source>/<type>/<slug>.md`), and offer `/astraler-knowledge-project update`. That is how
+   `sources` (`<source>/<type>/<slug>.md`), and offer `/astra-knowledge-project update`. That is how
    the team, designers and other tools reading the project's MCP get the same document. Publishing
    (`push`) still waits for the PM's approval.
 

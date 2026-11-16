@@ -29,8 +29,8 @@ This repo started as a clone of `astraler-mobile-pm`. On 2026-11-13 `astraler-pm
   standards, Confluence/Jira/PDF), and uploads them with the astraler-knowledge plugin; nothing uploads by itself.
 - **The knowledge skills are not in this repo any more (2026-11-14).** Asking, building a project's knowledge
   and ingesting are the separate **astraler-knowledge** plugin (`~/Documents/2.DEV/2.PRIVATE/astraler-knowledge-plugin`):
-  `/astraler-knowledge-init` (first run), `/astraler-knowledge-search`, `/astraler-knowledge-project` (update, status, ask, push; `knowledge.py`
-  and the keeper agent live there), `/astraler-knowledge-ingest`, and the MCP `astraler-knowledge` →
+  `/astra-knowledge-init` (first run), `/astra-knowledge-search`, `/astra-knowledge-project` (update, status, ask, push; `knowledge.py`
+  and the keeper agent live there), `/astra-knowledge-ingest`, and the MCP `astraler-knowledge` →
   `knowledge.astraler.com/mcp`. PMs install it next to this plugin. The gateway Worker (`workers/knowledge-gateway`)
   and the old per-project Worker live in that repo too. Change those there, not here: this repo builds the
   mobile method only. Never touch Spark's `kb/` (production).
@@ -199,12 +199,12 @@ session, with no re-run of `/astra-mobile-setup`.
 - Astraler knowledge (MCP `astraler-knowledge`) is declared by the astraler-knowledge plugin, **not** in this
   plugin's `.mcp.json`. Don't add it here or tell PMs to `claude mcp add` it: a second declaration gives
   duplicate tools. The team plugin `astra-mobile-team` was retired on 2026-11-14:
-  developers, designers and QA install astraler-knowledge and use `/astraler-knowledge-search`.
+  developers, designers and QA install astraler-knowledge and use `/astra-knowledge-search`.
 - `.mcp.json` declares only the plugin's own server (`astraler-pm`), `apple-docs`,
   `android-docs`, `figma-astraler-mcp`. Do not add Atlassian, Amplitude, Slack or other general connectors. Users add those themselves, and
   a second declaration gives a duplicate, frozen set of tools.
 - Do not re-add a local knowledge base (Chroma, Docling, `bundled_data/`) to `astraler-pm-server`. The KB is
-  Astraler knowledge; documents go in with `/astraler-knowledge-ingest`.
+  Astraler knowledge; documents go in with `/astra-knowledge-ingest`.
 - Test the server: `cd plugins/astra-mobile-method/astraler-pm-server && uv run --with pytest pytest -q`.
 - Do not install the Anthropic `product-management` plugin alongside this. This plugin is a fork
   of it, and both together cause duplicate-skill warnings.

@@ -24,13 +24,13 @@ Stop at the first one missing and make it the step.
    (ToolSearch "astraler-knowledge") before deciding they are missing.
    - Answers: go on.
    - Nothing at all: the step is installing the astraler-knowledge plugin for this project. Stop.
-   - Only an authenticate tool: the step is `/astraler-knowledge-init`, which checks the sign-in and says how (the PM clicks `/mcp` →
+   - Only an authenticate tool: the step is `/astra-knowledge-init`, which checks the sign-in and says how (the PM clicks `/mcp` →
      `astraler-knowledge` → Authenticate, team key from the PM lead). Stop.
    - An error: say which, and stop.
 2. **The app.** No `.claude/astraler-pm.json` in this folder: the step is
    `/astra-mobile-setup <slug>`. Stop.
 3. **Project knowledge.** No `knowledge/` in this folder: one line ("your work is not in the project's
-   knowledge yet: `/astraler-knowledge-init --project <slug>`") and go on. Nothing has to be created by anyone else.
+   knowledge yet: `/astra-knowledge-init --project <slug>`") and go on. Nothing has to be created by anyone else.
 
 ## 3. Where the app is
 
@@ -38,7 +38,7 @@ Stop at the first one missing and make it the step.
 - The stage's `documents` from `stages.json`. Find each in the project's sources (folders in
   `knowledge/knowledge.yaml`, or `kb/kb.yaml` in an older project, else `docs/`, `pm-docs/`) and read
   its frontmatter `status` through the project's `status_map`. When the project knowledge folder
-  exists, `/astraler-knowledge-project status` and the ledgers (`open.md`, `issues.md`, `questions.md`) tell you what
+  exists, `/astra-knowledge-project status` and the ledgers (`open.md`, `issues.md`, `questions.md`) tell you what
   is open.
 - The stage's `ask` questions: call `search_knowledge` with the `en` text of the one that fits the
   step. Cite the hit only if it came back; `playbook: false` or no hit means say "no playbook for

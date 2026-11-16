@@ -63,4 +63,4 @@ No blame: name what happened and what the process allowed, not who.
 Save it in the project's source folder (`retros/<YYYY-MM-DD>-<topic>.md`) with `status: draft`, and
 file it to Confluence by `../../standards/README.md` § Filing a document when the PM wants. Draft the
 decision and open-point rows, but leave them for the PM to approve in the diff. Then the one next step:
-`/astraler-knowledge-project update`, so the team can read what was learned.
+`/astra-knowledge-project update`, so the team can read what was learned.

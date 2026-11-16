@@ -94,9 +94,9 @@ More lenses (engineering lead, design, marketing…) are added through `lenses/r
 `/astra-mobile-sync-standards` (pull a team document from Confluence into `standards/`)
 
 Asking the knowledge base and building the project's knowledge are in the **astraler-knowledge** plugin:
-`/astraler-knowledge-init` (first run: sign in, set up the project's knowledge), `/astraler-knowledge-search`,
-`/astraler-knowledge-project` (update, status, ask, push),
-`/astraler-knowledge-ingest` (knowledge admin).
+`/astra-knowledge-init` (first run: sign in, set up the project's knowledge), `/astra-knowledge-search`,
+`/astra-knowledge-project` (update, status, ask, push),
+`/astra-knowledge-ingest` (knowledge admin).
 
 ## Shared rules every skill links to
 
