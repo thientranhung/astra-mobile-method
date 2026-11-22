@@ -169,7 +169,7 @@ A release bumps the version in **three** places in lockstep:
 Then a `CHANGELOG.md` section, and the tag `astra-mobile-method--vX.Y.Z` made with
 `claude plugin tag --push` from `plugins/astra-mobile-method` (dependency ranges resolve against
 `<name>--v<version>` tags, not `vX.Y.Z`), then `gh release create`. Full steps: root `README.md`
-§ Releasing. The dependency on `astraler-knowledge` is `>=0.3.0` in `plugin.json` (not `^0.3.0`: on 0.x a
+§ Releasing. The dependency on `astraler-knowledge` is `>=0.4.0` in `plugin.json` (not `^0.4.0`: on 0.x a
 caret locks the minor). Narrow it only if a newer astraler-knowledge breaks a skill.
 
 Use conventional-commit style with a version note, e.g. `feat(standards): … (v2.0.1)`.
